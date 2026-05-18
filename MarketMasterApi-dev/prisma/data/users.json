@@ -1,0 +1,33 @@
+[
+  {
+    "email": "superadmin@marketmaster.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256700000100",
+    "firstName": "System",
+    "lastName": "Admin",
+    "country": "Uganda",
+    "employeeId": "EMP-SYS-1",
+    "role": "SuperAdmin"
+  },
+  {
+    "email": "superadmin@super.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256700000101",
+    "firstName": "Legacy",
+    "lastName": "Admin",
+    "country": "Uganda",
+    "employeeId": "EMP-SYS-2",
+    "role": "SuperAdmin"
+  },
+  {
+    "email": "marketmaster.kabale@marketms.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256708000002",
+    "firstName": "John",
+    "lastName": "Byaruhanga",
+    "country": "Uganda",
+    "employeeId": "EMP-KBL-0002",
+    "role": "MarketMaster",
+    "marketUniqueCode": "MKT-KBL-001"
+  }
+]

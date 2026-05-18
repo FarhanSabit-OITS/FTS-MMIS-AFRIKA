@@ -1,0 +1,1618 @@
+{
+    "name": "MMIS-AFRIKA",
+    "path": "c:\\FTS\\NovoRepo_FOITS\\MMIS-AFRIKA",
+    "type": "directory",
+    "children": [
+        {
+            "name": "MarketMasterApi-dev",
+            "type": "folder",
+            "children": [
+                {
+                    "name": ".github",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "workflows",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "deploy-backend-dev.yml",
+                                    "type": "file"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "prisma",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "data",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "geography_data.json",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "kabale_vendors.json",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "nakasero_owino_data.json",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "roles.json",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "users.json",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "migrations",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "20251204112652_init_new_schema",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20251204123557_update_invitation_type",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20251209084342_updated_invitation_status",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260121070750_add_user_registration_type",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260401171814_remove_unnecessary_indexes_for_write_performance",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260421115044_add_invoice_generation",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260421130000_add_invoice_generation_billing",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260421140000_finalize_invoice_generation_alters",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260423160000_add_flutterwave_payment_attempts",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260427_add_vendor_shops_relationship",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "20260429071324_update_shop_schema",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "migration.sql",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "migration_lock.toml",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "seeds",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "00_geography_setup.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "01_roles_setup.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "02_users_setup.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "03_nakasero_owino.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "04_kabale_infrastructure.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "05_kabale_vendors.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "06_kabale_shops.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "MM_DB_BK_9th_FEB_2026_v2.sql",
+                            "type": "file"
+                        },
+                        {
+                            "name": "flutterwave_forward_patch.sql",
+                            "type": "file"
+                        },
+                        {
+                            "name": "schema.prisma",
+                            "type": "file"
+                        },
+                        {
+                            "name": "seed.ts",
+                            "type": "file"
+                        },
+                        {
+                            "name": "truncate_all_tbls_query.sql",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "scripts",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "assign-vendor-roles.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check-members.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check-payment-data.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check-phase5-status.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check-vendor-payments.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check_all_pseudo.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check_gate_masters.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "check_roles.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "create-superuser.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "debug-db.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "debug-shop.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "extract_excel.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "find-missing-vendors.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "import_vendors.ts",
+                            "type": "file"
+                        },
+                        {
+                            "name": "test-vendor-api.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "test-vendor-ops.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "test_staff_creation.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "tsconfig.json",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "src",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "constants",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "market.constant.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "role.constant.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "controllers",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "auth.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "billing.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "city.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "dashboard.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketGate.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketLevel.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketSection.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "notification.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment-attempt.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment-ops.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "product.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "refund.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "staff.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "token.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "vendor.controller.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "vendor.onboarding.controller.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "errors",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "app.errors.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "middleware",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "admin.middleware.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "auth.middleware.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "errorHandler.middleware.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "rbac.middleware.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "superadmin.middleware.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "validate.middleware.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "repositories",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "city.repository.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "gate-counter-staff.repository.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.repository.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketGate.repository.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketLevel.repository.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketSection.repository.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.repository.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "routes",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "auth.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "cities.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "dashboard.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "index.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.route.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketGate.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketLevel.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketSection.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "notification.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "product.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "staff.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "token.routes.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "vendor.routes.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "services",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "billing.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "city.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "email.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "emailTemplate.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "flutterwave.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "gateCounter.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketGate.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketLevel.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketSection.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment-attempt.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment-receipt.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "payment.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "product.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "refund.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.service.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "vendor.service.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "shared",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "prisma.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "templates",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "email_template.hbs",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "utils",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "pdf",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "invoice.jsx",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "ApiResponse.util.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "Pagination.util.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "asyncHandler.util.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "index.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "product.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "rbac.util.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "simplePdf.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "validation.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "validations",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "auth.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "create-market.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "gate-counter-staff.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "index.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketGate.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketLevel.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "marketSection.validation.js",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.validation.js",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "index.js",
+                            "type": "file"
+                        },
+                        {
+                            "name": "prisma.js",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": ".env.example",
+                    "type": "file"
+                },
+                {
+                    "name": ".gitignore",
+                    "type": "file"
+                },
+                {
+                    "name": "README.md",
+                    "type": "file"
+                },
+                {
+                    "name": "erp-bimotion.sql",
+                    "type": "file"
+                },
+                {
+                    "name": "package-lock.json",
+                    "type": "file"
+                },
+                {
+                    "name": "package.json",
+                    "type": "file"
+                },
+                {
+                    "name": "pnpm-lock.yaml",
+                    "type": "file"
+                },
+                {
+                    "name": "pnpm-workspace.yaml",
+                    "type": "file"
+                },
+                {
+                    "name": "prisma.config.ts",
+                    "type": "file"
+                },
+                {
+                    "name": "products_bulk_import.csv",
+                    "type": "file"
+                },
+                {
+                    "name": "test_edit_shop.js",
+                    "type": "file"
+                },
+                {
+                    "name": "tmp_schema_fix.js",
+                    "type": "file"
+                },
+                {
+                    "name": "tsconfig.json",
+                    "type": "file"
+                }
+            ]
+        },
+        {
+            "name": "MarketMasterERP-dev",
+            "type": "folder",
+            "children": [
+                {
+                    "name": ".github",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "workflows",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "deploy-frontend-dev.yml",
+                                    "type": "file"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": ".specstory",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": ".what-is-this.md",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "common",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "marketRegistry.ts",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "components",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "auth",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "AuthPage.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "form",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "checkbox-field.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "date-field.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "field-error.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "index.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "input-field.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "phone-field.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "radio-group-field.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "select-field.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "submit-button.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "textarea-field.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "market",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "GateStaffActionsDropdown.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "GateStaffModal.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketDetails.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketLevelActionDropdown.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketLevelFacilityPill.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketLevelModal.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketLevels.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketList.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketModal.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "MarketRegistry.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "onboarding",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "KabaleAccountClaim.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "OnboardingWizard.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "VendorFacilitySetup.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "VendorShopSetup.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "payments",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "admin",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "AdminBillingInvoicesPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "AdminBillingOverviewPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "AdminOfflinePaymentsPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "AdminOnlinePaymentsPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "AdminReconciliationPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "AdminRefundsPage.tsx",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "vendor",
+                                    "type": "folder",
+                                    "children": [
+                                        {
+                                            "name": "VendorInvoicesPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "VendorOfflinePaymentProofPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "VendorPayRentPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "VendorPaymentHistoryPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "VendorPaymentResultPage.tsx",
+                                            "type": "file"
+                                        },
+                                        {
+                                            "name": "VendorPaymentsOverview.tsx",
+                                            "type": "file"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "PaymentSectionPlaceholder.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "shop",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "ShopActionsDropdown.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "ShopCard.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "ShopDetails.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "ShopModal.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "ShopSkeleton.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "ShopsModule.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "ui",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "ButtonLegacy.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "CardLegacy.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "DataGrid.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "Footer.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "Header.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "InputLegacy.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "alert-dialog.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "badge.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "button.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "calendar.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "card.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "checkbox.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "command.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "dialog.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "dropdown-menu.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "input-group.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "input.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "label.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "phone-input.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "popover.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "radio-group.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "scroll-area.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "select.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "spinner.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "tabs.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "textarea.tsx",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "tooltip.tsx",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "AIChatbot.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "AddVendorModal.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "AdminPaymentDashboard.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "AssetManagementModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "BulkUploadModal.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "DashboardLayout.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "FinancialsModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "GateManagementModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "GateStaffManagement.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "GateTerminal.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "InviteMarketMaster.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "KYCModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "LandingPage.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "MarketAdminApplicationForm.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "MyShopModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "NotificationCenter.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "OrdersModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "PaymentGateway.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "PendingApprovalsModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "ProductCard.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "ProductDetailsModal.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "ProductForm.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "ProfileSettings.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "QRModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "SetGateCounterPassword.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "SetMarketMasterPassword.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "SetVendorPassword.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "SupplierApplicationForm.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "SuppliersNetwork.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "SupplyRequisitions.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "TicketSystem.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "UserApplications.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "UserManagementModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "UserProfile.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "VendorApplicationForm.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "VendorDetailsModal.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "VendorKYCForm.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "VendorModule.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "VendorPaymentDashboard.tsx",
+                            "type": "file"
+                        },
+                        {
+                            "name": "VendorTable.tsx",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "contexts",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "market-selection.tsx",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "gateway",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "auth",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "auth.api.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "auth.query.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "market",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "market.api.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.mutation.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "market.query.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "useMarket.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "shop",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "shop.api.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.mutation.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "shop.query.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "useShop.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "vendor",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "vendor.api.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "vendor.mutation.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "vendor.query.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "api.ts",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "lib",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "regex.ts",
+                            "type": "file"
+                        },
+                        {
+                            "name": "utils.ts",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "services",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "api.ts",
+                            "type": "file"
+                        },
+                        {
+                            "name": "authTest.ts",
+                            "type": "file"
+                        },
+                        {
+                            "name": "mockPayments.ts",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": "types",
+                    "type": "folder",
+                    "children": [
+                        {
+                            "name": "market",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "dto.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "request.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "response.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "shop",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "dto.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "request.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "user",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "dto.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "vendor",
+                            "type": "folder",
+                            "children": [
+                                {
+                                    "name": "dto.ts",
+                                    "type": "file"
+                                },
+                                {
+                                    "name": "request.ts",
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "base.ts",
+                            "type": "file"
+                        },
+                        {
+                            "name": "ui.ts",
+                            "type": "file"
+                        }
+                    ]
+                },
+                {
+                    "name": ".gitignore",
+                    "type": "file"
+                },
+                {
+                    "name": "App.tsx",
+                    "type": "file"
+                },
+                {
+                    "name": "README.md",
+                    "type": "file"
+                },
+                {
+                    "name": "components.json",
+                    "type": "file"
+                },
+                {
+                    "name": "constants.ts",
+                    "type": "file"
+                },
+                {
+                    "name": "index.html",
+                    "type": "file"
+                },
+                {
+                    "name": "index.tsx",
+                    "type": "file"
+                },
+                {
+                    "name": "metadata.json",
+                    "type": "file"
+                },
+                {
+                    "name": "package-lock.json",
+                    "type": "file"
+                },
+                {
+                    "name": "package.json",
+                    "type": "file"
+                },
+                {
+                    "name": "pnpm-lock.yaml",
+                    "type": "file"
+                },
+                {
+                    "name": "products_bulk_import.csv",
+                    "type": "file"
+                },
+                {
+                    "name": "style.css",
+                    "type": "file"
+                },
+                {
+                    "name": "tsconfig.json",
+                    "type": "file"
+                },
+                {
+                    "name": "types.ts",
+                    "type": "file"
+                },
+                {
+                    "name": "vite-env.d.ts",
+                    "type": "file"
+                },
+                {
+                    "name": "vite.config.ts",
+                    "type": "file"
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "generated": "2026-05-18T09:43:37.326Z",
+        "generator": "FileTree Pro Extension",
+        "version": "0.2.0",
+        "showIcons": false,
+        "maxDepth": 10
+    }
+}
