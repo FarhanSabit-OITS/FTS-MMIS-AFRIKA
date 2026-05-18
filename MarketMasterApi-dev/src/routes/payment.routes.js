@@ -5,7 +5,7 @@ const billingController = require('../controllers/billing.controller');
 const paymentAttemptController = require('../controllers/payment-attempt.controller');
 const paymentOpsController = require('../controllers/payment-ops.controller');
 const refundController = require('../controllers/refund.controller');
-const validate = require('../middleware/validate.middleware');
+const { validate } = require('../middleware/validate.middleware');
 const { processTaxPaymentSchema } = require('../schemas/payment.schema');
 const authMiddleware = require('../middleware/auth.middleware');
 

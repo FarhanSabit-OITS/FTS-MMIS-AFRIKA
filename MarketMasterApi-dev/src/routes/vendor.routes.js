@@ -11,7 +11,7 @@ const authMiddleware = require('../middleware/auth.middleware');
 const superAdminMiddleware = require('../middleware/superadmin.middleware');
 const vendorController = require('../controllers/vendor.controller');
 const vendorOnboardingController = require('../controllers/vendor.onboarding.controller');
-const validate = require('../middleware/validate.middleware');
+const { validate } = require('../middleware/validate.middleware');
 const { setupShopSchema } = require('../schemas/vendor.schema');
 
 const adminMiddleware = require('../middleware/admin.middleware');

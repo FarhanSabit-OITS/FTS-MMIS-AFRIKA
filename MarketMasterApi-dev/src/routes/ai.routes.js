@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/auth.middleware');
-const validate = require('../middleware/validate.middleware');
+const { validate } = require('../middleware/validate.middleware');
 const aiController = require('../controllers/ai.controller');
 const { chatSchema, summarizeTicketSchema } = require('../schemas/ticket.schema');
 

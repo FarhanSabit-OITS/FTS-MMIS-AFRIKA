@@ -19,7 +19,7 @@ export default defineConfig({
     ],
     proxy: {
       "/api": {
-        target: "https://mmisafrika.com/",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
     },
