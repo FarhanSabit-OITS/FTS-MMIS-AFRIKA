@@ -287,3 +287,91 @@ exports.recordExit = async (req, res) => {
         return res.status(500).json({ success: false, message: 'Internal server error' });
     }
 };
+
+/**
+ * GET /api/market/tokens/vehicle/:plateNumber
+ * Get vehicle history and active overstay alerts
+ */
+exports.getVehicleHistory = async (req, res) => {
+    try {
+        const { plateNumber } = req.params;
+        const { marketId } = req.user;
+
+        if (!plateNumber) {
+             return res.status(400).json({ success: false, message: 'Plate number is required' });
+        }
+
+        // Fetch the most recent tokens for this vehicle (case-insensitive)
+        const tokens = await prisma.marketToken.findMany({
+            where: {
+                vehicleNumber: {
+                    equals: plateNumber,
+                    mode: 'insensitive'
+                },
+                marketId
+            },
+            orderBy: {
+                createdAt: 'desc'
+            },
+            take: 5,
+            include: {
+                gateOperations: {
+                    orderBy: { createdAt: 'desc' }
+                }
+            }
+        });
+
+        if (!tokens || tokens.length === 0) {
+            return res.status(200).json({
+                success: true,
+                data: {
+                    hasHistory: false,
+                    activeToken: null,
+                    overstayFee: 0,
+                    driverDetails: null
+                }
+            });
+        }
+
+        const latestToken = tokens[0];
+        
+        let activeToken = null;
+        let overstayFee = 0;
+        
+        // Active token is one that hasn't been EXITED/USED
+        if (latestToken.status === 'ACTIVE' || latestToken.status === 'PENDING') {
+            activeToken = latestToken;
+            
+            // Calculate overstay fees (assume 24 hours allowed, then 5000 UGX per day)
+            const entryTime = new Date(activeToken.issuedAt).getTime();
+            const now = new Date().getTime();
+            const hoursStayed = (now - entryTime) / (1000 * 60 * 60);
+            
+            if (hoursStayed > 24) {
+                const daysOverstayed = Math.floor(hoursStayed / 24);
+                overstayFee = daysOverstayed * 5000; // Base rate UGX
+            }
+        }
+        
+        const driverDetails = {
+            visitorName: latestToken.visitorName || '',
+            identificationNumber: latestToken.metadata?.identificationNumber || '',
+            vehicleType: latestToken.vehicleType || '',
+            supplierIdentifier: latestToken.user ? latestToken.user.email : ''
+        };
+
+        return res.status(200).json({
+            success: true,
+            data: {
+                hasHistory: true,
+                history: tokens,
+                activeToken,
+                overstayFee,
+                driverDetails
+            }
+        });
+    } catch (err) {
+        console.error('getVehicleHistory error:', err);
+        return res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+};

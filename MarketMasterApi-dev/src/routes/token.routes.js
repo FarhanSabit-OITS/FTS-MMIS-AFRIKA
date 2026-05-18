@@ -5,6 +5,7 @@ const authMiddleware = require('../middleware/auth.middleware');
 
 // All token routes require authentication
 router.post('/entry', authMiddleware, tokenController.generateEntryToken);
+router.get('/vehicle/:plateNumber', authMiddleware, tokenController.getVehicleHistory);
 router.get('/:code', authMiddleware, tokenController.getTokenDetails);
 router.post('/dispatch', authMiddleware, tokenController.recordStockDispatch);
 router.post('/exit', authMiddleware, tokenController.recordExit);

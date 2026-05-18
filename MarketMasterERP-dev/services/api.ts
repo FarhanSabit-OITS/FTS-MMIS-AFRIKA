@@ -1052,6 +1052,7 @@ export const ApiService = {
     getDetails: (code: string) => api.get(`/market/tokens/${code}`),
     recordDispatch: (data: any) => api.post("/market/tokens/dispatch", data),
     recordExit: (data: any) => api.post("/market/tokens/exit", data),
+    getVehicleHistory: (plateNumber: string) => api.get(`/market/tokens/vehicle/${plateNumber}`),
   },
 };
 

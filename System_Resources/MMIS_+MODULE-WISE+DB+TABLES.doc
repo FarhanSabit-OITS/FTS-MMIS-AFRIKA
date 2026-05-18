@@ -1,0 +1,699 @@
+Date: Mon, 13 Apr 2026 23:10:01 +0000 (UTC)
+Message-ID: <1773828959.97.1776121801705@9688be3f37a7>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_96_1093533840.1776121801704"
+
+------=_Part_96_1093533840.1776121801704
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns:o=3D'urn:schemas-microsoft-com:office:office'
+      xmlns:w=3D'urn:schemas-microsoft-com:office:word'
+      xmlns:v=3D'urn:schemas-microsoft-com:vml'
+      xmlns=3D'urn:w3-org-ns:HTML'>
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <title>MMIS: MODULE-WISE DB TABLES</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font: var(--ds-font-body-small, Arial, Helvetica, FreeSans, sans-se=
+rif);
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: var(--ds-surface, #fff) !important;
+        color: var(--ds-text, #000) !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: var(--ds-text, #000);
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        page-break-after: avoid;
+    }
+
+    pre {
+        font: var(--ds-font-code, Monaco, "Courier New", monospace);
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+    <h1>MMIS: MODULE-WISE DB TABLES</h1>
+    <div class=3D"Section1">
+        <h2 local-id=3D"759d5529-bc4d-4b7f-ae4d-2470935e3f2a" id=3D"MMIS:MO=
+DULE-WISEDBTABLES-=F0=9F=97=83=EF=B8=8FCOMPREHENSIVESYSTEMENTITIES&amp;TABL=
+ES"><strong>=F0=9F=97=83=EF=B8=8F <u>COMPREHENSIVE SYSTEM ENTITIES &amp; TA=
+BLES</u></strong></h2>
+<h3 local-id=3D"a49671bc-1bcf-43dd-a374-a5d3886435a6" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module1:UserManagement&amp;Authentication"><strong><u>Module 1: U=
+ser Management &amp; Authentication</u></strong></h3>
+<p local-id=3D"8e0b527a-bcff-447a-85f3-9cd0eabb2915"><em>-- User Management=
+</em></p>
+<blockquote local-id=3D"3cef42e3-befb-4a93-9ebb-f8aa8d3055e6">
+<p local-id=3D"8a9b4295-aada-4034-8062-94a94cc16ec7">users (id, email, pass=
+word_hash, role_id, market_id, first_name, last_name, phone, avatar_url, to=
+tp_secret, totp_enabled, is_active, is_verified, last_login, login_attempts=
+, locked_until, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"a63da153-e28b-4db5-b5c5-92416e9ecb94"><em>-- Role &amp; Perm=
+ission System</em></p>
+<blockquote local-id=3D"7eca0e0f-c31b-4b2a-9cfb-35c514d3f609">
+<p local-id=3D"79be10c4-248c-40ba-b05f-478e06b461c7">roles (id, name, descr=
+iption, level, parent_id, jurisdiction, created_at)</p>
+<p local-id=3D"4362738a-89eb-4258-bb98-a38b81824885">permissions (id, modul=
+e_name, operation_name, description, created_at)</p>
+<p local-id=3D"2ef1fa45-0748-4c8d-9d08-f0b4836ea264">role_permissions (role=
+_id, permission_id, status, assigned_at, assigned_by)</p>
+</blockquote>
+<p local-id=3D"e7513ba1-c96d-4d8b-ba7b-383be8a684af"><em>-- Session Managem=
+ent</em></p>
+<blockquote local-id=3D"496129d1-c8a8-447e-94a8-b8c9b77d345c">
+<p local-id=3D"479c38ef-0d43-409c-b714-a6a8cf1d8999">user_sessions (id, use=
+r_id, device_info, login_time, last_active, expires_at, is_revoked)</p>
+</blockquote>
+<p local-id=3D"bd77f65d-c9bf-4c1f-8a41-f19201faa6d9"><em>-- Audit &amp; Sec=
+urity</em></p>
+<blockquote local-id=3D"56386e51-2020-488f-92e3-c7a9b992ea23">
+<p local-id=3D"cd3c4899-d13e-4ee0-9456-a939b23b6fbd">audit_logs (id, user_i=
+d, role_id, action, module, resource_id, old_values, new_values, ip_address=
+, user_agent, timestamp)</p>
+<p local-id=3D"fed468ad-94c1-4a29-bed6-a6d98b70df00">login_attempts (id, em=
+ail, ip_address, user_agent, success, attempted_at)</p>
+</blockquote>
+<h3 local-id=3D"7a8267e9-9a4c-40a9-b9e4-cd875aee7ec1" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module2:Market&amp;ShopManagement"><strong><u>Module 2: Market &a=
+mp; Shop Management</u></strong></h3>
+<p local-id=3D"0526a215-6c32-408d-9c35-40ae1b09555b"><em>-- Market Structur=
+e</em></p>
+<blockquote local-id=3D"1312e063-07c4-4d34-92ac-d956c4640355">
+<p local-id=3D"879253dd-7a42-41be-8a45-35d026da352d">markets (id, name, des=
+cription, code, location, level, parent_market_id, revenue_department_code,=
+ government_id, is_active, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"05a1e016-e606-4a6f-bb6f-57c75cf1030f"><em>-- Market Levels &=
+amp; Shops</em></p>
+<blockquote local-id=3D"f8f6aa7e-66ac-4a1d-81dd-8c34d8d807b6">
+<p local-id=3D"7ccf6aa7-4d09-4003-b3ba-904a6e7e0358">market_levels (id, mar=
+ket_id, level_name, level_number, description, floor_plan_url, is_active, c=
+reated_at)</p>
+<p local-id=3D"62b10fb5-9de0-41ac-a266-5d23e9e3e239">shops (id, market_id, =
+level_id, shop_number, name, size, rental_rate, status, facilities, created=
+_at)</p>
+</blockquote>
+<p local-id=3D"26a2f42b-39ea-41e9-9be6-71ecbb7f9d5b"><em>-- Market Administ=
+ration</em></p>
+<blockquote local-id=3D"614824eb-23b0-4d15-9f69-9e6db8d4bfe7">
+<p local-id=3D"179558c5-b0bf-457b-98ae-988844212920">market_admins (id, mar=
+ket_id, user_id, role_type, assigned_at, assigned_by)</p>
+</blockquote>
+<p local-id=3D"ee96e537-b220-431f-a946-36c34b198ecc"><em>-- Facility Manage=
+ment</em></p>
+<blockquote local-id=3D"3ef3a6ea-37b8-45ba-9cb8-785b22912377">
+<p local-id=3D"fcd322b1-2411-4a06-bd99-289f8be82c60">facilities (id, market=
+_id, name, type, location, capacity, status, created_at)</p>
+</blockquote>
+<h3 local-id=3D"ea52bdc4-81d4-4ae3-a761-4f857a3e15cb" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module3:Notification&amp;CommunicationSystem"><strong><u>Module 3=
+: Notification &amp; Communication System</u></strong></h3>
+<p local-id=3D"ad0b0188-b7de-405f-946c-dc7c39ab7c6f"><em>-- Notification Ma=
+nagement</em></p>
+<blockquote local-id=3D"8b10124e-7252-4da5-9073-c2a1bcd91119">
+<p local-id=3D"7a80af1f-5c6e-417d-b6ce-023588d5a5c5">notifications (id, typ=
+e, category, priority, subject, content, template_id, sender_id, recipient_=
+id, market_id, status, scheduled_at, sent_at, read_at, metadata, created_at=
+, updated_at)</p>
+</blockquote>
+<p local-id=3D"d33ea79b-f801-4349-99c0-c0e9dea57110"><em>-- Templates &amp;=
+ Channels</em></p>
+<blockquote local-id=3D"404860ae-353d-4ae8-ac99-8baaec20f1b9">
+<p local-id=3D"aa99fe09-7200-47ca-b132-fe34392f9d39">notification_templates=
+ (id, name, type, subject_template, content_template, variables, is_active,=
+ created_by, created_at)</p>
+<p local-id=3D"f2177257-b01a-4915-b060-8c475b714865">notification_channels =
+(id, name, type, configuration, is_active, created_at)</p>
+</blockquote>
+<p local-id=3D"6dd3d32a-1bf1-4f46-9dc8-5679f1d24840"><em>-- Message Queue</=
+em></p>
+<blockquote local-id=3D"ed5ae17f-3726-4d36-b8a6-5672cf471cc2">
+<p local-id=3D"b69f3da5-d782-489e-8d95-9d1778116d59">message_queue (id, not=
+ification_id, channel_id, recipient, payload, status, attempts, last_attemp=
+t, created_at)</p>
+</blockquote>
+<p local-id=3D"e8e82fff-beac-4319-b061-a405d74b2e0b"><em>-- Delivery Tracki=
+ng</em></p>
+<blockquote local-id=3D"a04cc76a-4f1c-48bb-9e1f-8e8c3d884cdf">
+<p local-id=3D"16d03443-bf45-4e4e-b31e-2d595578478a">sms_logs (id, notifica=
+tion_id, recipient, message, status, gateway_response, sent_at, delivered_a=
+t)</p>
+<p local-id=3D"3503419d-4788-4d65-b8ad-d05e65e2e410">email_logs (id, notifi=
+cation_id, recipient, subject, status, gateway_response, sent_at, delivered=
+_at)</p>
+</blockquote>
+<h3 local-id=3D"ddd815cf-b821-40da-8f99-87ee10867a7c" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module4:DocumentManagementSystem"><strong><u>Module 4: Document M=
+anagement System</u></strong></h3>
+<p local-id=3D"fb601f22-a032-4c1d-adfb-1466021d223d"><em>-- Document Storag=
+e</em></p>
+<blockquote local-id=3D"3f365e3f-5252-4ab1-9766-f3244ac51e3c">
+<p local-id=3D"a29117c1-978c-426c-b6af-6e9925939a23">documents (id, name, d=
+escription, file_name, file_path, file_size, mime_type, file_extension, ver=
+sion, parent_version_id, category, market_id, uploaded_by, access_level, is=
+_encrypted, encryption_key, metadata, ocr_text, thumbnail_path, status, exp=
+ires_at, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"859af81f-31d9-48b2-a2e1-fad8d2a26d8c"><em>-- Access Control<=
+/em></p>
+<blockquote local-id=3D"5863e873-8a25-4b41-ad20-e5cfe48df7e3">
+<p local-id=3D"6a329316-809e-4dcc-8acb-3fdb16029498">document_permissions (=
+id, document_id, user_id, role_id, permission_type, granted_by, granted_at,=
+ expires_at)</p>
+</blockquote>
+<p local-id=3D"51ab0228-cc93-4720-8445-81aeeb0f3db8"><em>-- Categories &amp=
+; Templates</em></p>
+<blockquote local-id=3D"ad07d37a-20ed-4f77-8409-5ca2ac56f0ba">
+<p local-id=3D"6d71e0b8-d20e-4cd8-8167-abf48c1aef71">document_categories (i=
+d, name, parent_id, market_id, allowed_types, max_file_size, retention_days=
+, created_at)</p>
+<p local-id=3D"ac920110-3b76-4a4f-b317-354187f82f7c">document_templates (id=
+, name, category_id, file_path, variables, is_active, created_by, created_a=
+t)</p>
+</blockquote>
+<p local-id=3D"1c79cb71-483a-4044-a1d7-8fc4dea44db9"><em>-- OCR &amp; Proce=
+ssing</em></p>
+<blockquote local-id=3D"a6909ead-bbde-41f5-bdd3-f33010c102e8">
+<p local-id=3D"2f0b9767-ba7b-4c16-b1a7-9084b3870685">ocr_results (id, docum=
+ent_id, extracted_text, confidence, processed_at)</p>
+</blockquote>
+<h3 local-id=3D"71941d5d-8105-4ac0-9e66-e1b3346a6a17" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module5:QRCodeEngine&amp;TokenManagement"><strong><u>Module 5: QR=
+ Code Engine &amp; Token Management</u></strong></h3>
+<p local-id=3D"db60bff0-be5b-4f23-bf3f-25cb5619982d"><em>-- QR Code Managem=
+ent</em></p>
+<blockquote local-id=3D"f4653b42-b1c2-4df7-8585-d1192ba3c410">
+<p local-id=3D"10e6411a-c0d5-46be-9d2c-ff07d78aa4ef">qr_codes (id, code, ty=
+pe, data, title, description, market_id, created_by, size, color_dark, colo=
+r_light, logo_path, error_correction_level, is_encrypted, encryption_key, d=
+igital_signature, max_scans, scan_count, is_active, valid_from, expires_at,=
+ created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"1bc08565-3ca0-4509-8c1d-7ad6f5a949fa"><em>-- Scan Tracking</=
+em></p>
+<blockquote local-id=3D"03cafa50-d727-4a5e-9e23-a65203145011">
+<p local-id=3D"e63cdedd-dc87-4072-951e-667b0800bb77">qr_scans (id, qr_code_=
+id, scanned_by, device_info, location, scan_data, is_valid, validation_mess=
+age, created_at)</p>
+</blockquote>
+<p local-id=3D"52fa1b6d-eff6-4423-b192-c87593f0bc16"><em>-- Templates</em><=
+/p>
+<blockquote local-id=3D"f33e48ca-2401-4209-9fc4-5304b7b43d51">
+<p local-id=3D"e1a6eb07-c4f4-4c7b-861a-927255607b4b">qr_templates (id, name=
+, type, size, color_dark, color_light, logo_path, error_correction_level, b=
+ackground_image, style, is_default, market_id, created_by, created_at)</p>
+</blockquote>
+<p local-id=3D"fdaa19e7-666d-4972-b889-7bc1c34a0b2a"><em>-- Token System</e=
+m></p>
+<blockquote local-id=3D"0a61b4e3-1ec6-4ed0-b232-12961d8839e1">
+<p local-id=3D"0737921d-930e-4cfc-9eaa-1299292e28a6">gate_tokens (id, token=
+_value, token_type, qr_code_id, purpose, vehicle_type, vehicle_number, driv=
+er_name, driver_phone, driver_id_number, market_id, vendor_id, supplier_id,=
+ status, generated_by, generated_at, used_at, expires_at, is_blacklisted, b=
+lacklist_reason, metadata, created_at)</p>
+</blockquote>
+<p local-id=3D"a0b81593-7fc3-4497-b609-9098add1671d"><em>-- Gate Infrastruc=
+ture</em></p>
+<blockquote local-id=3D"1f94825d-9a08-4ba2-8c3e-7707a9e033a0">
+<p local-id=3D"6a98add1-0ce7-4e14-bada-c81326e310bf">gates (id, name, code,=
+ market_id, type, location, description, cctv_camera_id, access_control_id,=
+ license_plate_reader_id, operating_hours, is_24_hours, is_operational, cur=
+rent_status, last_maintenance, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"93f76c29-0d96-4e6e-bcae-9376b9b79baa"><em>-- Transaction Pro=
+cessing</em></p>
+<blockquote local-id=3D"8d190b50-d5e2-4b44-91e4-2a4cb2a789f3">
+<p local-id=3D"770730cb-3626-443e-acf5-0772396f6bdc">gate_transactions (id,=
+ token_id, gate_id, transaction_type, vehicle_number, driver_name, verified=
+_by, verification_method, verification_data, transaction_time, processing_t=
+ime, has_stock, stock_verified, vehicle_image_path, license_plate_image_pat=
+h, status, notes, created_at)</p>
+</blockquote>
+<p local-id=3D"c8245bd8-16e6-4d2a-881e-f87ac53f2118"><em>-- Vehicle Managem=
+ent</em></p>
+<blockquote local-id=3D"ba8033b3-8134-4e44-a7d3-486a4dfe941e">
+<p local-id=3D"9f2b57df-927c-4f08-8b3b-19bb2e2d0ba9">vehicle_registrations =
+(id, vehicle_number, vehicle_type, owner_name, owner_phone, owner_id, marke=
+t_id, is_blacklisted, blacklist_reason, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"aeccb7e1-2e8d-4e88-bdcd-e9598caf61fd"><em>-- Access Control<=
+/em></p>
+<blockquote local-id=3D"9977833a-9436-4d9e-a55f-77625ab7968c">
+<p local-id=3D"a8660847-83b9-441f-b19d-b9b31bb8cd75">access_logs (id, gate_=
+id, user_id, access_type, access_time, status, notes)</p>
+<p local-id=3D"f356134a-5438-424e-881f-f6c8eab2f3fa">license_plate_reads (i=
+d, gate_id, vehicle_number, image_path, confidence, read_time, processed)</=
+p>
+</blockquote>
+<h3 local-id=3D"20ebeb5f-fe76-4006-8717-4e8f9aa7a7a1" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module7:RevenueManagementSystem"><strong><u>Module 7: Revenue Man=
+agement System</u></strong></h3>
+<p local-id=3D"0a2dfa28-e545-45bd-a38c-5a59a26d37fe"><em>-- Financial Accou=
+nts</em></p>
+<blockquote local-id=3D"5861473b-7f29-435a-8ca3-56b427cc3aa0">
+<p local-id=3D"e63ccb64-5c4f-4576-95dd-b780b38691c8">revenue_accounts (id, =
+account_number, account_type, owner_id, market_id, balance, currency, statu=
+s, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"9c321f52-b5ac-416c-ae37-789bfe8c4165"><em>-- Invoicing Syste=
+m</em></p>
+<blockquote local-id=3D"07f8a7ee-d2ab-4604-b626-6d0dbf480adf">
+<p local-id=3D"57ca7376-cbcc-455a-9cad-b48c61e3bed5">invoices (id, invoice_=
+number, type, account_id, market_id, vendor_id, subtotal, tax_amount, disco=
+unt_amount, total_amount, currency, billing_period_start, billing_period_en=
+d, issue_date, due_date, paid_date, status, payment_status, items, metadata=
+, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"9cfc1624-a6a4-4d4d-919f-c173c22da100"><em>-- Transaction Pro=
+cessing</em></p>
+<blockquote local-id=3D"d49ba5db-aa7a-4479-b5fe-f11bbbc45b38">
+<p local-id=3D"9ab1a60a-4ba1-45cc-b289-cd53b4897138">transactions (id, tran=
+saction_reference, type, from_account_id, to_account_id, invoice_id, amount=
+, currency, exchange_rate, payment_method, payment_gateway, gateway_transac=
+tion_id, gateway_response, vat_amount, vat_rate, status, processed_by, proc=
+essed_at, metadata, created_at)</p>
+</blockquote>
+<p local-id=3D"229ee14d-4629-40af-aba5-5558c5927a01"><em>-- Tax Configurati=
+on</em></p>
+<blockquote local-id=3D"e504ecd8-d2c1-4226-bee2-63d62b28a28d">
+<p local-id=3D"b9620d17-00ed-4ef5-9843-f35abbbdf24a">tax_configurations (id=
+, name, tax_type, rate, applicable_to, market_id, effective_from, effective=
+_until, is_active, created_by, created_at)</p>
+</blockquote>
+<p local-id=3D"3f55cb84-13cb-4347-8833-e209d2b3fc7d"><em>-- Payment Plans</=
+em></p>
+<blockquote local-id=3D"d7e4fa75-9278-4b6e-9590-425ecfa1d73c">
+<p local-id=3D"b0c7864d-11d3-4d7e-a48a-2d93feac6479">payment_plans (id, inv=
+oice_id, total_amount, installment_count, frequency, start_date, status, cr=
+eated_at)</p>
+</blockquote>
+<h3 local-id=3D"f4fb91a1-05f6-4eb4-8d6c-303a145d9f9c" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module8:Inventory&amp;StockManagement"><strong><u>Module 8: Inven=
+tory &amp; Stock Management</u></strong></h3>
+<p local-id=3D"869cc310-cc58-4446-91b3-9443a1273fd5"><em>-- Product Catalog=
+</em></p>
+<blockquote local-id=3D"2600c82b-a7e4-4348-acc1-487611c0e26a">
+<p local-id=3D"6688ce7a-26af-40db-bcbb-6834d93d817c">products (id, sku, nam=
+e, description, category_id, brand, unit_of_measure, cost_price, selling_pr=
+ice, vat_rate, min_stock_level, max_stock_level, is_trackable, barcode, qr_=
+code_id, image_path, status, created_by, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"0f245f24-c7fe-48f6-8fe3-d77acde59d75"><em>-- Inventory Manag=
+ement</em></p>
+<blockquote local-id=3D"89dd4f0f-c897-42b1-8fab-c38b41e94fc4">
+<p local-id=3D"2ee9dc16-b797-446b-9f8a-891f63d01871">inventory (id, product=
+_id, market_id, location_id, quantity, reserved_quantity, available_quantit=
+y, batch_number, expiry_date, manufacturing_date, unit_cost, total_value, s=
+tatus, last_counted_at, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"f85022b4-f3a6-43f4-9c95-d9656604dbe9"><em>-- Stock Movements=
+</em></p>
+<blockquote local-id=3D"fb4ec4b3-f8f1-4fa9-bbfe-b057f7677254">
+<p local-id=3D"293845a9-644e-4b4b-803a-33d547860bbe">stock_movements (id, p=
+roduct_id, market_id, movement_type, quantity, unit_cost, from_location_id,=
+ to_location_id, from_market_id, to_market_id, reference_type, reference_id=
+, gate_transaction_id, performed_by, verified_by, movement_date, movement_t=
+ime, notes, metadata, created_at)</p>
+</blockquote>
+<p local-id=3D"6c1ebbda-7845-4b88-b07c-9d321ca34988"><em>-- Supplier Manage=
+ment</em></p>
+<blockquote local-id=3D"4b2eb487-d16b-44fb-b48a-11dad882cd4d">
+<p local-id=3D"eb3c8f26-95b8-4b52-ac74-c1ea3854c038">suppliers (id, name, c=
+ontact_person, email, phone, address, tax_number, business_registration, ra=
+ting, total_orders, successful_orders, bank_account, status, registered_by,=
+ created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"4a245c0d-97f5-4321-aeec-835c15d4eeb8"><em>-- Warehouse Manag=
+ement</em></p>
+<blockquote local-id=3D"92d365f3-ff78-42cb-8a36-38532b2899e0">
+<p local-id=3D"5c7f1861-c5a3-43de-af46-01e0f4796804">inventory_locations (i=
+d, market_id, name, type, location_code, parent_location_id, capacity, curr=
+ent_occupancy, is_active, created_at)</p>
+</blockquote>
+<h3 local-id=3D"0816cff3-d667-4f0e-9a3f-4e0d8a76afe8" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module9:PointofSale(POS)System"><strong><u>Module 9: Point of Sal=
+e (POS) System</u></strong></h3>
+<p local-id=3D"579070f7-a3a2-4986-9db3-5b0db2014cd8"><em>-- POS Hardware</e=
+m></p>
+<blockquote local-id=3D"b5734d34-9742-4e11-864c-424315235e34">
+<p local-id=3D"f8154c3c-4386-4d82-bbe6-b8d8c757b098">pos_terminals (id, ter=
+minal_id, name, market_id, vendor_id, location, device_type, device_identif=
+ier, printer_connected, cash_drawer_connected, currency, tax_configuration,=
+ receipt_template, status, last_sync_at, is_online, created_at, updated_at)=
+</p>
+</blockquote>
+<p local-id=3D"79f7a60d-6c88-483c-bedc-0bfa611bb067"><em>-- Sales Transacti=
+ons</em></p>
+<blockquote local-id=3D"ba317655-8af1-4052-923b-ca5126b28d37">
+<p local-id=3D"709e3917-965f-444a-84bc-48850251f3ce">pos_transactions (id, =
+transaction_id, terminal_id, market_id, vendor_id, customer_id, customer_na=
+me, customer_phone, subtotal, discount_amount, tax_amount, total_amount, am=
+ount_tendered, change_amount, payment_method, payment_status, gateway_trans=
+action_id, gateway_response, items, receipt_number, receipt_data, is_synced=
+, sync_attempts, transaction_time, created_at)</p>
+</blockquote>
+<p local-id=3D"33c59a7f-4937-45c7-a16b-b86fc1294a31"><em>-- Customer Manage=
+ment</em></p>
+<blockquote local-id=3D"db9b4c27-f0f9-4b02-8dba-7f647d1da40c">
+<p local-id=3D"1a90b9cf-f91c-4f19-8a1a-1aede17f310c">customer_profiles (id,=
+ user_id, customer_code, loyalty_points, total_purchases, preferred_payment=
+_method, tax_number, status, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"b57423ad-74a2-454b-a059-d53ce48b01e7"><em>-- Loyalty Program=
+s</em></p>
+<blockquote local-id=3D"5b705315-d9d4-4b2c-8b28-ad2c9667af09">
+<p local-id=3D"5ae09d0d-a951-4b77-acde-4ab7d5c641fc">loyalty_programs (id, =
+name, market_id, points_per_amount, redemption_rules, benefits, is_active, =
+created_at)</p>
+</blockquote>
+<h3 local-id=3D"c3c3988c-169c-4fa2-80b5-91eebd62364d" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module10:PaymentGatewayIntegration"><strong><u>Module 10: Payment=
+ Gateway Integration</u></strong></h3>
+<p local-id=3D"139e427b-98d0-4e69-a8b1-0a2dbc74121e"><em>-- Gateway Configu=
+ration</em></p>
+<blockquote local-id=3D"89ec5add-bc43-462e-8c3d-7f1d07879a93">
+<p local-id=3D"0d1a068d-13f4-4412-abe5-15bbb4e40c51">payment_gateways (id, =
+name, type, is_active, api_configuration, webhook_url, minimum_amount, maxi=
+mum_amount, transaction_fee, last_health_check, health_status, created_at, =
+updated_at)</p>
+</blockquote>
+<p local-id=3D"4ee3b42b-ea07-44ed-ae66-9b0450f81e9e"><em>-- Transaction Pro=
+cessing</em></p>
+<blockquote local-id=3D"f37358b3-fd0d-435e-bb08-c85ea0c0ef25">
+<p local-id=3D"94e4f365-1a62-4206-80f0-6a76ecf61bea">gateway_transactions (=
+id, gateway_id, pos_transaction_id, external_transaction_id, amount, curren=
+cy, fee_amount, request_data, response_data, webhook_data, status, status_m=
+essage, initiated_at, processed_at, completed_at, created_at, updated_at)</=
+p>
+</blockquote>
+<p local-id=3D"61960439-846f-4469-b90a-ebbb971ea52d"><em>-- Reconciliation<=
+/em></p>
+<blockquote local-id=3D"2131bbe6-77df-4125-8c26-95e1a00f9c03">
+<p local-id=3D"834f5519-3228-48d0-9e20-d07563213c14">payment_reconciliation=
+s (id, gateway_id, reconciliation_date, total_transactions, total_amount, m=
+atched_transactions, unmatched_transactions, status, processed_by, processe=
+d_at, created_at)</p>
+</blockquote>
+<h3 local-id=3D"adda7be4-b71f-4122-bf94-4d50875b59bc" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module11:IoT&amp;CCTVManagement"><strong><u>Module 11: IoT &amp; =
+CCTV Management</u></strong></h3>
+<p local-id=3D"5a732327-1657-4ac9-acef-b4dc47cc0e46"><em>-- Device Manageme=
+nt</em></p>
+<blockquote local-id=3D"bdb0d1a8-ae99-4db6-9b28-f480f7394505">
+<p local-id=3D"0ed7f95d-fca9-4f80-8e6e-85e2ac1a88f6">iot_devices (id, devic=
+e_id, name, type, subtype, market_id, location, installation_date, model, m=
+anufacturer, specifications, firmware_version, ip_address, mac_address, con=
+nection_type, status, last_seen_at, configuration, stream_url, api_endpoint=
+, last_maintenance_date, next_maintenance_date, maintenance_notes, created_=
+at, updated_at)</p>
+</blockquote>
+<p local-id=3D"d3405382-7d5a-4b62-8885-0275d0b04ce3"><em>-- CCTV Streaming<=
+/em></p>
+<blockquote local-id=3D"25c47b79-bdb4-47d5-993e-b7a14571e29f">
+<p local-id=3D"14437f75-95a9-4588-9aa7-eda75135fa44">cctv_feeds (id, device=
+_id, name, stream_url, stream_type, is_live, is_public, is_recording, reten=
+tion_days, storage_path, motion_detection_enabled, face_recognition_enabled=
+, object_detection_enabled, status, last_activity, created_at, updated_at)<=
+/p>
+</blockquote>
+<p local-id=3D"ea88a316-9022-4521-ab65-21508882c181"><em>-- Alert System</e=
+m></p>
+<blockquote local-id=3D"aba0e7c7-e058-49e5-89b1-3d55d949cefd">
+<p local-id=3D"fffdd63a-4d91-4004-9e3e-0dff843f3202">iot_alerts (id, device=
+_id, alert_type, severity, trigger_value, threshold_value, alert_message, i=
+mage_path, video_clip_path, status, acknowledged_by, acknowledged_at, resol=
+ved_by, resolved_at, created_at)</p>
+</blockquote>
+<p local-id=3D"b940777f-6eb8-4436-9170-58eae40b727c"><em>-- Video Storage</=
+em></p>
+<blockquote local-id=3D"702f7279-27f7-46d1-81f8-489da40e17fd">
+<p local-id=3D"649faab4-6684-495a-839d-afa21a67620c">video_recordings (id, =
+device_id, start_time, end_time, duration, file_path, file_size, format, re=
+solution, frame_rate, quality, events_detected, thumbnail_path, expires_at,=
+ is_archived, created_at)</p>
+</blockquote>
+<h3 local-id=3D"221d69ed-3e03-4ea7-a928-d97c50fccc4b" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module12:Analytics&amp;Reporting"><strong><u>Module 12: Analytics=
+ &amp; Reporting</u></strong></h3>
+<p local-id=3D"4eafe383-0ccd-40fb-8a05-718f74f1ed84"><em>-- Report Definiti=
+ons</em></p>
+<blockquote local-id=3D"c8de07b0-d759-45c1-96b8-2926989db82b">
+<p local-id=3D"99b28273-857b-4f0f-a633-542a94360c80">report_definitions (id=
+, name, type, category, parameters, sql_query, template, schedule, is_activ=
+e, created_by, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"03732a5e-ae96-4d1d-a556-d706e8db0bbd"><em>-- Report Scheduli=
+ng</em></p>
+<blockquote local-id=3D"889cdc63-d415-4a27-896c-c34a69d53583">
+<p local-id=3D"87da2461-464d-4645-800a-09e237535046">report_schedules (id, =
+report_definition_id, frequency, start_date, end_date, next_run, last_run, =
+status, created_by, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"dcca274b-2db8-408d-b4d8-6605f273bbeb"><em>-- Dashboard Manag=
+ement</em></p>
+<blockquote local-id=3D"65937b5d-64ea-425f-9196-18d5b1ef919d">
+<p local-id=3D"6bfa8c40-11ee-4a05-a808-88d78e1e80cc">dashboard_widgets (id,=
+ name, type, data_source, configuration, refresh_interval, position, is_pub=
+lic, created_by, created_at, updated_at)</p>
+</blockquote>
+<p local-id=3D"803a243d-ba23-48dd-9a8e-6ae67689931f"><em>-- Data Export</em=
+></p>
+<blockquote local-id=3D"c2f12163-c8da-4671-af8b-508f638cf61c">
+<p local-id=3D"592f6827-4f67-476c-87e0-6c0f1d500880">data_exports (id, name=
+, format, filters, file_path, file_size, status, created_by, created_at, co=
+mpleted_at)</p>
+</blockquote>
+<p local-id=3D"94012b74-12cf-44ef-92db-9fece6f7921d"><em>-- Analytics Cache=
+</em></p>
+<blockquote local-id=3D"1d5d9600-ed3f-4dbc-ab34-40928722c41a">
+<p local-id=3D"b9d067aa-7010-4d95-8e3b-d7ebd08d50ed">analytics_cache (id, c=
+ache_key,data, expires_at, created_at, updated_at)</p>
+</blockquote>
+<h1 local-id=3D"ee304668-c111-4c47-8d86-a075fa65dc75" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-SupportModules:"><strong><u>Support Modules:</u></strong></h1>
+<h3 local-id=3D"fd29585b-50cd-4f99-a7a9-8918678d9dca" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Module13:Security&amp;ComplianceModule"><strong><u>Module 13:</u>=
+ </strong>Security &amp; Compliance Module</h3>
+<h3 local-id=3D"221d69ed-3e03-4ea7-a928-d97c50fccc4b" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Sub-Modules:"><strong><u>Sub-Modules:</u></strong></h3>
+<h3 local-id=3D"221d69ed-3e03-4ea7-a928-d97c50fccc4b" style=3D"margin-left:=
+ 30.0px;" id=3D"MMIS:MODULE-WISEDBTABLES-1.KYC,RBAC,AuthModule"><strong>1. =
+KYC, RBAC, Auth Module</strong></h3>
+<h3 local-id=3D"221d69ed-3e03-4ea7-a928-d97c50fccc4b" style=3D"margin-left:=
+ 30.0px;" id=3D"MMIS:MODULE-WISEDBTABLES-2.DocumentGeneration&amp;Managemen=
+tEngine">2. Document Generation &amp; Management Engine</h3>
+<h1 local-id=3D"55295149-c0c9-4169-8240-4b4789ca6bd9" id=3D"MMIS:MODULE-WIS=
+EDBTABLES-Generative&amp;SystemSupportEngines:"><strong><u>Generative &amp;=
+ System Support Engines:</u></strong></h1>
+<h3 local-id=3D"6762da31-5599-4ace-83fe-5c0ccaeebc50" style=3D"margin-left:=
+ 30.0px;" id=3D"MMIS:MODULE-WISEDBTABLES-1.QR/Barcode/Hash/TOTPGeneration&a=
+mp;ManagementEngine"><strong>1. QR/Barcode/Hash/TOTP Generation &amp; Manag=
+ement Engine</strong></h3>
+<h3 local-id=3D"0e688a99-445f-47a2-adab-09dd6674975c" style=3D"margin-left:=
+ 30.0px;" id=3D"MMIS:MODULE-WISEDBTABLES-2.LinkGeneration&amp;ManagementEng=
+ine"><strong>2. Link Generation &amp; Management Engine</strong></h3>
+<h3 style=3D"margin-left: 30.0px;" id=3D"MMIS:MODULE-WISEDBTABLES-3.AIEngin=
+e:SmartFeatures&amp;Functionalities"><strong>3. AI Engine: Smart Features &=
+amp; Functionalities</strong></h3>
+<p local-id=3D"3d64032a-da9f-49fe-aa3b-ff688d94ce8e"></p>
+    </div>
+</body>
+</html>
+------=_Part_96_1093533840.1776121801704--

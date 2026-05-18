@@ -1,0 +1,1202 @@
+Date: Mon, 13 Apr 2026 23:10:35 +0000 (UTC)
+Message-ID: <1425022952.171.1776121835021@8c91020f699f>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_170_814415205.1776121835021"
+
+------=_Part_170_814415205.1776121835021
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns:o=3D'urn:schemas-microsoft-com:office:office'
+      xmlns:w=3D'urn:schemas-microsoft-com:office:word'
+      xmlns:v=3D'urn:schemas-microsoft-com:vml'
+      xmlns=3D'urn:w3-org-ns:HTML'>
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <title>PROJECT: URA MARKET MASTER (UGANDA) Market-Revenue Management &a=
+mp; Information System (MMIS)</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font: var(--ds-font-body-small, Arial, Helvetica, FreeSans, sans-se=
+rif);
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: var(--ds-surface, #fff) !important;
+        color: var(--ds-text, #000) !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: var(--ds-text, #000);
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        page-break-after: avoid;
+    }
+
+    pre {
+        font: var(--ds-font-code, Monaco, "Courier New", monospace);
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+    <h1>PROJECT: URA MARKET MASTER (UGANDA) Market-Revenue Management &amp;=
+ Information System (MMIS)</h1>
+    <div class=3D"Section1">
+        <h1 id=3D"PROJECT:URAMARKETMASTER(UGANDA)Market-RevenueManagement&a=
+mp;InformationSystem(MMIS)-=F0=9F=A7=ADMarketMaster=E2=80=93SystemRedesignP=
+lan">=F0=9F=A7=AD <u>Market Master =E2=80=93 System Redesign Plan</u></h1>
+<h2 local-id=3D"a2bea7e7-e902-4c89-a42c-9a56de3e0f33" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=93=98Overview">=F0=9F=93=98 <u>Overview</u></h2>
+<p local-id=3D"e6275c6d-10ce-453f-ad30-457246ccfc99">The <strong>Market Mas=
+ter Project</strong> aims to modernize the existing system by introducing a=
+ new data model that supports <strong>Cities =E2=86=92 Municipalities =E2=
+=86=92 Markets =E2=86=92 Shops</strong>, vendor stall management, and gover=
+nment-level oversight. The project will also <strong>separate the backend A=
+PIs from the frontend</strong>, introduce an <strong>ORM</strong>, implemen=
+t a <strong>role-based access control (RBAC)</strong> system, and finally e=
+nable <strong>payment and tax management</strong> for shop owners.</p>
+<h2 local-id=3D"49511c29-00ef-41fa-aae1-85e26520b58f" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=E2=9A=
+=99=EF=B8=8FSystemObjectives">=E2=9A=99=EF=B8=8F <u>System Objectives</u></=
+h2>
+<ul local-id=3D"db5cf259-b367-4e77-b95f-ee4dbc5bb637">
+<li local-id=3D"26d4102e-8ff3-421c-885c-3f306a8c29be">
+<p local-id=3D"3c4a033f-9faf-4f91-b8a5-83fbd93281ec">Redesign the database =
+structure to support markets, shops, vendors, and stalls.</p></li>
+<li local-id=3D"5edaaf7c-bc8f-44ef-8326-89caa30eab23">
+<p local-id=3D"f3052a9b-c525-4570-b5a2-d017f91a7dee">Migrate existing data =
+and implement an ORM layer.</p></li>
+<li local-id=3D"d5defd12-a151-4e2c-8df6-822140157afb">
+<p local-id=3D"05854559-7c0c-475f-af09-37d29b57c071">Build a secure Node.js=
+ API with RBAC and JWT authentication.</p></li>
+<li local-id=3D"c783b546-caf3-4f4e-a04e-82ffc9d0db03">
+<p local-id=3D"239948d1-2cf8-4044-bb83-d52f6f7055f6">Replace legacy EJS fro=
+ntend with a modern Next.js SSR application.</p></li>
+<li local-id=3D"123c8f5d-c515-4604-9558-64b829a38d69">
+<p local-id=3D"a895b24c-8366-48e7-ab09-2f3905fd9151">Provide an admin porta=
+l for government users with reporting and analytics.</p></li>
+<li local-id=3D"573e050a-209b-47f6-9444-479584318252">
+<p local-id=3D"29bc582f-e9df-457e-8fd6-5a6769370c81">Enable payment gateway=
+ integrations for tax collection.</p></li>
+</ul>
+<h1 local-id=3D"ef3112e2-a2c7-400a-8231-6fcad59fb50f" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=8F=9B=EF=B8=8FPROJECTOVERVIEW&amp;EXECUTIVESUMMARY:"><strong>=F0=9F=8F=9B=
+=EF=B8=8F<u>PROJECT OVERVIEW &amp; EXECUTIVE SUMMARY:</u></strong></h1>
+<p local-id=3D"509d273a-9959-4301-81f7-d8ca4cc77f9c">The Uganda Market Mast=
+er MMIS is a comprehensive digital platform designed to revolutionize marke=
+t operations, revenue collection, and compliance management across Uganda's=
+ market ecosystem. This system replaces manual processes with an integrated=
+ digital solution supporting 21 cities with multiple markets each. The syst=
+em encompasses multi-market management, hierarchical user administration, f=
+inancial operations, inventory control, gate logistics, compliance monitori=
+ng, and advanced analytics for all market types across Uganda.</p>
+<h3 local-id=3D"26d46c62-a072-4171-992b-8bcbb1d55c8c" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-CoreSy=
+stemObjectives:"><strong><u>Core System Objectives:</u></strong></h3>
+<ul local-id=3D"5e001e19-9794-4c97-b922-78fdb9c04928">
+<li local-id=3D"f3d4a2fd-dccd-4c53-bd18-2d2fad6fbe12">
+<p local-id=3D"9b8347ac-3224-4abb-b70c-f48377e4f36f">Centralize market oper=
+ations under unified platform, ensuring compliance with administrative stan=
+dards</p></li>
+<li local-id=3D"70f58ce9-1b88-4d57-9099-9457c2844a62">
+<p local-id=3D"13cc01a4-a4c8-4c94-90d1-e0b29ae50dc6">Support scalable marke=
+t management &amp; provide real-time operational insights</p></li>
+<li local-id=3D"8100af86-bde7-4a7c-b845-8514d8401dce">
+<p local-id=3D"1e95a71b-16ee-4f44-94da-e7ffa424c1e9">Replace paper-based re=
+nt/tax collection with transparent, auditable digital flows</p></li>
+<li local-id=3D"bc7cdbd8-724d-49de-89eb-1baaa6d5f987">
+<p local-id=3D"bce2d5f7-1f53-4a24-a0f9-fbc3a0a0f6ae">Facilitate Primary Sta=
+keholders (vendors, shop owners &amp; Admins) with an online dashboard pane=
+l for Business &amp; Inventory Management.</p></li>
+<li local-id=3D"63552876-6415-4d8f-bafd-283f7788a149">
+<p local-id=3D"15be0dfd-6dc2-47d0-beb5-f07fd241794c">Provide&nbsp; Actionab=
+le Rents &amp; Revenues Tracking System for government admins with analytic=
+s, compliance with KYC requirements, public health regulations.</p></li>
+<li local-id=3D"8ce3e9f6-e513-4d6d-b175-95eab50095fe">
+<p local-id=3D"deebd74d-503d-4c2c-976d-9b383cc44062">Integrate fintech enab=
+led (mobile money, cards, online banking) Services to automate VAT and rent=
+ invoicing, secured transactions, and audit logs.</p></li>
+</ul>
+<h2 local-id=3D"c46fb703-df5a-424a-845e-6280e805f3e9" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=93=8BSYSTEMFUNDAMENTALS&amp;COREPURPOSE:"><strong>=F0=9F=93=8B <u>SYSTEM F=
+UNDAMENTALS &amp; CORE PURPOSE:</u></strong></h2>
+<p local-id=3D"3192831d-9ece-4a5e-9604-e8cf2fa8e087">To Develop a governmen=
+t-grade, multi-tenant digital platform for managing municipal markets, vend=
+ors, shop owners, and suppliers. It digitizes market registration, stall al=
+locations, rent and VAT payments, gate-intake workflows, inventory &amp; PO=
+S operations, and compliance reporting for city and district authorities (U=
+ganda).</p>
+<ul local-id=3D"fbd31e87-2fdc-424d-8fec-f515113b9d68">
+<li local-id=3D"2db22ad5-d18e-4a29-83b8-074ff4565510">
+<p local-id=3D"005c2e99-f3c8-4eaa-9e05-a9d84121d36a"><strong>Core Purpose:<=
+/strong> Digital transformation of market operations and local government r=
+evenue collection across Uganda</p></li>
+<li local-id=3D"1fc6a238-5eef-400b-b338-8160ea5b3085">
+<p local-id=3D"227232b2-d80d-403e-aa7b-2c76aeaabd3e"><strong>Scope:</strong=
+> 21 cities with multiple markets each, supporting 8 hierarchical user role=
+s</p></li>
+<li local-id=3D"22860924-8ee2-415e-89d6-392d5838b56e">
+<p local-id=3D"59076c9a-1c38-4f52-b883-e6e4fa8ee5be"><strong>Vision &amp; G=
+oal:</strong> Centralized, transparent market ecosystem management</p></li>
+<li local-id=3D"eb0832ec-4665-4db3-abca-7c3c64810206">
+<p local-id=3D"0c5dbc7f-e819-4abb-a226-12d0a410fbe2"><strong>Core Focus:</s=
+trong> Vendor management, revenue &amp; stock tracking, compliance monitori=
+ng</p></li>
+</ul>
+<h3 local-id=3D"4161dd73-efbd-4ddb-972e-9fb4ac3a66cc" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-System=
+Identity:"><strong><u>System Identity:</u></strong></h3>
+<ul local-id=3D"00503ac6-e9cb-4007-8d78-c53714c6c0d0">
+<li local-id=3D"707dfcd6-83e7-4463-8bec-1fbe699ded63">
+<p local-id=3D"b4ac8462-8420-486b-84b8-0ece94a9e5ed"><strong>Type:</strong>=
+ Web-based Enterprise Management System</p></li>
+<li local-id=3D"8dcc0e53-4f1d-41d9-9992-72a7b5c100e2">
+<p local-id=3D"7c2c0f6d-9447-4fe4-8f36-962b73000a2f"><strong>Architecture:<=
+/strong> Microservices with modular design</p></li>
+<li local-id=3D"e08c62b1-cb61-4faf-90ea-7dfa22bc1ebc">
+<p local-id=3D"514bc9dd-15f9-4578-81f6-e8bd083ff7ee"><strong>Deployment:</s=
+trong> Cloud/On-premise agnostic</p></li>
+<li local-id=3D"2e7e5a9b-90d7-4c0e-8373-e44a58466ef3">
+<p local-id=3D"58fd8794-666d-45ae-a4ff-b2c929d318c9"><strong>Users:</strong=
+> Grouped/Distinct user roles classification with hierarchical permissions<=
+/p></li>
+<li local-id=3D"4c03f373-476f-4605-a204-57b7757cd652">
+<p local-id=3D"25c32569-a1ff-422e-8dde-9d4ae021c805"><strong>Key User Roles=
+:</strong></p>
+<ul local-id=3D"2aedf40d-c622-4bef-91cf-583153bd7518">
+<li local-id=3D"63d3fee8-bc35-48f0-8653-01e939fefd7d">
+<p local-id=3D"6ae6e928-b8dc-4d23-80a0-84d18cbe2177">Super Admin =E2=80=93 =
+National System owner with full system control.</p></li>
+<li local-id=3D"b8e640e0-6ce3-420f-aaf1-5a1b3c45a6da">
+<p local-id=3D"6fa2013e-8ca5-453a-854d-1eeef92c35d0">Government Admin (Dist=
+rict/City) =E2=80=93 Manages markets, collects revenue etc.</p></li>
+<li local-id=3D"48d57903-24c0-45d1-9514-31b84ba37718">
+<p local-id=3D"6e7f2a3b-909e-4ff7-8174-27e6b9e0a5e6">Market Master / City C=
+lerk =E2=80=93 Manages shops, stalls, rents, and gate activities</p></li>
+<li local-id=3D"f5d998e0-e546-40be-ae01-1505cdaf40c8">
+<p local-id=3D"cf894594-2802-454e-bb0f-bdb21018364c">Vendor / Supplier =E2=
+=80=93 Handles goods inflow/outflow, payments, inventory etc.</p></li>
+<li local-id=3D"6a38567a-6279-4f8a-a33b-f73cd3314104">
+<p local-id=3D"aa70dfd6-5d34-4991-99ae-5e04f97854bd">Gate/Stock Counters =
+=E2=80=93 Process vehicle entries and inventory movements</p></li>
+</ul></li>
+<li local-id=3D"8fd956a9-e1cc-40bd-97b1-cc9872fdd2f2">
+<p local-id=3D"340f14d1-a80e-4efb-b01e-cbbddfce9ad4"><strong>Core Services =
+&amp; MVP Modules:&nbsp;</strong></p>
+<ul local-id=3D"cdef0094-e611-499e-af75-5a42baac3d34">
+<li local-id=3D"940796c7-8894-439a-837e-904bc8f6a44e">
+<p local-id=3D"181a8f23-d493-43d3-a31c-b6fea42a6801">Role-based access cont=
+rol (Multi Level Admins, Gate Counters, Vendors)</p></li>
+<li local-id=3D"3e71b9d1-7c2a-4b6d-929e-8f05609a7575">
+<p local-id=3D"470a4fd5-f268-4e35-9a33-e8c61869c800">Gate entry/exit manage=
+ment with token system &amp; VAT payment processing</p></li>
+<li local-id=3D"81916092-83b0-458e-83ff-b09c78b7c2f0">
+<p local-id=3D"20a45de9-ff3a-4d6a-9eec-013f19991e63">Market shop and rental=
+ management, product stock entry &amp; inventory tracking</p></li>
+</ul></li>
+</ul>
+<h2 local-id=3D"a94c0521-e85a-4b44-82c9-dd80545b6058" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=91=A5USERROLESHIERARCHY(RBACSTRUCTURE)"><strong>=F0=9F=91=A5 <u>USER ROLES=
+ HIERARCHY (RBAC STRUCTURE)</u></strong></h2>
+<ol start=3D"1" local-id=3D"58362538-7143-4403-867f-f2e97a944278">
+<li local-id=3D"f323411e-67a4-4dac-9dc1-00ee023d05be">
+<p local-id=3D"2e1ea72a-dce0-4384-bc03-cc38e780150d"><strong><u>Administrat=
+ive Levels:</u></strong></p>
+<ol start=3D"1" local-id=3D"5e4f7dae-d025-4bc8-abc6-758dfd0548bf">
+<li local-id=3D"611dbb77-8312-4c44-9b98-29536ae368cf">
+<p local-id=3D"92f1485d-5311-464a-b05b-26462cd343ba">&nbsp;Super Admin (Lev=
+el 1) - Full system control</p></li>
+<li local-id=3D"190801c8-263d-48c2-9907-dbb2e06fde0d">
+<p local-id=3D"aac55afb-e121-47f4-9390-a74a1bb0b164">&nbsp;National Admin (=
+Level 2) - Country-wide governance (URA)</p></li>
+<li local-id=3D"8ad1eb32-6e31-4ff3-9d65-b048a8023c44">
+<p local-id=3D"cbf5a1ff-f552-4b61-8998-d32510691a10">&nbsp;District/City Ad=
+min (Level 3) - Regional management</p></li>
+<li local-id=3D"44d6c90c-f5a9-4507-a092-258c1d60d95b">
+<p local-id=3D"39b155d7-4a87-40c6-9e55-c091e35d644e">&nbsp;Market Master (L=
+evel 4) - Individual market operations</p></li>
+<li local-id=3D"d31f0913-946d-4c73-83be-69702956970b">
+<p local-id=3D"2fadfb0e-17f2-4de4-9f29-c8235c955424">&nbsp;Pseudo Market Ad=
+mins (Level 5) - Specialized roles:</p></li>
+<li local-id=3D"f500cabc-aacc-48a9-871f-b927cdbd4531">
+<p local-id=3D"0a3450b1-1d04-4fb6-be85-4787d8a1da69">&nbsp;Revenue Collecto=
+r, Health Inspector, Security Admin</p></li>
+<li local-id=3D"7c12a57c-1f88-4051-ac9b-2d319d78f631">
+<p local-id=3D"6001c671-4f4c-47d4-965b-6dbdcd64679c">&nbsp;Gate Counter, St=
+ock Counter, VAT Payment Counter</p></li>
+</ol></li>
+<li local-id=3D"39873ecc-917e-45ed-a45b-0d107554c187">
+<p local-id=3D"8c2ccfc4-d10f-40de-aa75-50380d19efad"><strong><u>Market Stak=
+eholders/Users:</u></strong></p>
+<ol start=3D"1" local-id=3D"4800d9c2-a104-45e3-80ea-7230e76b13a0">
+<li local-id=3D"10bc2867-f92b-4f45-8b99-7d5f3a9fff91">
+<p local-id=3D"1f4f8a34-bbf5-4b9c-a357-97b535170925">&nbsp;Market Members (=
+Level 6) - Vendors and shop owners</p></li>
+<li local-id=3D"6a3f9322-5972-4c58-aa62-beae7b1c2854">
+<p local-id=3D"f5cef9a9-fef5-43c4-bd09-e43daef0e39b">&nbsp;Suppliers (Level=
+ 7) - Product providers</p></li>
+<li local-id=3D"fc5511c3-7db1-4c0e-8ab7-f26f5d3b1a42">
+<p local-id=3D"216b22ea-770b-400e-ab8e-706852a6d50b">&nbsp;Customers (Level=
+ 8) - End consumers</p></li>
+</ol></li>
+</ol>
+<h2 local-id=3D"78955540-21f0-40f1-88ed-32c04eb4bbf4" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Role-w=
+iseAdministrativeResponsibilities:"><strong><u>Role-wise Administrative Res=
+ponsibilities:</u></strong></h2>
+<h4 local-id=3D"8865d08f-2e94-4754-ba83-ea0d6f52ab74" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-SuperA=
+dmin:"><strong><u>Super Admin:</u></strong></h4>
+<ul local-id=3D"f8f31095-7f16-412b-b357-b0ed5be8be59">
+<li local-id=3D"9b0806b8-1cfb-4232-bf64-2aab8cfbb8e8">
+<p local-id=3D"b075fe35-d9af-4c85-ae7f-0ece9d322719">Create and manage all =
+markets</p></li>
+<li local-id=3D"5dadd968-b331-4c7f-a78b-2def493f915c">
+<p local-id=3D"bee5bcc2-109e-4648-b717-1ae0299628a6">User management across=
+ all roles</p></li>
+<li local-id=3D"0663df84-8597-4c5c-9817-a1ed6051c755">
+<p local-id=3D"e6d6c814-2e33-48c6-bbaf-e5504c1c9ec8">System-wide reporting =
+and analytics</p></li>
+<li local-id=3D"d5005f50-7ab7-43f9-88ab-48ca4fa54adb">
+<p local-id=3D"cbf15459-b15a-4e91-8ec5-43a1421435d2">Market configuration a=
+nd setup</p></li>
+</ul>
+<h4 local-id=3D"eed677f5-a102-4d80-9748-31244851a921" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Market=
+Admin:"><strong><u>Market Admin:</u></strong></h4>
+<ul local-id=3D"d7ea7a5b-edd0-4852-890a-0a4d6198a747">
+<li local-id=3D"6a376cfa-c7e2-496f-b545-3ddf78ea249e">
+<p local-id=3D"c1b17f18-1980-42da-8ff5-731c8d9c9f92">Manage assigned market=
+ operations</p></li>
+<li local-id=3D"8127df06-46eb-4a3b-9d63-ffc62b8d6d5f">
+<p local-id=3D"414b1c10-d332-4c51-893a-b946ab3c7ba6">Product category manag=
+ement</p></li>
+<li local-id=3D"c73f6d9e-cc61-460b-9ffd-e6580b52a6d2">
+<p local-id=3D"f0233296-fcc6-456b-ba22-2e355be2fc72">Member/vendor manageme=
+nt</p></li>
+<li local-id=3D"05078706-34c0-4744-beeb-fb093c468672">
+<p local-id=3D"0c93c60e-8a3a-45e9-b569-6d8fa7d30807">Shop allocation and re=
+nt collection</p></li>
+<li local-id=3D"22f92297-bb44-419c-8892-89ff3280e0a3">
+<p local-id=3D"43721f91-65c1-4778-b6e2-ebc7e297a785">Product request proces=
+sing</p></li>
+</ul>
+<h4 local-id=3D"1928a141-ae9d-47f8-8315-90a6f8debcbd" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-GateCo=
+unter:"><strong><u>Gate Counter:</u></strong></h4>
+<ul local-id=3D"5822b938-11ce-47dc-ba3e-bfda869b0792">
+<li local-id=3D"c8320a1c-b7af-4824-9f29-64362afb45bd">
+<p local-id=3D"b194c9a7-a678-48f7-9d37-a532c8ef163c">Vehicle entry/exit reg=
+istration</p></li>
+<li local-id=3D"b5784033-13cd-48ae-bbfa-f96e6f820270">
+<p local-id=3D"4308b250-14e9-4e47-8f86-bd14e19773c2">Customer/supplier iden=
+tity verification</p></li>
+<li local-id=3D"b3e01bde-8d34-4920-8288-137113461522">
+<p local-id=3D"68411ac6-7c97-47c8-85f5-087f63668b2b">Token generation for s=
+tock processing</p></li>
+<li local-id=3D"43d910fa-c4e7-45f4-b8c1-c6ca67da977a">
+<p local-id=3D"82e2941c-cf09-47ee-981e-0c66fa428447">Exit gate validation</=
+p></li>
+</ul>
+<h4 local-id=3D"db579ce3-9eab-4f39-a71b-b61dba7a5736" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-StockC=
+ounter:"><strong><u>Stock Counter:</u></strong></h4>
+<ul local-id=3D"452e98e3-3b07-47d8-9ac5-0e493f2d0d54">
+<li local-id=3D"f6347dcf-8c12-4ba0-96e2-9fb60478c6c9">
+<p local-id=3D"67e7cc52-1747-42c7-b263-e4e4c0fabaf8">Purchase stock entry p=
+rocessing</p></li>
+<li local-id=3D"c5286cd6-aaa2-474d-99b9-51603e1cb841">
+<p local-id=3D"eeb3d152-91b7-40d5-881d-7778d79f301a">Delivery stock entry m=
+anagement</p></li>
+<li local-id=3D"da50314f-9303-4bcf-b334-811471a5e575">
+<p local-id=3D"554ab1a7-d8ae-4174-ac22-52cb303b13f4">VAT token generation</=
+p></li>
+<li local-id=3D"84fcf9db-c3b5-4364-9538-1ed9e2260695">
+<p local-id=3D"e76e9165-fa99-4305-b304-007735bcf6e4">QR code scanning for t=
+oken validation</p></li>
+</ul>
+<h1 local-id=3D"351878ec-316d-4486-a0b5-983a05611aa2" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=9A=80CORESYSTEMMODULES&amp;FUNCTIONALITIES"><strong>=F0=9F=9A=80 <u>CORE S=
+YSTEM MODULES &amp; FUNCTIONALITIES</u></strong></h1>
+<h3 local-id=3D"98247725-5fef-4465-99d2-648c021a8fd5" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Authen=
+tication&amp;ManagedUserOnboarding:"><strong><u>Authentication &amp; Manage=
+d User Onboarding:</u></strong></h3>
+<ul local-id=3D"28681b75-ae3e-43c2-b9e8-998bd846bb7f">
+<li local-id=3D"494b8f12-5a03-4da5-babd-328ae27418df">
+<p local-id=3D"7533e036-dca6-428d-a61e-6515ec4b13c7">Invitation Based Admin=
+ &amp; User Onboarding</p></li>
+<li local-id=3D"5c0f54cd-f2dd-4b96-b64e-7090ca829ce0">
+<p local-id=3D"c2052286-5aba-43a9-966e-e64d9a8aab8c">Password recovery mech=
+anism</p></li>
+<li local-id=3D"5a26dd48-b6ba-4ee2-9651-b5354ab12455">
+<p local-id=3D"a4af77b8-f79a-409f-8818-7248258b0a02">Secured channel for tr=
+ansactions</p></li>
+<li local-id=3D"9c10b860-7238-4585-8948-d0dabcb82d71">
+<p local-id=3D"178de517-bfbd-4473-a1ba-677732d1f70c">QR/TOTP/Token Manageme=
+nt</p></li>
+<li local-id=3D"912ddcc0-1e3c-45de-95ad-35d3e759000f">
+<p local-id=3D"27a18d8c-e600-4a62-8b88-a491ab898ba2">Role-based access cont=
+rol (RBAC)</p></li>
+<li local-id=3D"776ccdd7-5706-4856-8a89-26988e8e9278">
+<p local-id=3D"b93c54d7-6c1c-44a8-b26a-d25e895509d2">User Session managemen=
+t &amp; logging</p></li>
+<li local-id=3D"ca9722f8-95d7-44a6-ada4-c63324cd2e07">
+<p local-id=3D"3b2f24dd-8687-4ec5-9b05-a15fd032f137">MFA &amp; KYC Manageme=
+nt &amp; Tracking</p></li>
+</ul>
+<h3 local-id=3D"6c040f5a-ffe5-4f83-bec6-a609cdd65871" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Market=
+Administration:"><strong><u>Market Administration:</u></strong></h3>
+<ul local-id=3D"f340dc83-61ad-49e8-bd7c-7304036d0dee">
+<li local-id=3D"b20de6be-cee1-4085-9b52-49194b9fd3af">
+<p local-id=3D"3c09ce6b-1f3e-42c5-8499-6a8a7f2713d7">Multi-market classific=
+ation &amp; hierarchy model</p></li>
+<li local-id=3D"f1698888-5ca9-473c-b079-ed3bdfcdffe4">
+<p local-id=3D"e309102f-413f-4110-a1f0-a98d1b7c3075">Market configuration &=
+amp; level monitoring (CCTV)</p></li>
+<li local-id=3D"6a65fa4e-936e-415b-bcd9-fabda83385dc">
+<p local-id=3D"c31709df-8828-4ac7-81f6-e37ca70dbf9d">Financial &amp; Overal=
+l status analytics &amp; insights reporting</p></li>
+<li local-id=3D"92e26d78-4305-4ef2-bdff-293e5d223b5e">
+<p local-id=3D"13380b99-4b13-4cb4-8198-a7c870f7fec1">Stock Management, Bill=
+ing &amp; Status Tracking.</p></li>
+<li local-id=3D"1c44b3a9-003f-4ca4-a47d-af3f74cd1375">
+<p local-id=3D"c5fffba6-6749-4049-923f-cbfaa1485c7f">Revenue/VAT/TAX/Rent/D=
+ue Tracking &amp; Actions</p></li>
+<li local-id=3D"7448fa77-bbe1-4fbe-87c0-0a3d4dd81f54">
+<p local-id=3D"4206bf6d-e119-4842-91bf-ca3681cc7eee">Vendor Account Creatio=
+n, Facility Allocation &amp; Rental Management</p></li>
+<li local-id=3D"fadb922a-c1d3-4459-b8f6-6251a8130671">
+<p local-id=3D"dcb8770a-b93b-4810-9a38-48dafb300348">Member/Supplier Accoun=
+t Support (i.e. forgot password)</p></li>
+</ul>
+<h3 local-id=3D"6bf91119-aadc-4461-8004-f83b40e9d0ef" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-GateCo=
+unter:.1"><strong><u>Gate Counter:</u></strong></h3>
+<ul local-id=3D"61bfe462-088f-4e09-a20c-c3e804e56de7">
+<li local-id=3D"5ac89e57-0039-468b-bcd2-b2837936fbf9">
+<p local-id=3D"112b960a-d27c-41c7-815c-7601f9a9776d">Purchase Entry - Custo=
+mers &amp; vehicles registered for purchases&nbsp;</p></li>
+<li local-id=3D"d499b1b1-a7a4-48d6-8fd3-4c76a18aa6b1">
+<p local-id=3D"328fff45-8300-4d61-a8ec-4291dfc308a9">Delivery Entry - Suppl=
+iers &amp; vehicles registered&nbsp; delivering</p></li>
+<li local-id=3D"b99ea72a-5686-4ff1-bb54-11e2ec3bd830">
+<p local-id=3D"22273687-4339-49ac-a085-daf47e17e207">Exit Gate - Vehicle de=
+parture processing token verification</p></li>
+</ul>
+<ul local-id=3D"b95ef06d-bc54-4b7c-83aa-f4378468e88f">
+<li local-id=3D"035a197a-15c4-46ca-9b4a-a129cfd60a27">
+<p local-id=3D"fef345a9-3bc6-40e2-8012-6d564924c498">Unique token generatio=
+n per entry &amp; expiration per exit</p></li>
+<li local-id=3D"aab5745d-2f15-4d1b-a562-6664ec0a03cc">
+<p local-id=3D"16ceff64-9bf2-41e2-b877-9ca84a44d64f">QR code creation, inte=
+gration and validation</p></li>
+<li local-id=3D"7ef3e7db-a5ae-4e42-b480-e1ac163ddba3">
+<p local-id=3D"723b99a2-db2c-4564-81f8-a88ae6b141d7">Log sessions, transact=
+ions &amp; vehicles history</p></li>
+</ul>
+<h3 local-id=3D"3ffe0e99-1c7c-498d-8035-2a4dc37d00a4" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-StockC=
+ounter"><strong><u>Stock Counter</u></strong></h3>
+<ul local-id=3D"ff5410e4-4155-44bf-9c23-4bfd40e3c065">
+<li local-id=3D"17868647-9fba-430a-b5c3-0dc2cc65dbef">
+<p local-id=3D"047513fb-c792-4dc5-b381-468b90a5ad02">Purchase Stock Entry -=
+ Goods entering market from suppliers</p></li>
+<li local-id=3D"733d06e8-0895-43c0-a227-fc64998fa156">
+<p local-id=3D"35d3c42e-c4be-434e-bd86-c915b51a50bb">Delivery Stock Entry -=
+ Goods leaving market to customers</p></li>
+</ul>
+<ul local-id=3D"b59a36f7-1b8c-4901-b532-7b129438d317">
+<li local-id=3D"631b6eec-c184-44bc-b41e-e7c692db00d0">
+<p local-id=3D"8d9715b5-72a1-4e33-832f-e1a3cb09ecd0">Real-time VAT calculat=
+ion &amp; inventory tracking</p></li>
+<li local-id=3D"c504e4a9-d528-43b2-b4b7-cfbc4251a418">
+<p local-id=3D"0059d06d-8c8a-4bb9-b424-b6acaaed7255">Stock movement &amp; t=
+ransactions history</p></li>
+</ul>
+<h3 local-id=3D"1137e49c-5145-4c95-b2fc-e6f4b4c75c34" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Revenu=
+e&amp;VATManagement"><strong><u>Revenue &amp; VAT Management</u></strong></=
+h3>
+<ul local-id=3D"e697f14f-9e48-4a4b-8d83-7814a8898cb5">
+<li local-id=3D"f668a4e8-2975-43db-997b-ad2528dee229">
+<p local-id=3D"2b4d1593-d951-4c10-a05f-c07b9b652fb8">Automated VAT calculat=
+ion based on product categories</p></li>
+<li local-id=3D"98b9a132-d72b-42ef-83e6-2d335c73694a">
+<p local-id=3D"00ed2cf3-1b51-4dec-812d-af659c8d47b2">VAT token generation &=
+amp; Payment status tracking</p></li>
+<li local-id=3D"f153a785-b1f6-43cd-9937-22610fbf1022">
+<p local-id=3D"cc2ef77a-d1fb-4a16-bbd5-738eb18dfc65">Secured yet multi-chan=
+nel transaction support</p></li>
+</ul>
+<h3 local-id=3D"98d156c8-b8b2-419e-9f3d-8eed879f9bf2" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Produc=
+tManagement"><strong><u>Product Management</u></strong></h3>
+<ul local-id=3D"db600209-83ad-4ce2-82aa-62917729bf39">
+<li local-id=3D"2e7b5dc2-c9be-4b68-9d1f-dc9aec19a27d">
+<p local-id=3D"188609bc-bccf-40b5-b3b4-c665461e900a">Product categorization=
+ &amp; attributes configuration</p></li>
+<li local-id=3D"440c8cd6-18b1-4572-b1ff-fe3717bd993e">
+<p local-id=3D"bf95b416-4cf3-4222-9226-0db267e16fc6">Global product catalog=
+ &amp; Product request system</p></li>
+<li local-id=3D"24a36828-45ea-4492-865b-be863a57efcf">
+<p local-id=3D"ba89c284-6eaa-4851-8dbf-c75960778b16">Barcode/QR/Token gener=
+ation &amp; maintain Engine</p></li>
+</ul>
+<h3 local-id=3D"01ef534d-3170-40d2-ac49-807418efc133" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Member=
+/VendorPortal"><strong><u>Member/Vendor Portal</u></strong></h3>
+<ul local-id=3D"c1037a00-cc79-4797-b06d-2dd27d572291">
+<li local-id=3D"89d8bbc4-27e3-4e0f-95e9-74efb042ba91">
+<p local-id=3D"7f44bdb0-9be5-48fb-a187-ae8a23ec6ff6">Product request submis=
+sion &amp; Inventory management</p></li>
+<li local-id=3D"4e07ad93-2480-4027-9968-0dd7062133b3">
+<p local-id=3D"589b53ec-4fa6-4bac-bb92-703dae77fa94">Payment processing &am=
+p; Transactions tracking/history</p></li>
+<li local-id=3D"80c4e468-d2fe-4284-b15d-60794ed72584">
+<p local-id=3D"1082f88b-f854-4e05-81a0-0e07b6a79cd3">KYC Navigation &amp; A=
+ccount &amp; Shop Management</p></li>
+</ul>
+<h3 local-id=3D"7738ba88-5beb-45ba-b13a-e1c507915306" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=97=83=EF=B8=8FPERIPHERALS&amp;3rdPARTYINTEGRATIONS:"><strong>=F0=9F=97=83=
+=EF=B8=8F <u>PERIPHERALS &amp; 3rd PARTY INTEGRATIONS:</u></strong></h3>
+<h4 local-id=3D"916cafa2-6496-4114-b9bc-a0ba8a645310" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Govern=
+mentSystems:"><strong><u>Government Systems:</u></strong></h4>
+<ul local-id=3D"992ac6f0-5c49-4ae4-9223-daedd63350f6">
+<li local-id=3D"6f927b6f-a6ce-4e4a-98a1-4d051cebb5df">
+<p local-id=3D"50c0fb06-31c9-43fb-8187-b889a220e03f">NIN Verification - Nat=
+ional ID validation</p></li>
+<li local-id=3D"e633a8fa-475c-4c6d-96df-278cb2375ba6">
+<p local-id=3D"3e243bdb-7739-4e2e-9145-2e047e536359">URA APIs - Tax authori=
+ty integration</p></li>
+<li local-id=3D"a69c62be-da3e-4994-8798-19ac6013e6fe">
+<p local-id=3D"082b136e-3cf7-4b43-a173-10ccbd1132d7">Local Government Syste=
+ms - Compliance and reporting</p></li>
+</ul>
+<h4 local-id=3D"44a55ec0-6d5b-4f6b-8657-7080e0a483d7" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-IoT&am=
+p;Hardware:"><strong><u>IoT &amp; Hardware:</u></strong></h4>
+<ul local-id=3D"96ef3baa-8803-4031-9789-4b5c9f736b5d">
+<li local-id=3D"69baabb3-150c-4850-9ac6-fa88a93507eb">
+<p local-id=3D"e711f52c-a2b4-4fe4-bff2-6862d289009b">CCTV Cameras - Live st=
+reaming and recording</p></li>
+<li local-id=3D"51195388-2bae-4244-8f2c-5d73b5a88ada">
+<p local-id=3D"1210cc61-1553-4d1e-8203-aa5bcb209c6b">License Plate Readers =
+- Vehicle identification (Future)</p></li>
+</ul>
+<h4 local-id=3D"a794f0b9-ea10-41fc-840b-effdb2564bd6" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Mappin=
+g&amp;Location:"><strong><u>Mapping &amp; Location:</u></strong></h4>
+<ul local-id=3D"76fb8f8b-4edf-4d69-9d92-d2dc31bf7e90">
+<li local-id=3D"ed867f53-645e-47ee-a80d-3a39498c0f82">
+<p local-id=3D"0e16e505-9a0f-4687-86f8-b7bec07b0058">Google Maps API - Geoc=
+oding and routing</p></li>
+<li local-id=3D"b3db593d-8550-47fb-a732-93a5e8c572be">
+<p local-id=3D"9ec3b17f-8401-4e7c-873a-6973b300228c">GPS Services - Locatio=
+n tracking</p></li>
+</ul>
+<h4 local-id=3D"871e15ff-005a-4dc3-b438-7b7860a408b7" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Others=
+:"><strong><u>Others:</u></strong></h4>
+<ul local-id=3D"d52bd41b-14f6-47f1-85ad-d71b83b711bd">
+<li local-id=3D"c41a9cae-554e-44cd-a083-7d3ab0ad49e1">
+<p local-id=3D"cad8df95-c630-4151-a912-dd449a10a0f8">Internal Communication=
+ Channels (Emails &amp; Notification)</p></li>
+<li local-id=3D"fe7a67d3-9534-420d-bd7a-f3c98a0e9163">
+<p local-id=3D"39369468-5d9c-4b09-b0eb-71f8db5880f6">User type based portal=
+ segregation (Admins &amp; Stakeholders)</p></li>
+</ul>
+<h2 local-id=3D"aae906dc-953d-41ff-94c3-130fe5fedec8" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=93=A6COREMODULES&amp;FUNCTIONALITIES"><strong>=F0=9F=93=A6<u>CORE MODULES =
+&amp; FUNCTIONALITIES</u></strong></h2>
+<ol start=3D"1" local-id=3D"2dbaa6d6-1fcb-4912-888b-bb94a8689070">
+<li local-id=3D"5dd69d54-b477-4489-b8f6-7d7bdbf5b904">
+<p local-id=3D"6aeea71e-0f1e-4fd5-ad69-86e4b41849d3"><strong><u>User Manage=
+ment &amp; Authentication</u></strong></p>
+<ol start=3D"1" local-id=3D"57956652-1a85-4a92-86e1-3ae959bca461">
+<li local-id=3D"085d3d1f-c58b-4c63-a449-888574571963">
+<p local-id=3D"42aecdae-909c-44b8-986d-cc6ef47cc8d4">Multi-level RBAC with =
+MFA (TOTP) &amp; KYC Modules</p></li>
+<li local-id=3D"0b7b0147-2c5c-4efa-b732-ac765db6133e">
+<p local-id=3D"296c8f5c-b481-4149-84bb-96abda9dbaeb">User account creation =
+&amp; configuration management</p></li>
+<li local-id=3D"a5fe1498-0eac-4a8f-9082-1c95096c1184">
+<p local-id=3D"8dda325b-0eaf-4b49-b110-570e74461acd">Managed user onboardin=
+g &amp; session management</p></li>
+</ol></li>
+<li local-id=3D"cf68a717-17bd-4b17-a426-dba24e63d708">
+<p local-id=3D"1265a496-afe7-4dc8-8588-2cdd00954914"><strong><u>Market &amp=
+; Shop Management</u></strong></p>
+<ol start=3D"1" local-id=3D"6088197b-0a0a-4e46-a3d5-677692107347">
+<li local-id=3D"2e36830a-fbdf-48cc-adbb-2d21cc479d71">
+<p local-id=3D"5043465b-b818-4868-981c-9df83bd53597">Multi-market registry =
+(Government, Private, PPP)</p></li>
+<li local-id=3D"bdc54871-0c8a-48d6-9f42-dedaaca37396">
+<p local-id=3D"ab372961-c031-4042-936e-ce2e7e8b8823">Floor management ,shop=
+ allocation and rental management</p></li>
+<li local-id=3D"c705a761-5fc4-4be6-bf4b-2fbb89005c80">
+<p local-id=3D"5841d269-0f3d-49c3-9ff4-9ae80fe01e6a">Facility oversight (ma=
+rkets, abattoirs, warehouses)</p></li>
+<li local-id=3D"7fbdc134-7b14-4703-a7db-f5f5ed411b36">
+<p local-id=3D"dd31b29e-8d9b-4eaa-899a-0dd611b360c7">Multi-channel Mailing =
+&amp; Notification System</p></li>
+<li local-id=3D"3699476e-bbe0-4e0a-9bda-906b6dcaad05">
+<p local-id=3D"810e6a31-96fa-492f-aaf1-f23c9f17c55a">Subscription managemen=
+t, Purchase/Delivery tracking.</p></li>
+</ol></li>
+<li local-id=3D"419142ea-0664-4790-b824-a9a20faeefda">
+<p local-id=3D"d9f0048a-f4b4-4e55-a216-0206c6265c94"><strong><u>Document Ma=
+nagement</u></strong></p>
+<ol start=3D"1" local-id=3D"65b2b92b-4116-490e-aa8b-3fc571a855dd">
+<li local-id=3D"f2bf8e7b-bb33-483a-904b-2f11121212bd">
+<p local-id=3D"91667d2c-b255-4856-a2fa-5b830f23c6b9">Multi-format support (=
+PDF, DOC, XLS, Images, Videos)</p></li>
+<li local-id=3D"94a1b4e3-3035-4383-a843-5102bd8db0e7">
+<p local-id=3D"19266cbe-2a3b-4c4a-9a87-d265aeb550ce">Version control and ac=
+cess management</p></li>
+<li local-id=3D"242bd9c0-cc9e-499a-9a7b-663e4f2cd1ab">
+<p local-id=3D"9cd9923a-4dbe-480e-b61b-aa8e1067893d">OCR processing and ful=
+l-text search</p></li>
+<li local-id=3D"c31fffa3-617e-4614-9bbf-c6c5071bed8e">
+<p local-id=3D"f7438e7c-6e3b-4506-9f69-891940540b1e">Import/Export/Share Do=
+cuments</p></li>
+</ol></li>
+<li local-id=3D"5860125a-d9dc-484d-8c40-0cbbcf261322">
+<p local-id=3D"55e892ce-4222-4eeb-b3c5-11c473453240"><strong><u>QR Code &am=
+p; Token Engine</u></strong></p>
+<ol start=3D"1" local-id=3D"1c60f910-408a-4bbc-94e0-ff81f059ad73">
+<li local-id=3D"c343f2c9-0996-4c47-83d5-fda1612ed38a">
+<p local-id=3D"426d8f96-18c0-4c09-a0ec-5b7fe45769eb">Dynamic QR generation =
+with templates</p></li>
+<li local-id=3D"23085423-c77e-49eb-8d64-1dd475e06d2e">
+<p local-id=3D"5b6ed559-492b-4fea-97d2-e7a0bea0987a">Real-time validation a=
+nd analytics</p></li>
+<li local-id=3D"a9f8b6a3-3dff-49da-9f0c-d2520ae4fafd">
+<p local-id=3D"78ae2c07-c24a-4284-8fbb-55078978d0c2">Anti-tampering and exp=
+iration controls</p></li>
+<li local-id=3D"f78fb805-0f0c-47f7-9e46-2eeb92c5e297">
+<p local-id=3D"b66c4c0e-6603-4468-ae03-6b9d1785ca7f">Batch generation capab=
+ilities</p></li>
+</ol></li>
+<li local-id=3D"d49d301a-bb44-422e-a817-8c948165ee54">
+<p local-id=3D"9d323625-94b4-4431-a229-fa9647f1988e"><strong><u>Gate &amp; =
+Logistics Management</u></strong></p>
+<ol start=3D"1" local-id=3D"1fba61c7-9a4f-4135-9ffe-5b618c782fbe">
+<li local-id=3D"90068d8b-c429-4f6a-b6f0-93a3eac1f516">
+<p local-id=3D"1385150b-73d6-47ce-89c8-f008c1916a10">Vehicle entry/exit log=
+ging with QR tokens</p></li>
+<li local-id=3D"fed740ec-a0c0-4d46-8dec-a4353b6b1885">
+<p local-id=3D"b404ae90-3727-4025-a0ea-b5d986a05118">License plate recognit=
+ion integration</p></li>
+<li local-id=3D"182c64bb-e891-4688-ae2b-4d2fe261ca8f">
+<p local-id=3D"b0038b86-25bc-4b07-92f7-2fdc07c0e5fc">Stock processing workf=
+lows</p></li>
+<li local-id=3D"9c2e9d20-0cdf-4e2e-a5e9-16684338de19">
+<p local-id=3D"ff5dd8ab-240a-413c-9f46-d3b0bdce7627">CCTV and access contro=
+l integration</p></li>
+</ol></li>
+<li local-id=3D"7eff9bed-52fe-41d5-8456-f4a32d209eaf">
+<p local-id=3D"83752340-0236-4dfe-88e9-c01aba7674bb"><strong><u>Revenue Man=
+agement</u></strong></p>
+<ol start=3D"1" local-id=3D"7aae31a7-fb9f-49b1-9e56-f04a8d68451e">
+<li local-id=3D"8438dddd-46fe-4d03-a294-18fa9b15b63f">
+<p local-id=3D"acaf4a77-d706-4297-b5ee-35378e27f614">Automated billing &amp=
+; due tracking, financial reporting &amp; reconciliation</p></li>
+<li local-id=3D"26b98782-eea3-47a4-86ce-0ade0db8663c">
+<p local-id=3D"28c7c21f-2e16-4d32-8320-7e96e442496a">Multi-payment gateway =
+&amp; VAT/TAX/Rent calculation engine</p></li>
+</ol></li>
+<li local-id=3D"83ed5fdd-3dcb-48c1-9f89-a71e5a5cb55d">
+<p local-id=3D"89aa5951-3acd-4ffa-9d35-8f9d5144d1c4"><strong><u>Inventory &=
+amp; Stock Management</u></strong></p>
+<ol start=3D"1" local-id=3D"5a4f560b-91a0-47e0-a95f-236b090be443">
+<li local-id=3D"00535319-e6c8-4c7a-b6bc-ab8e77c5f366">
+<p local-id=3D"2776717b-f83e-44ca-a192-027072603687">Real-time stock tracki=
+ng, alerts and valuation</p></li>
+<li local-id=3D"acc2eacc-201f-4844-8fd3-e542c096be17">
+<p local-id=3D"4cb3e02f-c72a-463d-8e90-6f26193df734">QR/Barcode/RFID/Token =
+Management</p></li>
+</ol></li>
+<li local-id=3D"cb055885-9463-440c-9651-8d644f835b20">
+<p local-id=3D"a2f17eb3-2763-4e21-985d-c3f4c73a935b"><strong><u>Point of Sa=
+le (POS)</u></strong></p>
+<ol start=3D"1" local-id=3D"0f96cd01-a5c0-488c-8311-5c49feadc65a">
+<li local-id=3D"f27a5941-7175-440b-b173-95964c963b88">
+<p local-id=3D"8a46d2e9-19ed-48d5-97fd-373a637325a3">Multi-payment method s=
+upport</p></li>
+<li local-id=3D"599b2dc0-192c-4ef5-8851-b1a95417d02f">
+<p local-id=3D"d69dbc02-f745-4612-bfbd-6d2dc21730a5">Offline capability wit=
+h cloud sync</p></li>
+<li local-id=3D"46b278b6-1a1e-48de-9669-e56c1b6a91cc">
+<p local-id=3D"67c7d78c-5f39-47d8-8b63-ef96805628f3">Receipt generation and=
+ inventory sync</p></li>
+<li local-id=3D"2b193682-7e54-4af4-954e-dd385096c2d7">
+<p local-id=3D"3b75a42a-60fb-4f43-bcbd-d9c52b43471c">Customer loyalty progr=
+ams</p></li>
+</ol></li>
+<li local-id=3D"59dd0f1c-5615-4ec5-99ac-2f6406adb275">
+<p local-id=3D"89f08135-4f90-4891-ba56-6962a07e8101"><strong><u>IoT &amp; C=
+CTV Management</u></strong></p>
+<ol start=3D"1" local-id=3D"e4712924-226e-4424-ae03-0268d4e5066f">
+<li local-id=3D"16bc5cdd-a469-4e75-a162-f485decf35b3">
+<p local-id=3D"3e0e27d7-2d1d-4d67-ac57-65b5443ea656">Device management (CCT=
+V, sensors, controllers)</p></li>
+<li local-id=3D"81c6d4f1-1b88-427e-bb43-85337f6df568">
+<p local-id=3D"997223a9-f8af-443f-a6a2-03c2726d7486">Live streaming with Mo=
+tion detection and alerts</p></li>
+</ol></li>
+<li local-id=3D"90ab34c8-ef09-44cb-b12b-05b74259127c">
+<p local-id=3D"731eb7c6-2a88-4858-bddb-ae1957503fe1"><strong><u>Compliance =
+&amp; Health Management</u></strong></p>
+<ol start=3D"1" local-id=3D"6ae20901-b323-448e-abb5-a580d64b16e0">
+<li local-id=3D"ab3b01d2-318a-4492-84df-4484c7fb7f41">
+<p local-id=3D"014a3d9a-0ae3-43bd-99af-39d924968ead">Vendor compliance reco=
+rds</p></li>
+<li local-id=3D"7056e799-ccff-43d8-8745-bc7125db8ec9">
+<p local-id=3D"ab2234a5-7cfa-40a8-a724-e76d44b2f105">Health and safety insp=
+ections</p></li>
+<li local-id=3D"654ece50-7e40-4caa-8211-f0bc135900bd">
+<p local-id=3D"33e02913-d111-48e6-83c1-0d224bf378ce">License and permit tra=
+cking</p></li>
+<li local-id=3D"faa43bd0-79c4-4e66-afb4-0bfc32babb0a">
+<p local-id=3D"9866108e-daf9-4f29-8735-b25d6fd6a8fc">Policy enforcement and=
+ violations</p></li>
+</ol></li>
+<li local-id=3D"10bf31b3-aaf9-4f5b-86be-ca83beb3db7a">
+<p local-id=3D"1b1cb43c-1a7d-4c22-b29e-3ed6a5ab1825"><strong><u>Analytics &=
+amp; Reporting</u></strong></p>
+<ol start=3D"1" local-id=3D"ce496c7b-e390-45b5-93e2-f796debe8132">
+<li local-id=3D"ec178848-57e9-44b4-94cf-07f3d5d0193b">
+<p local-id=3D"77b4c83d-c057-4092-980c-c6bc9c2a46b2">Role-based dashboard w=
+ith custom report builder</p></li>
+<li local-id=3D"18a0e5a5-6c11-43c7-8b16-c3dc6aefb19b">
+<p local-id=3D"d5a9a71d-6adb-4d83-99b1-f13f578ff808">Real-time insights wit=
+h predictive analytics</p></li>
+</ol></li>
+<li local-id=3D"bcc71ab4-7390-495b-b8bd-e758d4478906">
+<p local-id=3D"2d1a8c75-f050-42ee-8a9d-a8beedcb6fb0"><strong><u>AI Module:<=
+/u></strong></p>
+<ol start=3D"1" local-id=3D"74a95494-9eaa-4c58-8b40-44b7dc46edb1">
+<li local-id=3D"23a1200b-841f-4067-8425-affe899c2bb8">
+<p local-id=3D"6e9649e8-91cb-4ced-981e-20174e44c27f">OCR based Services: Ve=
+hicle number plate reading, KYC module services</p></li>
+<li local-id=3D"862b644d-dbd0-47dc-91d9-051b600e92a9">
+<p local-id=3D"37aa0df5-7cf9-4d30-9dd5-b45a89a8e1b9">Redundant system proce=
+sses automation. i.e. link generation, request validation, link mailing, us=
+er onboarding process, compliance check etc.</p></li>
+<li local-id=3D"173a150c-73f6-477b-ba17-a9ea22e14562">
+<p local-id=3D"f07a95d8-273b-4bdd-8b44-c31e84374b64">Advanced dynamic analy=
+tics &amp; insights with predictive forecasting.</p></li>
+</ol></li>
+</ol>
+<h3 local-id=3D"45848975-9be0-4e22-9487-7d7bd3543373" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Cross-=
+ModuleIntegrationPoints:"><strong><u>Cross-Module Integration Points:</u></=
+strong></h3>
+<h4 local-id=3D"74b55e71-ee27-4a69-a3d4-e794b8915141" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Gate-t=
+o-Inventory-to-RevenueIntegration"><strong><u>Gate-to-Inventory-to-Revenue =
+Integration</u></strong></h4>
+<ul local-id=3D"ac7116d4-b36f-42a3-a83e-24b8ba125a91">
+<li local-id=3D"aaf04d1a-24c7-4d27-aab9-d592371b8d17">
+<p local-id=3D"ed7935cc-7d9f-45ab-bba9-2ec686967394">Gate entries trigger s=
+tock processing</p></li>
+<li local-id=3D"ff3d8e29-4e69-4647-8520-14e714d5b2a1">
+<p local-id=3D"687083e9-22a4-436c-bae5-cc24f8c6833c">Stock movements genera=
+te VAT calculations</p></li>
+<li local-id=3D"41ac3ece-09c5-49d8-9362-12583c3073e9">
+<p local-id=3D"4cd878b8-d6ed-40c2-9fad-a8dd751d962e">VAT invoices feed into=
+ revenue management</p></li>
+</ul>
+<h4 local-id=3D"d4ae4cb2-a9a0-44d8-965e-33700ff09017" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-POS-to=
+-Inventory-to-PaymentIntegration"><strong><u>POS-to-Inventory-to-Payment In=
+tegration</u></strong></h4>
+<ul local-id=3D"533d3e13-060d-436b-83e2-e923b4fe4812">
+<li local-id=3D"f8c74973-4d42-4c62-8840-a5738f9b0f98">
+<p local-id=3D"5ea16793-fdcf-457a-b65c-6ccd7923f2a8">Sales transactions upd=
+ate inventory levels</p></li>
+<li local-id=3D"9456a536-a141-4835-9243-a7ef4783044b">
+<p local-id=3D"15e6b3bc-267e-4718-9db7-da65f5b23ae1">Payment processing tri=
+ggers revenue recognition</p></li>
+<li local-id=3D"181492e6-8343-4c18-93c6-6051a7249c04">
+<p local-id=3D"75b5f74a-24dc-47f2-9d9d-6bcf11d85ebe">Inventory changes affe=
+ct restocking alerts</p></li>
+</ul>
+<h4 local-id=3D"43c25354-b575-4d8b-b0de-8be5d5c4132d" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Compli=
+ance-to-Notification-to-DocumentIntegration"><strong><u>Compliance-to-Notif=
+ication-to-Document Integration</u></strong></h4>
+<ul local-id=3D"9c84d9d6-1d64-4e51-92b8-bd523208e51d">
+<li local-id=3D"48ddb0bd-8de3-4b50-8693-cab312cf3f3c">
+<p local-id=3D"0118317e-0679-470a-b25a-f02a632de3f8">Inspection schedules g=
+enerate notifications</p></li>
+<li local-id=3D"0d194ba2-7e14-408f-bf6d-9aede86ef33b">
+<p local-id=3D"82840965-5d8e-4c9c-a70b-0f34f46539d7">Compliance results cre=
+ate document records</p></li>
+<li local-id=3D"d2a1ed8e-c5b4-47cb-aa5f-fe1d5669a42b">
+<p local-id=3D"2bc9627d-5ec5-4d21-83e9-4fe6099caf6a">Violation tracking tri=
+ggers follow-up workflows</p></li>
+</ul>
+<h4 local-id=3D"6a38e2ec-1d3c-440b-b189-a468858c4bd3" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-IoT-to=
+-Security-to-NotificationIntegration"><strong><u>IoT-to-Security-to-Notific=
+ation Integration</u></strong></h4>
+<ul local-id=3D"609ff7fa-09f3-47c9-a136-039d7907e0e5">
+<li local-id=3D"4a66c02f-dfa3-42f5-aac0-76c3d8e8452a">
+<p local-id=3D"f26c69c2-1342-4418-8e45-09d969eb98a6">CCTV monitoring suppor=
+ts security operations</p></li>
+<li local-id=3D"439aecdd-151c-470c-982a-0ed22ae22028">
+<p local-id=3D"1ff3c1c9-d7a5-4fde-9d01-a5df942392a3">Sensor data feeds into=
+ system &amp; send notification to admin</p></li>
+</ul>
+<h3 local-id=3D"08da1af1-ef36-41a4-837a-91690b85fc63" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Cross-=
+ModuleEntityRelationships"><strong><u>Cross-Module Entity Relationships</u>=
+</strong></h3>
+<ul local-id=3D"0735be62-99a7-4b80-a485-0cca55816613">
+<li local-id=3D"c914b859-5f9c-4f3f-a655-38c57df8d1e2">
+<p local-id=3D"07920d72-2063-4563-91f9-4db114f4c8f1">Users connect across a=
+ll modules (RBAC)</p></li>
+<li local-id=3D"f9f5b07f-4986-4209-a3e7-5565479ac316">
+<p local-id=3D"feb8bd8a-fa63-4367-a646-06e5ed4ef777">Markets serve as centr=
+al hub connecting locations, vendors, and financials</p></li>
+<li local-id=3D"4a77da22-3e22-4781-baa4-490657d79fdc">
+<p local-id=3D"b109d977-66f6-4be5-be4a-f0d7bb9a921d">Products bridge invent=
+ory, vendor operations, and taxation</p></li>
+<li local-id=3D"d27e41f7-b33b-46c2-ab0d-b8c3c521c4e5">
+<p local-id=3D"1251e85c-4ccd-4e09-8528-a6ca1ca6dcc5">Vendors/Shop Owners in=
+teract with location, product, and financial modules</p></li>
+</ul>
+<h4 local-id=3D"9e937a65-f3d8-4fa3-b204-e18ea574c1b7" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Inter-=
+ModuleDependencies"><strong><u>Inter-Module Dependencies</u></strong></h4>
+<p local-id=3D"33d0a96c-e00c-4973-8d10-9119439db774">Location Management =
+=E2=86=92 User Management (market assignments)</p>
+<p local-id=3D"5f3b9b23-734a-4c33-9496-e191f6e49417">User Management =E2=86=
+=92 Vendor Management (user-vendor links)</p>
+<p local-id=3D"67c365d5-b919-4de2-aace-f56d06cec3de">Vendor Management =E2=
+=86=92 Product Management (vendor-product relationships)</p>
+<p local-id=3D"72961eb3-9727-4fd8-b031-063e940f6ffb">Product Management =E2=
+=86=92 Financial Management (tax calculations)</p>
+<p local-id=3D"9b1050f4-e62b-44ac-b587-a64f4c936ec2">Location Management =
+=E2=86=92 Financial Management (rental fees, market taxes)</p>
+<h4 local-id=3D"b1fe6d3b-5389-4c64-8966-2a226642689d" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-CoreHi=
+erarchyRelationships"><strong><u>Core Hierarchy Relationships</u></strong><=
+/h4>
+<p local-id=3D"9c491ae1-1f4c-41a8-98e1-0c1883e0d9fe">cities (1) =E2=86=90=
+=E2=86=92 (N) municipalities (1) =E2=86=90=E2=86=92 (N) markets (1) =E2=86=
+=90=E2=86=92 (N) shops (1) =E2=86=90=E2=86=92 (N) stalls</p>
+<h1 local-id=3D"ddd729bc-eb8c-4456-b6e8-476420c5f694" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=93=8BKEYOPERATIONS&amp;BUSINESSPROCESSES:"><strong>=F0=9F=93=8B<u>KEY OPER=
+ATIONS &amp; BUSINESS PROCESSES:</u></strong></h1>
+<h3 local-id=3D"b0f22aab-5eec-44ab-a433-d94975abbaf1" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-REVENU=
+EMANAGEMENT:"><strong><u>REVENUE MANAGEMENT:</u></strong></h3>
+<h4 local-id=3D"b859c058-d777-4214-8374-c6897d3714b2" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Revenu=
+eStreams:"><strong><u>Revenue Streams:</u></strong></h4>
+<ul local-id=3D"0f4c1bca-aad1-433c-ad3c-f436cca23109">
+<li local-id=3D"0160766b-b199-433a-bc27-b472661430f4">
+<p local-id=3D"955d5dec-da17-4c53-a67d-fc13d40ffdf7">Shop Rental Income - M=
+onthly/quarterly rent collection</p></li>
+<li local-id=3D"203c6d56-406d-41a9-a685-7d95bd4522e6">
+<p local-id=3D"7deec76d-5909-495b-9ded-39a17836409f">VAT/Tax Collection - S=
+upplier and customer VAT</p></li>
+<li local-id=3D"dfa40156-e740-467f-bddf-a91df6dae49f">
+<p local-id=3D"edc92b1e-6184-4725-bcc6-223cf373d9fc">Market Fees - Entry, s=
+ervice, facility, license fees</p></li>
+<li local-id=3D"c1ae2de1-ad13-4721-ba08-e934552b0fe5">
+<p local-id=3D"9fb9a884-a148-44cf-b940-0bb08d5cee3d">Penalties and Fines - =
+Violation charges</p></li>
+</ul>
+<h4 local-id=3D"fa0a8adb-9c2e-42cd-b03a-b5e0eb9df54f" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Revenu=
+eCollectionProcess"><strong><u>Revenue Collection Process</u></strong></h4>
+<ul local-id=3D"de5ff5ee-6624-4cff-9eaf-50cd4391e43a">
+<li local-id=3D"0f882f99-e21c-4fe4-8c47-ea064ecb3e49">
+<p local-id=3D"d86b577c-f174-4cab-af19-b85251452e28">System calculates VAT =
+based on products &amp; stakeholders</p></li>
+<li local-id=3D"c3dc2a36-0094-42c2-ae4f-5b449637a808">
+<p local-id=3D"f2f77b5e-53af-463f-bf4f-7b3b1be5590e">Token-based Payment - =
+Unique tokens ensure payment traceability</p></li>
+<li local-id=3D"1614e040-229d-4fb1-b2b5-83f2e26c8ed1">
+<p local-id=3D"35b0b033-8aa4-4448-9191-4910ad1b096c">Cash Management - Curr=
+ent cash payment processing with digital tracking</p></li>
+<li local-id=3D"bc6831fb-5df9-4bf1-8b9d-f32b500a467a">
+<p local-id=3D"42d192b3-c7ba-43d4-919f-990d4eb860a5">Reporting - Comprehens=
+ive revenue reports for administration</p></li>
+</ul>
+<h4 local-id=3D"5330c2e5-4bea-4703-93e1-3da891affe17" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Invent=
+oryControlProcess"><strong><u>Inventory Control Process</u></strong></h4>
+<ul local-id=3D"325bff00-55a5-44da-a73d-74a53a8764e7">
+<li local-id=3D"2366b7e3-842a-4240-85b6-dd731046c425">
+<p local-id=3D"d5708651-9c3a-48f1-bad1-dd2893a083ac">Stock Entry Validation=
+ - Gate tokens validate stock movements</p></li>
+<li local-id=3D"a5b3b16d-a63f-431a-bcb4-fa9bb1a7be7a">
+<p local-id=3D"e76b1817-aa24-4a21-9e82-0f473764fb67">Real-time Tracking - I=
+nstant inventory updates</p></li>
+<li local-id=3D"504179c2-3e97-4729-bf50-5d1b8f57981f">
+<p local-id=3D"e908cd5f-510e-405e-a641-d41ff448672f">VAT Automation - Autom=
+atic VAT calculation on stock entries</p></li>
+<li local-id=3D"5e035e61-1d29-42b4-b201-f35103fc8f5d">
+<p local-id=3D"ac7491f9-0a68-4ff9-824e-353a9f984ff6">Product Request System=
+ - Member-initiated product requests</p></li>
+</ul>
+<h4 local-id=3D"f8725f44-bdeb-423d-a6ec-c002d08001d7" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Market=
+OperationsProcess"><strong><u>Market Operations Process</u></strong></h4>
+<ul local-id=3D"7f4b3db6-bb92-40ac-9d5c-ab438d65a17a">
+<li local-id=3D"1f9be01c-a07d-452a-9779-da6b127ebaea">
+<p local-id=3D"a6bc2af5-76f5-4872-9988-cf9abf3d6e3c">Shop Management - Effi=
+cient shop allocation and rental</p></li>
+<li local-id=3D"ea0cba5a-daeb-4c1e-951b-1a98daa918e6">
+<p local-id=3D"59b2b280-bdc8-49db-8289-3904a3a79a1c">Member Services - Vend=
+or support and management</p></li>
+<li local-id=3D"ee625b50-3930-4db6-adc5-045429849e5d">
+<p local-id=3D"4506262c-1e2a-47e5-bac7-3d16e63bd8f2">Facility Management - =
+Market infrastructure oversight</p></li>
+<li local-id=3D"52f1871a-1965-4096-b915-215963759cdb">
+<p local-id=3D"2d69091c-0144-4983-8125-c9dc4c03ddf2">Compliance Monitoring =
+- Regulation enforcement tracking</p></li>
+</ul>
+<h3 local-id=3D"6348d537-2588-462f-bcd8-f87c87c18447" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-REPORT=
+ING&amp;ANALYTICS:"><strong><u>REPORTING &amp; ANALYTICS:</u></strong></h3>
+<h4 local-id=3D"80d69cc4-579b-41d3-bde8-8ba1ada78a8d" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Standa=
+rdReports:"><strong><u>Standard Reports:</u></strong></h4>
+<ul local-id=3D"54a5b62c-08d8-4832-8e7d-d6a496cfcd96">
+<li local-id=3D"3e82233f-75a9-49e0-a2d9-4d06fb17002a">
+<p local-id=3D"d4004eba-b643-4716-9c64-a9f89ca3e015">Financial Reports: Rev=
+enue, VAT, rent collection</p></li>
+<li local-id=3D"29dff10b-b37f-4c68-bf8d-e77092c58c26">
+<p local-id=3D"6867045d-915b-466b-8430-b376b0b08d51">Operational Reports: M=
+arket performance, vendor activity</p></li>
+<li local-id=3D"6a66743c-a336-4335-9fc5-5ead32cf3873">
+<p local-id=3D"29106ca3-6236-4f43-b5ca-78c0693905b7">Compliance Reports: In=
+spections, violations, audits</p></li>
+<li local-id=3D"91964388-b14b-4409-9f3f-c738eca17919">
+<p local-id=3D"33c98277-a5e9-4a1c-8caf-ca78ed6d2fdb">Management Reports: Ex=
+ecutive summaries, trend analysis</p></li>
+</ul>
+<h4 local-id=3D"1a55890f-029e-49a2-9385-d80d508f42c2" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Analyt=
+icsFeatures:"><strong><u>Analytics Features:</u></strong></h4>
+<ul local-id=3D"d6533db8-70da-40e7-b222-1293dffb7871">
+<li local-id=3D"8aa6357b-12d2-45e3-a767-862ab999bf45">
+<p local-id=3D"32751933-d59d-45b6-b094-b3af252b2200">Real-time Dashboards: =
+Role-based visualization</p></li>
+<li local-id=3D"fa4c0cb0-f4d6-43d1-9cb7-0918f6f6f704">
+<p local-id=3D"4154315b-de8a-4a07-967a-f41dcef28066">Custom Report Builder:=
+ Drag-and-drop interface</p></li>
+<li local-id=3D"8a745d07-1a1d-4a30-a6df-1bb877b5998e">
+<p local-id=3D"820d433a-d411-48c8-9f35-8b97bd0fae4a">Data Export: Multiple =
+formats (PDF, Excel, CSV)</p></li>
+</ul>
+<h2 local-id=3D"87ccee15-0ba4-4716-8ada-4a968820cae0" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-=F0=9F=
+=93=88WORKFLOWS&amp;PROCESSES:"><strong>=F0=9F=93=88 <u>WORKFLOWS &amp; PRO=
+CESSES:</u></strong></h2>
+<h3 local-id=3D"4119b994-97cd-49a6-9cf0-7567ac9e96b2" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-GATE&a=
+mp;STOCKCOUNTERTOKENWORKFLOWS:"><strong><u>GATE &amp; STOCK COUNTER TOKEN W=
+ORKFLOWS:</u></strong></h3>
+<h4 local-id=3D"479298e9-3fdf-4f71-8256-0b5616f8240f" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Purcha=
+seWorkflow"><strong><u>Purchase Workflow</u></strong></h4>
+<ul local-id=3D"5712ede7-3df1-4684-8c7b-fe20cd6e1c73">
+<li local-id=3D"4839ebc1-324b-43cc-bb0d-6f68cd4320db">
+<p local-id=3D"13820e83-fac2-4530-a8f7-c7db4a288786">Gate Entry =E2=86=92 C=
+ustomer registration =E2=86=92 Token generation</p></li>
+<li local-id=3D"76c8bbef-0c1a-4117-bb98-2f936eac7218">
+<p local-id=3D"242cfd36-de08-4634-a003-73fddd4e9aa9">Stock Entry =E2=86=92 =
+Token validation =E2=86=92 Product selection =E2=86=92 VAT calculation</p><=
+/li>
+<li local-id=3D"530ad493-c90b-481a-875f-66972bc12861">
+<p local-id=3D"4c83cd6c-5c7d-4dd4-a914-3b0a4283d7ab">VAT Payment =E2=86=92 =
+VAT token payment =E2=86=92 Payment recording</p></li>
+</ul>
+<h4 local-id=3D"114156c1-6f8a-42c9-9c14-9bb6e35796c6" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Delive=
+ry/SupplierWorkflow"><strong><u>Delivery/Supplier Workflow</u></strong></h4=
+>
+<ul local-id=3D"a3814de5-5de6-425c-83fa-80b85d143479">
+<li local-id=3D"ce113882-7864-480f-a5f7-a63e02c90db3">
+<p local-id=3D"475c7d85-e8b8-471f-bbf8-16f8039b35dc">Gate Entry =E2=86=92 S=
+upplier registration =E2=86=92 Delivery token</p></li>
+<li local-id=3D"b24b5d5e-df94-4c27-b76d-cac86823f1ac">
+<p local-id=3D"a5fd6ca7-bad4-4400-b3b8-8e8f90f0e304">Stock Entry =E2=86=92 =
+Delivery token validation =E2=86=92 Product delivery =E2=86=92 VAT</p></li>
+</ul>
+<h4 local-id=3D"8e22f5f3-1bae-4721-8405-06d370b94e87" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-GateEn=
+try&amp;StockIntakeWorkflow"><strong><u>Gate Entry &amp; Stock Intake Workf=
+low</u></strong></h4>
+<p local-id=3D"33539119-3ebe-438c-b00c-5225f45a8273">Vehicle Arrival =E2=86=
+=92 Gate Registration =E2=86=92 QR Generation =E2=86=92 Stock Inspection =
+=E2=86=92 VAT Assessment =E2=86=92 Payment Processing =E2=86=92 Stock Entry=
+ Approval =E2=86=92 Inventory Update</p>
+<h4 local-id=3D"21833534-b6ab-4436-a34f-4ab9d8e5184f" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Supply=
+ChainWorkflow"><strong><u>Supply Chain Workflow</u></strong></h4>
+<p local-id=3D"59fc6624-b895-4aaf-8f6f-18c6533ff5eb">SUPPLIER (sources prod=
+ucts)</p>
+<p local-id=3D"c7fc2a08-f73c-4dfe-a77f-55f22ffae8fe">&nbsp;&nbsp;&nbsp;&nbs=
+p;=E2=86=93 (sells wholesale)</p>
+<p local-id=3D"944eea49-bc39-46fd-9b1a-a40803f819fc">VENDOR (buys from supp=
+liers)</p>
+<p local-id=3D"784f6c63-7d7e-4de0-a2ae-1d3e7699bb92">&nbsp;&nbsp;&nbsp;&nbs=
+p;=E2=86=93 (sells retail)</p>
+<p local-id=3D"9265a89c-855b-4679-8a62-38eb71b704ff">CUSTOMER (end consumer=
+)</p>
+<h4 local-id=3D"e716eb39-48c4-46fc-aae1-ee65221fe05b" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Market=
+OperationsFlow:"><strong><u>Market Operations Flow:</u></strong></h4>
+<p local-id=3D"7bdd8c07-ae33-4ec6-b8d8-dbfcf8a35a88">SUPPLIERS =E2=86=92 [G=
+ate Intake] =E2=86=92 VENDORS (in STALLS) =E2=86=92 CUSTOMERS</p>
+<p local-id=3D"a8fc3baf-39b3-479b-bd2a-148c72025fe4">&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;=E2=86=91</p>
+<p local-id=3D"66a7fb85-8980-46da-8fe3-3a5343e06815">SHOP OWNERS (provide S=
+HOPS containing STALLS)</p>
+<h4 local-id=3D"bc8dbbd9-ec51-4fa1-8786-2606fc3b9ef7" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Compli=
+anceInspectionWorkflow:"><strong><u>Compliance Inspection Workflow:</u></st=
+rong></h4>
+<p local-id=3D"a1388e3c-19ec-4d9e-8423-232988921f52">Inspection Scheduling =
+=E2=86=92 On-site Assessment =E2=86=92 Violation Recording =E2=86=92 Correc=
+tive Action Planning =E2=86=92 Follow-up Verification =E2=86=92 Compliance =
+Reporting</p>
+<h4 local-id=3D"49efc3cf-bfcd-4e4c-8380-676b06aacdec" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-RentCo=
+llection&amp;ManagementWorkflow:"><strong><u>Rent Collection &amp; Manageme=
+nt Workflow:</u></strong></h4>
+<ul local-id=3D"61aeed22-38d8-42a3-9419-c1d31679120f">
+<li local-id=3D"cd7df596-b728-4163-9a08-930b66e35fcb">
+<p local-id=3D"da5ec633-934f-48f0-82e1-9efa6e1b09d0">Rent Invoice Generatio=
+n =E2=86=92 Notification to Shop Owner =E2=86=92 Payment Processing =E2=86=
+=92 Receipt Generation =E2=86=92 Ledger Update =E2=86=92 Arrears Management=
+</p></li>
+<li local-id=3D"1c81f601-bcce-4550-b39e-3255e6d4edd0">
+<p local-id=3D"84607449-ec29-40c5-af8c-8151b7b43fee">Shop Allocation =E2=86=
+=92 Member assignment =E2=86=92 Rental agreement =E2=86=92 Auto-billing =E2=
+=86=92 End-of-month invoice generation</p></li>
+<li local-id=3D"8298dcc8-d0eb-4553-8e17-44d061a7da4a">
+<p local-id=3D"80043b48-854a-4757-8ead-856a4a9c77ee">Payment Processing =E2=
+=86=92 payment recording =E2=86=92 Status update</p></li>
+</ul>
+<h4 local-id=3D"9ce99457-078b-4693-942a-de8c95b59b66" id=3D"PROJECT:URAMARK=
+ETMASTER(UGANDA)Market-RevenueManagement&amp;InformationSystem(MMIS)-Produc=
+tPurchase/DeliveryWorkflow"><strong><u>Product Purchase/Delivery Workflow</=
+u></strong></h4>
+<p local-id=3D"e8e0ad82-13d9-413c-a364-dc693d69a3ec">Product Selection =E2=
+=86=92 Price Calculation =E2=86=92 Tax Computation =E2=86=92 Payment Proces=
+sing =E2=86=92 Receipt Generation =E2=86=92 Inventory Deduction =E2=86=92 S=
+ales Reporting</p>
+    </div>
+</body>
+</html>
+------=_Part_170_814415205.1776121835021--

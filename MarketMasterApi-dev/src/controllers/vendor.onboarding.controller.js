@@ -224,16 +224,17 @@ exports.setupShop = async (req, res) => {
             const stall = await tx.stall.create({
                 data: {
                     vendor: { connect: { id: vendorId } },
-                    market: { connect: { id: marketId } },
+                    // NOTE: Stall has no direct market relation; market context flows through the shop
                     createdBy: { connect: { id: userId } },
-                    shop: { connect: { id: shop.id } }, // Connect to the created shop
+                    shop: { connect: { id: shop.id } },
+                    ...(levelId ? { level: { connect: { id: levelId } } } : {}),
                     stallNumber: stallNumVal,
                     uniqueCode: stallUniqueCode,
                     displayName: shopName,
                     stallType: 'PERMANENT',
                     status: 'ACTIVE',
                     category: 'Retail',
-                    dailyRate: "0.00", // Decimal as string is safer
+                    dailyRate: "0.00",
                     monthlyRate: parsedMonthlyRent.toFixed(2),
                     contractStartDate: new Date(),
                     contractEndDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1))

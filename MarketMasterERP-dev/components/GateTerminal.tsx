@@ -62,6 +62,10 @@ export const GateTerminal: React.FC = () => {
   const [totalPrice, setTotalPrice] = useState("");
   const [itemInput, setItemInput] = useState("");
 
+  const [vehicleHistory, setVehicleHistory] = useState<any>(null);
+  const [vehicleHistoryLoading, setVehicleHistoryLoading] = useState(false);
+  const [overstayFeeAlert, setOverstayFeeAlert] = useState<number>(0);
+
   const { data: user } = useQuery(AuthQuery.me());
   const { data: markets = [] } = useQuery({
     ...MarketQuery.nameList(),
@@ -126,6 +130,44 @@ export const GateTerminal: React.FC = () => {
       setActiveToken(null);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleVehiclePlateBlur = async () => {
+    if (!entryData.vehicleNumber || entryData.vehicleNumber.length < 3) return;
+    
+    try {
+      setVehicleHistoryLoading(true);
+      setError(null);
+      const res = await ApiService.tokens.getVehicleHistory(entryData.vehicleNumber);
+      const data = res.data.data;
+      
+      setVehicleHistory(data);
+      
+      if (data.hasHistory) {
+        setOverstayFeeAlert(data.overstayFee);
+        
+        // Auto pre-fill if guest/unregistered and fields are empty
+        if (!isRegistered && data.driverDetails) {
+          setEntryData(prev => ({
+            ...prev,
+            fullName: prev.fullName || data.driverDetails.visitorName || '',
+            identificationNumber: prev.identificationNumber || data.driverDetails.identificationNumber || '',
+            vehicleType: prev.vehicleType || data.driverDetails.vehicleType || 'TRUCK'
+          }));
+        } else if (isRegistered && data.driverDetails?.supplierIdentifier) {
+           setEntryData(prev => ({
+             ...prev,
+             supplierIdentifier: prev.supplierIdentifier || data.driverDetails.supplierIdentifier || ''
+           }));
+        }
+      } else {
+        setOverstayFeeAlert(0);
+      }
+    } catch (err: any) {
+      console.error("Failed to fetch vehicle history", err);
+    } finally {
+      setVehicleHistoryLoading(false);
     }
   };
 
@@ -388,6 +430,7 @@ export const GateTerminal: React.FC = () => {
                       placeholder="UBD 000X"
                       className="w-full pl-12 pr-4 py-3 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-indigo-100 outline-none transition-all font-mono uppercase tracking-widest"
                       value={entryData.vehicleNumber}
+                      onBlur={handleVehiclePlateBlur}
                       onChange={(e) =>
                         setEntryData({
                           ...entryData,
@@ -438,8 +481,27 @@ export const GateTerminal: React.FC = () => {
                 </select>
               </div>
 
+              {vehicleHistoryLoading && (
+                <div className="flex items-center gap-2 text-indigo-600 text-sm font-medium">
+                  <Loader2 className="animate-spin" size={16} />
+                  <span>Looking up vehicle history...</span>
+                </div>
+              )}
+
+              {overstayFeeAlert > 0 && (
+                <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 flex items-start gap-3 animate-in slide-in-from-top-2">
+                  <AlertCircle className="text-orange-500 shrink-0 mt-0.5" size={20} />
+                  <div>
+                    <h4 className="font-bold text-orange-800">Outstanding Overstay Fee</h4>
+                    <p className="text-sm text-orange-700 mt-1">
+                      This vehicle has an active token and overstay fee of <strong className="font-bold">{overstayFeeAlert.toLocaleString()} UGX</strong>. Collect fee before generating a new entry token.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <button
-                disabled={loading}
+                disabled={loading || vehicleHistoryLoading}
                 className="w-full py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-lg rounded-3xl shadow-2xl shadow-indigo-200 transition-all flex items-center justify-center gap-3 active:scale-95 disabled:opacity-50"
               >
                 {loading ? (
