@@ -28,6 +28,21 @@ export const TicketSystem: React.FC<TicketSystemProps> = ({ userRole = UserRole.
     file: null as File | null
   });
 
+  // Fetch tickets from API on mount/update
+  React.useEffect(() => {
+    const fetchTickets = async () => {
+      try {
+        const res = await ApiService.tickets.getTickets(marketId ? { marketId } : {});
+        if (res.data?.data && Array.isArray(res.data.data) && res.data.data.length > 0) {
+          setTickets(res.data.data);
+        }
+      } catch (err) {
+        console.warn("Failed to fetch tickets from API, using mock data fallback", err);
+      }
+    };
+    fetchTickets();
+  }, [marketId]);
+
   // RBAC Permissions
   const isSuperAdmin = userRole === UserRole.SUPER_ADMIN;
   const isMarketAdmin = userRole === UserRole.MARKET_ADMIN;
@@ -77,9 +92,8 @@ export const TicketSystem: React.FC<TicketSystemProps> = ({ userRole = UserRole.
   const generateSummary = async (description: string) => {
     setIsLoadingSummary(true);
     try {
-      // Changed from client-side direct call to BFF Service call
       const response = await ApiService.ai.summarize(description);
-      setAiSummary(response.data.summary || response.data.text || "Summary generated.");
+      setAiSummary(response.data?.data?.summary || response.data?.summary || response.data?.text || "Summary generated.");
     } catch (error) {
       console.warn("AI Service unavailable, falling back to mock.");
       // Fallback for demo if backend is offline
@@ -91,33 +105,60 @@ export const TicketSystem: React.FC<TicketSystemProps> = ({ userRole = UserRole.
     }
   };
 
-  const handleCreateTicket = () => {
+  const handleCreateTicket = async () => {
     if (!newTicket.title || !newTicket.description) {
         alert("Please fill in title and description.");
         return;
     }
 
-    const created: Ticket = {
-        id: `t${Date.now()}`,
+    try {
+      const payload = {
         title: newTicket.title,
         description: newTicket.description,
         context: newTicket.context,
         priority: newTicket.priority,
-        status: 'OPEN',
-        createdAt: new Date().toISOString(),
-        createdByRole: userRole,
-        marketId: marketId, // Assign ticket to current user's market context
+        marketId: marketId,
         attachmentUrl: newTicket.file ? newTicket.file.name : undefined
-    };
-
-    setTickets([created, ...tickets]);
-    setShowCreateModal(false);
-    setNewTicket({ title: '', description: '', context: TicketContext.SUPPORT, priority: TicketPriority.MEDIUM, file: null });
-    setSelectedTicketId(created.id);
+      };
+      const res = await ApiService.tickets.createTicket(payload);
+      if (res.data?.data) {
+        setTickets(prev => [res.data.data, ...prev]);
+        setSelectedTicketId(res.data.data.id);
+      }
+    } catch (err) {
+      console.warn("API create ticket failed, using local fallback", err);
+      const created: Ticket = {
+          id: `t${Date.now()}`,
+          title: newTicket.title,
+          description: newTicket.description,
+          context: newTicket.context,
+          priority: newTicket.priority,
+          status: 'OPEN',
+          createdAt: new Date().toISOString(),
+          createdByRole: userRole,
+          marketId: marketId,
+          attachmentUrl: newTicket.file ? newTicket.file.name : undefined
+      };
+      setTickets(prev => [created, ...prev]);
+      setSelectedTicketId(created.id);
+    } finally {
+      setShowCreateModal(false);
+      setNewTicket({ title: '', description: '', context: TicketContext.SUPPORT, priority: TicketPriority.MEDIUM, file: null });
+    }
   };
 
-  const handleAssignTicket = (staffName: string) => {
+  const handleAssignTicket = async (staffName: string) => {
       if (!selectedTicket) return;
+
+      const staffObj = MOCK_STAFF.find(s => s.name === staffName);
+      const assigneeId = staffObj ? staffObj.id : 'mock-uuid-1234';
+
+      try {
+        await ApiService.tickets.assignTicket(selectedTicket.id, assigneeId);
+      } catch (err) {
+        console.warn("API assign ticket failed, using local fallback", err);
+      }
+
       const updatedTickets = tickets.map(t => 
           t.id === selectedTicket.id 
           ? { ...t, status: 'ASSIGNED' as const, assignedTo: staffName } 

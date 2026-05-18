@@ -448,11 +448,18 @@ export const ApiService = {
       method: PaymentMethod;
       phoneNumber?: string;
     }) => {
-      // Backend tax payment endpoint not yet implemented — kept for forward-compatibility
-      console.warn("[MMIS] processTaxPayment: backend endpoint pending implementation.");
-      return Promise.reject(
-        new Error("Tax payment flow is not yet available. Contact admin to record manually."),
-      );
+      // Calls the new backend stub for EFRIS tax payment endpoints
+      return api.post<{
+        success: boolean;
+        message: string;
+        data: any;
+      }>("/payment-ops/tax", {
+        vendorId: data.vendorId,
+        amount: data.amount,
+        taxType: data.taxType,
+        method: data.method,
+        ...(data.phoneNumber ? { phoneNumber: data.phoneNumber } : {}),
+      });
     },
 
     // Admin payment endpoints
@@ -1037,6 +1044,15 @@ export const ApiService = {
   ai: {
     chat: (message: string) => api.post("/ai/chat", { message }),
     summarize: (text: string) => api.post("/ai/summarize", { text }),
+  },
+
+  // --- Tickets ---
+  tickets: {
+    createTicket: (data: any) => api.post("/tickets", data),
+    getTickets: (params?: any) => api.get("/tickets", { params }),
+    getTicketById: (id: string) => api.get(`/tickets/${id}`),
+    updateStatus: (id: string, status: string) => api.patch(`/tickets/${id}/status`, { status }),
+    assignTicket: (id: string, assignedToId: string) => api.post(`/tickets/${id}/assign`, { assignedToId }),
   },
 
   // --- Market Staff ---

@@ -69,20 +69,6 @@ exports.setupShop = async (req, res) => {
         const { marketId, shopName, stallNumber, monthlyRent } = req.body;
         const parsedMonthlyRent = Number(monthlyRent);
 
-        if (!marketId || !shopName) {
-            return res.status(400).json({
-                success: false,
-                message: 'Market selection and Shop Name are required'
-            });
-        }
-
-        if (!Number.isFinite(parsedMonthlyRent) || parsedMonthlyRent <= 0) {
-            return res.status(400).json({
-                success: false,
-                message: 'A valid monthly rent amount is required'
-            });
-        }
-
         // 1. Get User and Stakeholder info
         const user = await prisma.user.findUnique({
             where: { id: userId },

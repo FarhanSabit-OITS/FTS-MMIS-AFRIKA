@@ -9,6 +9,9 @@ const path = require('path');
 const errorHandler = require('./middleware/errorHandler.middleware');
 const configureRouter = require('./routes');
 
+// Initialize BullMQ background workers
+require('./queues/workers');
+
 const app = express();
 
 // CORS Configuration

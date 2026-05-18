@@ -297,6 +297,8 @@ model User {
 
   // Other Operation Relations
   createdGateEntries         GateEntry[]
+  createdTickets             Ticket[] @relation("TicketCreator")
+  assignedTickets            Ticket[] @relation("TicketAssignee")
   createdStockMovements      StockMovement[]
   createdTaxPayments         TaxPayment[]
   createdHealthInspections   HealthInspection[]
@@ -627,6 +629,7 @@ model Market {
   scannerDevices ScannerDevice[] @relation("MarketScannerDevices")
 
   invitations Invitation[] @relation("MarketInvitations")
+  tickets     Ticket[]     @relation("MarketTickets")
 
   @@unique([cityId, name])
   @@index([cityId])
@@ -3169,4 +3172,63 @@ model Delivery {
   @@index([deliveryDate])
   @@index([status])
   @@map("deliveries")
+}
+
+// ==========================================
+// Ticket System (Helpdesk & Support)
+// ==========================================
+
+enum TicketContext {
+  SUPPORT
+  ASSET
+  SUPPLY
+  COMPLAINT
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum TicketStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model Ticket {
+  id             String         @id @default(uuid())
+  title          String
+  description    String?        @db.Text
+  context        TicketContext  @default(SUPPORT)
+  priority       TicketPriority @default(MEDIUM)
+  status         TicketStatus   @default(OPEN)
+  
+  marketId       String?
+  market         Market?        @relation("MarketTickets", fields: [marketId], references: [id])
+  
+  creatorId      String
+  creator        User           @relation("TicketCreator", fields: [creatorId], references: [id])
+  createdByRole  String?
+  
+  assignedToId   String?
+  assignedTo     User?          @relation("TicketAssignee", fields: [assignedToId], references: [id])
+  
+  attachmentUrl  String?
+  assetType      String?
+  summary        String?        @db.Text
+  
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([marketId])
+  @@index([creatorId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([context])
+  @@map("tickets")
 }

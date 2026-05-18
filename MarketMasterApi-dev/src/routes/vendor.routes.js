@@ -11,6 +11,8 @@ const authMiddleware = require('../middleware/auth.middleware');
 const superAdminMiddleware = require('../middleware/superadmin.middleware');
 const vendorController = require('../controllers/vendor.controller');
 const vendorOnboardingController = require('../controllers/vendor.onboarding.controller');
+const validate = require('../middleware/validate.middleware');
+const { setupShopSchema } = require('../schemas/vendor.schema');
 
 const adminMiddleware = require('../middleware/admin.middleware');
 
@@ -23,7 +25,7 @@ router.use(authMiddleware);
  * Setup Shop and Stall for new Vendor
  * POST /api/vendors/setup-shop
  */
-router.post('/setup-shop', vendorOnboardingController.setupShop);
+router.post('/setup-shop', validate(setupShopSchema), vendorOnboardingController.setupShop);
 
 // router.use(adminMiddleware); // Removed to allow fallthrough for non-admin routes like products
 

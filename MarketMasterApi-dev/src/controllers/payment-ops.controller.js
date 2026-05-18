@@ -179,6 +179,40 @@ class PaymentOpsController {
       res.status(400).json({ success: false, message: error.message || 'Failed to reprocess webhook event' });
     }
   }
+
+  async processTaxPayment(req, res) {
+    try {
+      if (!isAdmin(req.user)) {
+        return res.status(403).json({ success: false, message: 'Unauthorized to process tax payments' });
+      }
+      
+      const { vendorId, amount, taxType, method, phoneNumber } = req.body;
+
+      const reference = `TAX-${Date.now()}`;
+      
+      // Enqueue the job for S2S aggregation instead of synchronously waiting
+      const { enqueueEfrisReceipt } = require('../queues/queue.service');
+      await enqueueEfrisReceipt({
+        vendorId,
+        amount,
+        taxType,
+        method,
+        phoneNumber,
+        reference
+      });
+
+      res.status(202).json({ 
+        success: true, 
+        message: 'Tax payment accepted and queued for EFRIS processing', 
+        data: {
+          status: 'PENDING_EFRIS',
+          reference
+        }
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: error.message || 'Failed to process tax payment' });
+    }
+  }
 }
 
 module.exports = new PaymentOpsController();

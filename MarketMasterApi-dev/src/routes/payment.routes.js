@@ -5,6 +5,8 @@ const billingController = require('../controllers/billing.controller');
 const paymentAttemptController = require('../controllers/payment-attempt.controller');
 const paymentOpsController = require('../controllers/payment-ops.controller');
 const refundController = require('../controllers/refund.controller');
+const validate = require('../middleware/validate.middleware');
+const { processTaxPaymentSchema } = require('../schemas/payment.schema');
 const authMiddleware = require('../middleware/auth.middleware');
 
 // Provider webhook route must remain outside bearer-auth middleware
@@ -39,6 +41,7 @@ router.get('/admin/payments/online/:attemptId', paymentOpsController.getAdminOnl
 router.post('/admin/payments/online/:attemptId/reverify', paymentOpsController.reverifyAttempt);
 router.get('/admin/payments/webhooks', paymentOpsController.listWebhookEvents);
 router.post('/admin/payments/webhooks/:eventId/reprocess', paymentOpsController.reprocessWebhookEvent);
+router.post('/payment-ops/tax', validate(processTaxPaymentSchema), paymentOpsController.processTaxPayment);
 router.get('/admin/refunds', refundController.listRefunds);
 router.post('/admin/refunds', refundController.createRefundRecord);
 router.post('/admin/refunds/:refundId/status', refundController.updateRefundStatus);
