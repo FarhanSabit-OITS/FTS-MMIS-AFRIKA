@@ -1,0 +1,80 @@
+# Implementation Plan: Super Admin Frontend Integration
+
+Transition from "API Ready" to "UI Integrated" by connecting the newly implemented backend infrastructure to the MarketMaster Super Admin dashboard. This will transform the menu placeholders into live, data-driven management hubs.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Administrative Control**: Super Admins will be granted direct editing capabilities for all administrative levels (National, District, City, MarketMaster) through a new protected endpoint.
+> 
+> **Deep Hierarchy Integration**: The Market Registry tree view will render infrastructure all the way down to individual **Facilities/Stalls**, as requested.
+
+## Proposed Changes
+
+### Phase 1: Backend & Service Layer Expansion
+Prepare the data pipeline for administrative control and deep hierarchy browsing.
+
+#### [MODIFY] [auth.controller.js](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/src/controllers/auth.controller.js)
+- Implement `updateAdmin`: Allow Super Admins to update name, status, level, and market assignment of other administrators.
+
+#### [MODIFY] [auth.routes.js](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/src/routes/auth.routes.js)
+- Register: `PATCH /admins/:id` (Authenticated and SuperAdmin restricted).
+
+#### [MODIFY] [api.ts](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/services/api.ts)
+- Add specialized retrieval and mutation methods:
+    - `markets.getHierarchy(marketId)`: Fetch nested levels, sections, aisles, and individual facilities.
+    - `markets.getStaff(marketId)`: Fetch the personnel registry for a specific market.
+    - `auth.getAdmins(filters)` & `auth.updateAdmin(id, data)`: Administrative management.
+    - `payments.getRevenueHub(filters)`: Grouped financial oversight (Rent, Tax, Misc).
+    - `adminOnboarding.getRequests()`: Operational task aggregator.
+
+---
+
+### Phase 2: Navigation & Layout Refinement
+Align the sidebar with the finalized menu structure.
+
+#### [MODIFY] [DashboardLayout.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/components/DashboardLayout.tsx)
+- Refine the sidebar accordion logic to ensure sub-items lead to specific "views".
+- Update `renderContent` to pass the new `marketId` and `type` filters to downstream components.
+
+---
+
+### Phase 3: UI Module Data Binding
+Bind the new APIs to the specific management modules.
+
+#### [MODIFY] [MarketRegistry.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/components/market/MarketRegistry.tsx)
+- Implement a hierarchical browser (Tree view) rendering infrastructure from **Levels** all the way down to **Facilities**.
+
+#### [MODIFY] [FinancialsModule.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/components/FinancialsModule.tsx)
+- Add "Revenue Hub" support to show grouped totals for Administrative oversight.
+
+#### [MODIFY] [ControlModules.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/components/ControlModules.tsx)
+- Connect the "Request Panel" tab to the new `onboarding.getRequests()` aggregator.
+
+---
+
+### Phase 4: Data Seeding & Maintenance
+
+#### [NEW] `seed_kabale_hierarchy.js` (Scratch)
+- Create a script to populate the local database with a full infrastructure for "Kabale Central Market" to demonstrate deep tree navigation.
+
+#### [MODIFY] [MarketMaster_API_v1.postman_collection.json](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMaster_API_v1.postman_collection.json)
+- Incrementally update the collection with every new endpoint and schema change to maintain sync.
+
+---
+
+## Open Questions (Resolved)
+
+- **Unified Admin View**: Super Admins will have the capability to edit admin profiles directly to manage role/market reassignments.
+- **Hierarchy Depth**: The tree view will support the full depth of market infrastructure, all the way down to individual Facilities/Stalls.
+
+## Verification Plan
+
+### Automated Verification
+- Verify that `api.ts` methods correctly handle deep-nested JSON responses.
+
+### Manual Verification
+- Log in as **Super Admin**.
+- Expand "Market Registry" -> Click "Registry Hub" -> Verify tree depth down to Facilities.
+- Expand "User Registry" -> Click "Market Admins" -> Verify "Edit" button functionality.
+- Expand "Revenue Hub" -> Verify grouped overview (Rent/Tax/Misc) displays correctly.

@@ -29,5 +29,44 @@
     "employeeId": "EMP-KBL-0002",
     "role": "MarketMaster",
     "marketUniqueCode": "MKT-KBL-001"
+  },
+  {
+    "email": "vendor1@kabale.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256708000003",
+    "firstName": "Vendor",
+    "lastName": "One",
+    "country": "Uganda",
+    "role": "Vendor",
+    "marketUniqueCode": "MKT-KBL-001"
+  },
+  {
+    "email": "supplier1@mmis.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256708000004",
+    "firstName": "Supplier",
+    "lastName": "One",
+    "country": "Uganda",
+    "role": "Supplier"
+  },
+  {
+    "email": "gate1@kabale.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256708000005",
+    "firstName": "Gate",
+    "lastName": "Counter",
+    "country": "Uganda",
+    "role": "GateCounter",
+    "marketUniqueCode": "MKT-KBL-001"
+  },
+  {
+    "email": "stock1@kabale.com",
+    "passwordPlain": "Password@123",
+    "phone": "+256708000006",
+    "firstName": "Stock",
+    "lastName": "Counter",
+    "country": "Uganda",
+    "role": "StockCounter",
+    "marketUniqueCode": "MKT-KBL-001"
   }
 ]

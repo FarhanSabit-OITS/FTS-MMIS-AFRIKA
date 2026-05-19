@@ -337,7 +337,8 @@ export async function seedKabaleVendors(
   const DEV_PASSWORD = await hash("Password@123", 10);
 
   const jsonPath = path.join(__dirname, "../data/kabale_vendors.json");
-  const rows: VendorRow[] = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+  let rows: VendorRow[] = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+  rows = rows.slice(0, 50);
 
   const memberRecords = await seedMembers(prisma, rows, DEV_PASSWORD);
   const vendorRecords = await seedVendorRows(prisma, rows, DEV_PASSWORD, marketId);

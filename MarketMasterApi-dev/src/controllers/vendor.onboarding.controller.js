@@ -210,7 +210,7 @@ exports.setupShop = async (req, res) => {
             const stall = await tx.stall.create({
                 data: {
                     vendor: { connect: { id: vendorId } },
-                    // NOTE: Stall has no direct market relation; market context flows through the shop
+                    market: { connect: { id: marketId } },
                     createdBy: { connect: { id: userId } },
                     shop: { connect: { id: shop.id } },
                     ...(levelId ? { level: { connect: { id: levelId } } } : {}),

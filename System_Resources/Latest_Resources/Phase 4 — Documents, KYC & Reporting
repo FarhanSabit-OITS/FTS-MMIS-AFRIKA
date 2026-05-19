@@ -1,0 +1,44 @@
+# Phase 4# Task: Phase 4 — Documents, KYC & Reporting
+
+## 1. Environment & Database Prep
+- [x] Install `pdfkit` backend dependency.
+- [x] Prisma schema already maps KYC types (ID_PROOF → NID, TAX_REGISTRATION → TIN, BUSINESS_LICENSE → BINN).
+- [x] `UserProfile` has `nationalId`, `taxIdNumber` text fields; `Vendor` has `businessLicenseNumber`, `taxIdNumber`.
+
+## 2. KYC Submission & Verification (NID, TIN, BINN)
+- [x] `VendorKYCForm.tsx` — Rebuilt with typed inputs for NID/TIN/BINN numbers + per-document file uploads.
+- [x] Added **Live Face Capture (Biometric)** via `BiometricCapture.tsx` using WebRTC MediaDevices API.
+- [x] **Suppliers also verified**: `VendorKYCForm` now accepts `stakeholderType` prop ('VENDOR' | 'SUPPLIER' | 'MEMBER').
+- [x] Backend: `POST /api/documents/kyc/submit` — saves KycSubmission + Documents + biometric flag, notifies user.
+- [x] Backend: `GET /api/documents/kyc/status` — returns personal KYC status.
+- [x] Backend: `GET /api/documents/kyc/queue` — returns pending KYC queue for admins.
+- [x] Backend: `PATCH /api/documents/kyc/:submissionId/review` — approve/reject with notifications.
+
+## 3. Financial Document Render Engine (PDFKit)
+- [x] Created `src/services/pdf.service.js` with branded MarketMaster templates.
+- [x] Shop Contract PDF generator (`generateShopContract`).
+- [x] Invoice PDF generator (`generateInvoice`).
+- [x] Payment Receipt PDF generator (`generateReceipt`).
+- [x] Market System Report PDF generator (`generateSystemReport`).
+- [x] Routes: `GET /api/documents/contract/:id/pdf`, `invoice/:id/pdf`, `receipt/:id/pdf`.
+
+## 4. RBAC Analytics Dashboard
+- [x] Created `AnalyticsDashboard.tsx` component.
+- [x] Vendor view: personal KYC status & shop summary.
+- [x] Market Master view: occupancy charts, compliance breakdown, KYC queue, revenue KPIs.
+- [x] Super Admin view: system-wide aggregated stats.
+- [x] Integrated into `DashboardLayout.tsx` with `analytics` route for all roles.
+- [x] Backend: `GET /api/documents/analytics/stats` (role-scoped).
+- [x] Backend: `GET /api/documents/analytics/:marketId/report/pdf` (MARKET_MASTER+ only).
+
+## 5. Token Print / Email
+- [x] Created `src/services/token.pdf.service.js` with branded A5 Gate Token and A4 KYC Certificate generators.
+- [x] `GET /api/market/tokens/:code/pdf` — download Gate Token as branded PDF.
+- [x] `GET /api/market/tokens/kyc-certificate/:stakeholderId` — download KYC Verification Certificate PDF.
+- [x] `KYCModule.tsx` — updated with Certificate Download button and role-aware title/icon.
+- [x] `ApiService` extended with `kyc.*` and `documents.*` typed methods including all PDF blob downloads.
+
+## 6. End-to-End Testing
+- [ ] Test uploading NID/TIN/BINN through the UI.
+- [ ] Test generating and downloading a full Shop Contract PDF.
+- [ ] Verify Admin vs Vendor Dashboard segregation.

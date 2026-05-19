@@ -1,0 +1,421 @@
+--- PAGE 1 ---
+MMIS: CORE MODULES, MODULE-WISE FEATURES & DB TABLES
+Core System Modules
+1. Authentication & Authorization Module
+2. User & Role Management Module
+3. Market & Location Hierarchy Module
+4. Vendor Management Module
+5. Supplier Management Module
+6. Shop & Stall Management Module
+7. Inventory & Stock Management Module
+8. Gate Control & Logistics Module
+9. Point of Sale (POS) Module
+10. Revenue Collection Module
+11. Tax & VAT Management Module
+12. Payment Processing Module
+13. Compliance & Public Health Module
+14. KYC & Document Management Module
+15. Analytics & Reporting Module
+16. Notification & Communication Module
+17. Audit & System Management Module
+18. Search & Catalog Module
+19. Document Management Module
+20. Backup & Recovery Module
+21. System Administration Module
+22. Mobile Application Module
+23. API Management Module
+24. IoT & Device Integration Module
+2. Sub-Modules & Components
+Inventory Management:
+Product Catalog Management
+Stock Tracking & Movement
+Warehouse Management
+
+--- PAGE 2 ---
+Barcode/QR Generation
+Batch/Lot Tracking
+Stock Adjustment Management
+Inventory Valuation
+Low Stock Alerts
+Revenue & Payments:
+Mobile Money Integration
+Bank Payment Processing
+Cash Tokenization System
+Payment Reconciliation
+Invoice Management
+Receipt Generation
+Refund Processing
+Payment Gateway Management
+Compliance & Health:
+Health Inspection System
+Safety Compliance Tracking
+License Management
+Certification Tracking
+Incident Reporting
+Inspection Scheduling
+Violation Management
+Compliance Scoring
+🎯  Complete List of Features & Functionalities
+User Management Features:
+User registration and profiling
+Role-based access control (RBAC)
+Multi-factor authentication
+User activity tracking
+Password policy enforcement
+Session management
+User hierarchy management
+
+--- PAGE 3 ---
+Bulk user operations
+User import/export
+Profile management
+Market Operations Features:
+Multi-market management
+Floor plan creation and management
+Shop allocation and assignment
+Rent calculation and billing
+Occupancy tracking
+Market performance monitoring
+Facility management
+Space utilization analytics
+Inventory & POS Features:
+Product categorization
+Barcode/QR code generation
+Real-time stock tracking
+Stock movement history
+Purchase order management
+Sales recording and invoicing
+Discount management
+Tax calculation
+Returns and refunds
+Inventory valuation
+Stock transfer between locations
+Expiry date tracking
+Batch number tracking
+Gate & Logistics Features:
+Vehicle entry/exit logging
+QR token generation and validation
+Goods inspection recording
+Driver and vehicle management
+Gate pass generation
+
+--- PAGE 4 ---
+Security checkpoint management
+Real-time gate dashboard
+Entry/exit analytics
+Suspicious activity detection
+Payment & Revenue Features:
+Multi-payment method support
+Mobile money integration (MTN, Airtel)
+Bank transfer processing
+Cash deposit tokenization
+Automated VAT calculation
+Payment reconciliation
+Revenue reporting
+Due payment tracking
+Payment reminder system
+Receipt generation
+Analytics & Reporting Features:
+Real-time dashboards
+Custom report generation
+Data visualization
+Export capabilities (PDF, CSV, Excel)
+Scheduled reporting
+Performance metrics
+Trend analysis
+Predictive analytics
+Compliance reporting
+Financial reporting
+Search & Filtering Features:
+Global search across all entities
+Advanced filtering with multiple criteria
+Search by barcode/QR code
+Text search in documents
+Filter by date ranges
+
+--- PAGE 5 ---
+Multi-category filtering
+Saved search queries
+Quick search shortcuts
+Communication Features:
+SMS notifications
+Email alerts
+In-app messaging
+Push notifications
+Announcement broadcasting
+Notification templates
+Delivery status tracking
+Response handling
+Mailing & Notification System
+Architecture:
+Notification Service
+├──  Email Engine (Nodemailer + Templates)
+├──  SMS Engine (Twilio + African Providers)
+├──  Push Notification (FCM + APNS)
+├──  In-App Messaging (WebSocket)
+└──  Notification Center (Unified Inbox)
+Notification Features:
+Multi-channel Delivery: Email, SMS, Push, In-App
+Template Management: Dynamic templates with variables
+Scheduling: Time-based and event-triggered notifications
+Delivery Tracking: Read receipts, delivery status
+Priority System: Critical, High, Normal, Low
+Subscription Management: User preference control
+
+--- PAGE 6 ---
+System Administration Features:
+System configuration
+Database management
+Backup scheduling
+System health monitoring
+Performance metrics
+Log management
+API key management
+User activity audits
+System maintenance
+Data cleanup tools
+Mobile Features:
+Vendor mobile app
+Admin mobile dashboard
+Push notifications
+Mobile payments
+Barcode scanning
+Offline functionality
+Location services
+Camera integration
+🗃  COMPREHENSIVE SYSTEM ENTITIES & TABLES
+Module 1: User Management & Authentication
+-- User Management
+users (id, email, password_hash, role_id, market_id, first_name, last_name,
+phone, avatar_url, totp_secret, totp_enabled, is_active, is_verified, last_login,
+login_attempts, locked_until, created_at, updated_at)
+-- Role & Permission System
+
+--- PAGE 7 ---
+roles (id, name, description, level, parent_id, jurisdiction, created_at)
+permissions (id, module_name, operation_name, description, created_at)
+role_permissions (role_id, permission_id, status, assigned_at, assigned_by)
+-- Session Management
+user_sessions (id, user_id, device_info, login_time, last_active, expires_at,
+is_revoked)
+-- Audit & Security
+audit_logs (id, user_id, role_id, action, module, resource_id, old_values,
+new_values, ip_address, user_agent, timestamp)
+login_attempts (id, email, ip_address, user_agent, success, attempted_at)
+Module 2: Market & Shop Management
+-- Market Structure
+markets (id, name, description, code, location, level, parent_market_id,
+revenue_department_code, government_id, is_active, created_at, updated_at)
+-- Market Levels & Shops
+market_levels (id, market_id, level_name, level_number, description,
+floor_plan_url, is_active, created_at)
+shops (id, market_id, level_id, shop_number, name, size, rental_rate, status,
+facilities, created_at)
+-- Market Administration
+market_admins (id, market_id, user_id, role_type, assigned_at, assigned_by)
+-- Facility Management
+
+--- PAGE 8 ---
+facilities (id, market_id, name, type, location, capacity, status, created_at)
+Module 3: Notification & Communication System
+-- Notification Management
+notifications (id, type, category, priority, subject, content, template_id,
+sender_id, recipient_id, market_id, status, scheduled_at, sent_at, read_at,
+metadata, created_at, updated_at)
+-- Templates & Channels
+notification_templates (id, name, type, subject_template, content_template,
+variables, is_active, created_by, created_at)
+notification_channels (id, name, type, configuration, is_active, created_at)
+-- Message Queue
+message_queue (id, notification_id, channel_id, recipient, payload, status,
+attempts, last_attempt, created_at)
+-- Delivery Tracking
+sms_logs (id, notification_id, recipient, message, status, gateway_response,
+sent_at, delivered_at)
+email_logs (id, notification_id, recipient, subject, status, gateway_response,
+sent_at, delivered_at)
+Module 4: Document Management System
+-- Document Storage
+documents (id, name, description, file_name, file_path, file_size, mime_type,
+file_extension, version, parent_version_id, category, market_id, uploaded_by,
+access_level, is_encrypted, encryption_key, metadata, ocr_text,
+thumbnail_path, status, expires_at, created_at, updated_at)
+
+--- PAGE 9 ---
+-- Access Control
+document_permissions (id, document_id, user_id, role_id, permission_type,
+granted_by, granted_at, expires_at)
+-- Categories & Templates
+document_categories (id, name, parent_id, market_id, allowed_types,
+max_file_size, retention_days, created_at)
+document_templates (id, name, category_id, file_path, variables, is_active,
+created_by, created_at)
+-- OCR & Processing
+ocr_results (id, document_id, extracted_text, confidence, processed_at)
+Module 5: QR Code Engine & Token Management
+-- QR Code Management
+qr_codes (id, code, type, data, title, description, market_id, created_by, size,
+color_dark, color_light, logo_path, error_correction_level, is_encrypted,
+encryption_key, digital_signature, max_scans, scan_count, is_active,
+valid_from, expires_at, created_at, updated_at)
+-- Scan Tracking
+qr_scans (id, qr_code_id, scanned_by, device_info, location, scan_data,
+is_valid, validation_message, created_at)
+-- Templates
+qr_templates (id, name, type, size, color_dark, color_light, logo_path,
+error_correction_level, background_image, style, is_default, market_id,
+created_by, created_at)
+-- Token System
+
+--- PAGE 10 ---
+gate_tokens (id, token_value, token_type, qr_code_id, purpose, vehicle_type,
+vehicle_number, driver_name, driver_phone, driver_id_number, market_id,
+vendor_id, supplier_id, status, generated_by, generated_at, used_at,
+expires_at, is_blacklisted, blacklist_reason, metadata, created_at)
+-- Gate Infrastructure
+gates (id, name, code, market_id, type, location, description, cctv_camera_id,
+access_control_id, license_plate_reader_id, operating_hours, is_24_hours,
+is_operational, current_status, last_maintenance, created_at, updated_at)
+-- Transaction Processing
+gate_transactions (id, token_id, gate_id, transaction_type, vehicle_number,
+driver_name, verified_by, verification_method, verification_data,
+transaction_time, processing_time, has_stock, stock_verified,
+vehicle_image_path, license_plate_image_path, status, notes, created_at)
+-- Vehicle Management
+vehicle_registrations (id, vehicle_number, vehicle_type, owner_name,
+owner_phone, owner_id, market_id, is_blacklisted, blacklist_reason, created_at,
+updated_at)
+-- Access Control
+access_logs (id, gate_id, user_id, access_type, access_time, status, notes)
+license_plate_reads (id, gate_id, vehicle_number, image_path, confidence,
+read_time, processed)
+Module 7: Revenue Management System
+-- Financial Accounts
+
+--- PAGE 11 ---
+revenue_accounts (id, account_number, account_type, owner_id, market_id,
+balance, currency, status, created_at, updated_at)
+-- Invoicing System
+invoices (id, invoice_number, type, account_id, market_id, vendor_id, subtotal,
+tax_amount, discount_amount, total_amount, currency, billing_period_start,
+billing_period_end, issue_date, due_date, paid_date, status, payment_status,
+items, metadata, created_at, updated_at)
+-- Transaction Processing
+transactions (id, transaction_reference, type, from_account_id, to_account_id,
+invoice_id, amount, currency, exchange_rate, payment_method,
+payment_gateway, gateway_transaction_id, gateway_response, vat_amount,
+vat_rate, status, processed_by, processed_at, metadata, created_at)
+-- Tax Configuration
+tax_configurations (id, name, tax_type, rate, applicable_to, market_id,
+effective_from, effective_until, is_active, created_by, created_at)
+-- Payment Plans
+payment_plans (id, invoice_id, total_amount, installment_count, frequency,
+start_date, status, created_at)
+Module 8: Inventory & Stock Management
+-- Product Catalog
+products (id, sku, name, description, category_id, brand, unit_of_measure,
+cost_price, selling_price, vat_rate, min_stock_level, max_stock_level,
+is_trackable, barcode, qr_code_id, image_path, status, created_by, created_at,
+updated_at)
+-- Inventory Management
+
+--- PAGE 12 ---
+inventory (id, product_id, market_id, location_id, quantity, reserved_quantity,
+available_quantity, batch_number, expiry_date, manufacturing_date, unit_cost,
+total_value, status, last_counted_at, created_at, updated_at)
+-- Stock Movements
+stock_movements (id, product_id, market_id, movement_type, quantity,
+unit_cost, from_location_id, to_location_id, from_market_id, to_market_id,
+reference_type, reference_id, gate_transaction_id, performed_by, verified_by,
+movement_date, movement_time, notes, metadata, created_at)
+-- Supplier Management
+suppliers (id, name, contact_person, email, phone, address, tax_number,
+business_registration, rating, total_orders, successful_orders, bank_account,
+status, registered_by, created_at, updated_at)
+-- Warehouse Management
+inventory_locations (id, market_id, name, type, location_code,
+parent_location_id, capacity, current_occupancy, is_active, created_at)
+Module 9: Point of Sale (POS) System
+-- POS Hardware
+pos_terminals (id, terminal_id, name, market_id, vendor_id, location,
+device_type, device_identifier, printer_connected, cash_drawer_connected,
+currency, tax_configuration, receipt_template, status, last_sync_at, is_online,
+created_at, updated_at)
+-- Sales Transactions
+
+--- PAGE 13 ---
+pos_transactions (id, transaction_id, terminal_id, market_id, vendor_id,
+customer_id, customer_name, customer_phone, subtotal, discount_amount,
+tax_amount, total_amount, amount_tendered, change_amount,
+payment_method, payment_status, gateway_transaction_id,
+gateway_response, items, receipt_number, receipt_data, is_synced,
+sync_attempts, transaction_time, created_at)
+-- Customer Management
+customer_profiles (id, user_id, customer_code, loyalty_points, total_purchases,
+preferred_payment_method, tax_number, status, created_at, updated_at)
+-- Loyalty Programs
+loyalty_programs (id, name, market_id, points_per_amount, redemption_rules,
+benefits, is_active, created_at)
+Module 10: Payment Gateway Integration
+-- Gateway Configuration
+payment_gateways (id, name, type, is_active, api_configuration, webhook_url,
+minimum_amount, maximum_amount, transaction_fee, last_health_check,
+health_status, created_at, updated_at)
+-- Transaction Processing
+gateway_transactions (id, gateway_id, pos_transaction_id,
+external_transaction_id, amount, currency, fee_amount, request_data,
+response_data, webhook_data, status, status_message, initiated_at,
+processed_at, completed_at, created_at, updated_at)
+-- Reconciliation
+
+--- PAGE 14 ---
+payment_reconciliations (id, gateway_id, reconciliation_date,
+total_transactions, total_amount, matched_transactions,
+unmatched_transactions, status, processed_by, processed_at, created_at)
+Module 11: IoT & CCTV Management
+-- Device Management
+iot_devices (id, device_id, name, type, subtype, market_id, location,
+installation_date, model, manufacturer, specifications, firmware_version,
+ip_address, mac_address, connection_type, status, last_seen_at, configuration,
+stream_url, api_endpoint, last_maintenance_date, next_maintenance_date,
+maintenance_notes, created_at, updated_at)
+-- CCTV Streaming
+cctv_feeds (id, device_id, name, stream_url, stream_type, is_live, is_public,
+is_recording, retention_days, storage_path, motion_detection_enabled,
+face_recognition_enabled, object_detection_enabled, status, last_activity,
+created_at, updated_at)
+-- Alert System
+iot_alerts (id, device_id, alert_type, severity, trigger_value, threshold_value,
+alert_message, image_path, video_clip_path, status, acknowledged_by,
+acknowledged_at, resolved_by, resolved_at, created_at)
+-- Video Storage
+video_recordings (id, device_id, start_time, end_time, duration, file_path,
+file_size, format, resolution, frame_rate, quality, events_detected,
+thumbnail_path, expires_at, is_archived, created_at)
+Module 12: Analytics & Reporting
+-- Report Definitions
+
+--- PAGE 15 ---
+report_definitions (id, name, type, category, parameters, sql_query, template,
+schedule, is_active, created_by, created_at, updated_at)
+-- Report Scheduling
+report_schedules (id, report_definition_id, frequency, start_date, end_date,
+next_run, last_run, status, created_by, created_at, updated_at)
+-- Dashboard Management
+dashboard_widgets (id, name, type, data_source, configuration,
+refresh_interval, position, is_public, created_by, created_at, updated_at)
+-- Data Export
+data_exports (id, name, format, filters, file_path, file_size, status, created_by,
+created_at, completed_at)
+-- Analytics Cache
+analytics_cache (id, cache_key,data, expires_at, created_at, updated_at)
+Support Modules:
+Module 13:Security & Compliance Module
+Sub-Modules:
+1. KYC, RBAC, Auth Module
+2. Document Generation & Management Engine
+Generative & System Support Engines:
+1. QR/Barcode/Hash/TOTP Generation & Management Engine
+2. Link Generation & Management Engine
+3. AI Engine: Smart Features & Functionalities
+

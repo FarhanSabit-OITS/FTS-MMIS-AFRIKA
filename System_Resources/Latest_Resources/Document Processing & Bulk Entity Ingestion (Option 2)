@@ -1,0 +1,57 @@
+# Implementation Plan: Document Processing & Bulk Entity Ingestion (Option 2)
+
+This plan covers the implementation of EPIC-109 (Document Processing) and STORY-1.2 (Bulk Entity Ingestion). These features are critical for rapid market onboarding and centralized auditing.
+
+## Proposed Changes
+
+### 1. [Backend] Bulk Entity Ingestion Engine
+Upgrade the existing `BulkController` to handle file uploads instead of just JSON arrays.
+
+#### [MODIFY] [bulk.controller.js](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/src/controllers/bulk.controller.js)
+- Implement `parseCsv` and `parseExcel` utility functions using `csv-parse` and `xlsx`.
+- Update `bulkUploadUsers`, `bulkUploadVendors`, and `bulkUploadFacilities` to detect if a file is uploaded.
+- If a file is present, parse it and transform into the expected entity structure before processing.
+- Add field mapping logic to handle different column headers.
+
+#### [MODIFY] [bulk.routes.js](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/src/routes/bulk.routes.js)
+- Add `express-fileupload` middleware to the bulk upload routes.
+
+### 2. [Backend] Centralized Document Management
+Implement robust API endpoints for discovering and managing system-wide documents. This will serve as a single source of truth for:
+- **KYC & Licensing**: ID Proofs, Trade Licenses, Tax Registrations.
+- **Financial Documents**: Invoices, Receipts, Rent Payment Confirmations.
+- **Logistics & Security**: Gate Tokens, Delivery Manifests.
+- **Legal & Operational**: Shop Contracts, Compliance Reports.
+
+#### [MODIFY] [schema.prisma](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/prisma/schema.prisma)
+- Expand `DocumentType` enum to include: `INVOICE`, `RECEIPT`, `GATE_TOKEN`, `SHOP_CONTRACT`, `SYSTEM_REPORT`.
+- Add `expiryDate DateTime?` to the `Document` model for compliance tracking.
+
+#### [NEW] [document.controller.js](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/src/controllers/document.controller.js)
+- `getDocuments`: Search and filter by Market, Type, Status, and Stakeholder.
+- `verifyDocument`: Mark documents as verified or rejected.
+- `getComplianceAlerts`: Fetch documents nearing expiration (e.g., Trade Licenses).
+
+#### [NEW] [document.routes.js](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/src/routes/document.routes.js)
+- Register routes for document discovery and verification.
+
+### 3. [Frontend] Ingestion & Discovery UI
+Create premium interfaces for data management.
+
+#### [NEW] [BulkImportWizard.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/components/BulkImportWizard.tsx)
+- Use a step-by-step wizard: **Upload** -> **Map Fields** -> **Validate** -> **Process**.
+- Show live feedback for duplicate emails or invalid market IDs.
+
+#### [NEW] [DocumentExplorer.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterApi/MarketMasterERP/components/DocumentExplorer.tsx)
+- A specialized dashboard for auditors to review KYC and compliance files.
+- Visual indicators for "Expiring Soon" documents.
+
+## Verification Plan
+
+### Automated Tests
+- Postman tests for `/api/bulk/users` with sample CSV and XLSX files.
+- Verification of database records post-upload.
+
+### Manual Verification
+- Upload a list of 50 vendors for Kabale Market and verify they appear in the Vendor list.
+- Upload a trade license and verify it appears in the Document Explorer.

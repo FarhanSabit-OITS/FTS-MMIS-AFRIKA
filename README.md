@@ -156,31 +156,113 @@ The `dev-fts` branch incorporates extensive production-hardening over the stable
 
 ## 🏗️ Module-wise Features & Implementation Status
 
-Below is the current granular status of core system modules in the `dev-fts` branch.
+Below is the comprehensive, granular status of the 14 core system modules in the `dev-fts` branch, highlighting current progress and missing features requiring implementation.
 
-| Module / Feature | Component(s) | Status | Notes |
-| :--- | :--- | :---: | :--- |
-| **Authentication & RBAC** | JWT Auth, Role mapping | ✅ Complete | Modular seeding and middleware (SuperAdmin/MarketMaster/Vendor) functioning. |
-| **RBAC Nav Menu & UI** | Navigation, Layouts | 🟡 In Progress | Dynamic rendering based on assigned admin/operational roles. |
-| **User Manage & CRUD** | Super Admin & Ops Panel | 🔴 Not Started | Full lifecycle management for staff and operational users. |
-| **Vendor Onboarding** | Vendor profiling, Shop linking | ✅ Complete | API hardened. Integrates multi-step form and initial financial setup. |
-| **Shop/Market Management**| Location hierarchy, Sections | ✅ Complete | Markets, Levels, and Sections fully linked. Collision detection active. |
-| **Market & Shop CRUD** | Ops Panel | 🔴 Not Started | Administrative management of physical market entities. |
-| **Payment Gateway** | Flutterwave integration | 🟡 In Progress | Sandbox implementation done. Awaiting UAT and production keys. |
-| **Tax Compliance** | URA EFRIS Aggregator | 🟡 In Progress | API structures laid out; background sync queues (BullMQ) established. |
-| **Vendor Rentals & Dues** | Billing, Payments | 🔴 Not Started | Invoice generation, rent/due payment by vendors. |
-| **Ticketing System** | CRUD, Assign, Resolve | ✅ Complete | Migrated from mock to live API (`/api/tickets`). Frontend integrated. |
-| **AI Triage** | Ticket summarization | ✅ Complete | Integrated via `ai.controller.js` with fallback logic. |
-| **Background Jobs** | BullMQ + Redis | ✅ Complete | Infrastructure active for Notifications, PDF Generation, EFRIS Sync. |
-| **Gate Terminal Ops** | Vendor & Supplier Verification | 🟡 In Progress | UI built out with optimized backend routes. Adding Supplier verification. |
-| **Stock Counter Ops** | Supply, VAT, Token verify | 🔴 Not Started | Inventory-stock-revenue management, tax calculations at entry/exit. |
-| **Supplier Hub Platform** | Ratings, Requisition, POs | 🔴 Not Started | Supplier rating, product requisition, PO delivery workflows. |
-| **Operations & Utilities** | QR/Token generation | 🔴 Not Started | Security and access tokens for vendors, vehicles, and goods. |
-| **Facility Management** | Vehicle tracking, Parking, CCTV | 🔴 Not Started | Real-time monitoring and space allocation inside market premises. |
-| **General Utilities** | Sort, Search, Filter | 🟡 In Progress | Basic global implementation underway for data tables. |
-| **System Notifications** | Alerts, Emails, In-app | 🟡 In Progress | BullMQ email workers active; in-app real-time alerts pending. |
-| **Workflow Approvals** | Req-Approve Permit | 🔴 Not Started | Multi-step approval chains for onboarding, POs, and permits. |
-| **Documentation** | Plans, Diagrams, Readmes | ✅ Complete | Robust documentation inside `System_Resources/` and project root. |
+### 1. USER MANAGEMENT & AUTH MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **JWT Auth & Authorization** | ✅ Complete | Secure login and token generation implemented. |
+| **Role-Based Access Control (RBAC)** | ✅ Complete | Super Admin, Market Master, Vendor, Supplier, Pseudo Admin mapped. |
+| **RBAC Navigation Menu & UI** | 🟡 In Progress | Dynamic conditional rendering based on assigned admin/operational roles. |
+| **Super Admin & Ops Panels** | 🔴 Not Started | UI for user manage & CRUD operations for staff/users is missing. |
+| **Vendor Onboarding (Profiling)** | ✅ Complete | Multi-step form with financial integration is live. |
+| **Supplier Onboarding & Registration** | 🔴 Not Started | Public registration, KYC upload, and Admin verification missing. |
+| **Staff/Admin Invitation System** | 🔴 Not Started | Link generation engine, TTL constraints, and email flow missing. |
+
+### 2. GLOBAL SETUP & CONFIGURATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Location Hierarchy** | ✅ Complete | APIs and DB schema for City and Zones are complete. |
+| **Market Levels & Sections** | ✅ Complete | Section and Level linked with collision detection. |
+| **General System Configs** | 🔴 Not Started | Global settings panel for dynamic system variables. |
+
+### 3. FACILITY & RESOURCE MANAGEMENT MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Market & Shop CRUD & Ops Panel** | 🔴 Not Started | Administrative management of physical market entities & stalls. |
+| **Parking Management** | 🔴 Not Started | Allocation/tracking of parking spaces. |
+| **CCTV/Surveillance Monitor** | 🔴 Not Started | Dashboard integration for market security feeds and hardware. |
+| **Vehicle Tracking** | 🔴 Not Started | Tracking delivery and supplier vehicles within market premises. |
+
+### 4. INVENTORY & STOCK MANAGEMENT MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Category & Product Setup** | 🟡 In Progress | Product controllers exist but lack full UI integration. |
+| **Stock Counter Ops Panel** | 🔴 Not Started | Interfaces for supply processing, VAT/Tax calculation, and Token verify. |
+| **Inventory-Stock-Revenue Ops** | 🔴 Not Started | Centralized dashboard for Super Admin/Ops to manage stock/revenue. |
+| **Wastage/Spoilage Tracking** | 🔴 Not Started | Tracking unsellable goods and adjusting inventory. |
+
+### 5. SUPPLIER HUB PLATFORM
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Supplier Ops Panel** | 🔴 Not Started | Dedicated portal for suppliers to manage operations. |
+| **Product Requisition & PO Delivery** | 🔴 Not Started | Workflows for receiving purchase orders and managing delivery. |
+| **Supplier Rating System** | 🔴 Not Started | Mechanisms to rate supplier reliability and quality. |
+| **Live Stock Board** | 🔴 Not Started | Real-time visibility of supplier stock available for vendor bidding. |
+
+### 6. VENDOR HUB PLATFORM
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Vendor Ops Panel** | 🔴 Not Started | Dedicated UI for vendors post-onboarding. |
+| **Stall/Shop Management** | 🔴 Not Started | Vendor view of their allocated spaces and lease terms. |
+| **Inventory Management** | 🔴 Not Started | Vendor-side tracking of their available shop stock. |
+| **Product Requisition & Bidding** | 🔴 Not Started | Placing orders to suppliers and bidding on stocks. |
+| **Rent/Due Payment by Vendors** | 🔴 Not Started | Interface for vendors to view and pay rent and operational dues. |
+
+### 7. REVENUE & PAYMENT MANAGEMENT MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Payment Gateway Integration** | 🟡 In Progress | Flutterwave sandbox implemented; awaits UAT. |
+| **Admin Payment/Billing Dashboard** | 🟡 In Progress | Basic APIs exist, comprehensive UI pending. |
+| **Vendor Rentals & Dues Automation** | 🔴 Not Started | Automated invoicing and collection tracking. |
+| **Wallet System** | 🔴 Not Started | Internal digital wallet for vendor/supplier transactions. |
+
+### 8. GATE OPERATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Gate Terminal Ops** | 🟡 In Progress | Gate terminal UI exists. *Crucial:* Restricted to verifying **Suppliers** (not Vendors). |
+| **QR or Token Generation** | 🔴 Not Started | Generating unique tokens/QRs for authorized entry/stock processing. |
+| **Security Checks & Exit Validation** | 🔴 Not Started | Validating exit tokens for stock/tax compliance. |
+
+### 9. FINANCIAL ACCOUNTING & REPORTING MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **URA EFRIS Aggregator Integration**| 🟡 In Progress | API and queues established; payload dispatching pending. |
+| **General Ledger & Vendor Accounts** | 🔴 Not Started | Core accounting engine to track debits/credits. |
+| **Daily/Monthly Revenue Reporting** | 🔴 Not Started | Automated generation of financial performance reports. |
+
+### 10. COMMUNICATION & NOTIFICATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **System Notifications** | 🟡 In Progress | BullMQ workers active for email; UI notifications missing. |
+| **Push Notifications & SMS** | 🔴 Not Started | SMS gateway integration for alerts. |
+| **System Broadcasting** | 🔴 Not Started | Market Masters broadcasting messages to users. |
+
+### 11. SUPPORT & TICKETING MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Ticketing System (CRUD)** | ✅ Complete | Fully implemented API and Frontend components. |
+| **AI Triage & Summarization** | ✅ Complete | AI controller active for auto-categorization of tickets. |
+
+### 12. AUDIT, COMPLIANCE & SECURITY MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Req-Approve Permit Workflows** | 🔴 Not Started | Multi-tier approval workflows for onboarding, POs, and permits. |
+| **Activity Logs & Tracking** | 🔴 Not Started | Immutable logging of admin actions and sensitive transactions. |
+| **KYC Verification & Tracking** | 🔴 Not Started | Admin UI to review and approve/reject uploaded KYC. |
+
+### 13. ANALYTICS & DASHBOARD MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **KPIs, Charts & Dashboards** | 🔴 Not Started | Graphical representation of revenue, footfall, etc. |
+| **Predictive Insights & Maps** | 🔴 Not Started | AI predictions and geographical heatmaps. |
+
+### 14. SYSTEM INTEGRATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Background Jobs (BullMQ + Redis)** | ✅ Complete | Operational for queues and heavy processing. |
+| **General Utilities** | 🟡 In Progress | Sort, Search, Filter functionality across global UI tables. |
+| **Hardware Integrations** | 🔴 Not Started | Connecting QR scanners, weighing scales, and CCTV. |
 
 *(Status Key: ✅ Complete, 🟡 In Progress, 🔴 Not Started)*
 

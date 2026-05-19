@@ -1,0 +1,29 @@
+# Task: Super Admin UI Integration & Data Binding
+
+## 1. Backend Extensions
+- [ ] Implement `updateAdmin` in `auth.controller.js`
+- [ ] Register `PATCH /api/auth/admins/:id` in `auth.routes.js`
+- [ ] Update Postman Collection with new PATCH endpoint
+
+## 2. Frontend Service Layer (api.ts)
+- [ ] Add `api.markets.getHierarchy(marketId)` (Deep depth)
+- [ ] Add `api.markets.getStaff(marketId)`
+- [ ] Add `api.auth.getAdmins(filters)`
+- [ ] Add `api.auth.updateAdmin(id, data)`
+- [ ] Add `api.payments.getRevenueHub(filters)`
+- [ ] Add `api.adminOnboarding.getRequests()`
+
+## 3. Dashboard Layout & Navigation
+- [ ] Update Sidebar sub-items mapping in `DashboardLayout.tsx`
+- [ ] Refactor `renderContent` for specialized view routing
+
+## 4. Feature Modules (UI Implementation)
+- [ ] Update `MarketRegistry.tsx` for deep tree navigation
+- [ ] Update `FinancialsModule.tsx` for Revenue Hub oversight
+- [ ] Update `UserManagementModule.tsx` for Admin Editing
+- [ ] Update `ControlModules.tsx` for Unified Request Panel
+
+## 5. Persistence & Final Polish
+- [ ] Create `seed_kabale_hierarchy.js` and execute
+- [ ] Final Postman Collection audit and sync
+- [ ] Verification of all endpoints via UI

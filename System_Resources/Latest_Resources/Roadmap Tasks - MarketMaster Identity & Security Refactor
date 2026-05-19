@@ -1,0 +1,32 @@
+# Roadmap: MarketMaster Identity & Security Refactor
+
+## Phase 1: Enterprise Backend Refactoring [DONE]
+- [x] Implement Repository Pattern for Auth
+- [x] Create dedicated Services (`UserService`, `AuthService`, etc.)
+- [x] Standardize Error Handling with `catchAsync`
+- [x] Sync API Documentation (Postman Collection)
+
+## Phase 2: UI Standardization & Shared Components [DONE]
+- [x] Create `src/components/shared` directory
+- [x] Implement `MMISLoader` (Premium loading screen)
+- [x] Implement `MMISForm & MMISField` (Real-time validation)
+- [x] Implement `MMISSidebar` & `MMISLayout`
+- [x] Implement `MMISTable` (TanStack Table wrapper)
+- [x] Refactor Dashboard to use new Shared Layout
+- [x] Refactor Page Registry (Vendor & Gate)
+
+## Phase 3: Financial & Inventory Module Cleanup [DONE]
+- [x] Implement `finance-engine.ts` (Standard Mixed-Calculation Utility)
+- [x] Create `AuditConsole` (Admin Transparency & Oversight Hub)
+- [x] Create `TransactionLedger` (Financial Compliance Ledger)
+- [x] Build `RevenueHub` (Market Collection Terminal)
+- [x] Build `InventoryTerminal` (Global Stock Monitor)
+- [x] Refactor `ProductCatalog` (Live API integration)
+- [x] Standardize Payment Processing Forms
+
+## Phase 4: Systems Review & Analysis [DONE]
+- [x] Review Onboarding Flows (Govt. Admin vs. Staff)
+- [x] Implement QR-based Digital Trust Handshake Proposal
+- [x] Restore Support Module (Contact Admin & Ticket List)
+- [x] Implement Market Staff Employment Doc Prototype
+- [x] Submit Final System Analysis Report

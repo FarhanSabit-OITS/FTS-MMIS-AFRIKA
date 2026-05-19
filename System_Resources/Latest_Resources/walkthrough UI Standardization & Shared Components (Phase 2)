@@ -1,0 +1,104 @@
+# Walkthrough: UI Standardization & Shared Components (Phase 2)
+
+We have successfully overhauled the **MarketMaster** frontend to use an enterprise-grade, role-aware UI framework. This transition eliminates redundant logic, enforces strict security boundaries through RBAC, and introduces a premium "Sleek Light Mode" aesthetic.
+
+## 1. Shared Component Library
+
+We created a central repository for high-level business components in `src/components/shared`.
+
+### MMISLoader
+A glassmorphism-based loading screen with animated brand identity and contextual status messages.
+- [MMISLoader.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/shared/MMISLoader.tsx)
+
+### MMISForm System
+Consists of `useMMISForm`, `MMISForm`, and `MMISField`. 
+- **Real-time Validation**: Modes are locked to `onChange` for immediate user feedback.
+- **Exact Error Reporting**: Granular Zod error messages are displayed inline.
+- [MMISForm.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/shared/MMISForm.tsx)
+
+### MMISTable
+A powerful wrapper for **TanStack Table v8**.
+- **RBAC Actions**: Action buttons (Edit/Delete) are dynamically filtered based on the current user's role.
+- **Styling**: Standardized premium layout with search, pagination, and empty states.
+- [MMISTable.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/shared/MMISTable.tsx)
+
+---
+
+## 2. Infrastructure & Layout
+
+### Centralized Navigation
+We unified the navigation logic into a single configuration file that governs which roles can see which pages.
+- [menu-config.ts](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/lib/menu-config.ts)
+
+### MMISLayout Shell
+Replaced over 100 lines of inline layout code with a standardized shell containing:
+- **MMISSidebar**: Role-filtered navigation with premium indicators.
+- **MMISNavbar**: Breadcrumb-enabled header with global search and notification hubs.
+- [MMISLayout.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/shared/MMISLayout.tsx)
+
+---
+
+## 3. Page Refactoring
+
+We demonstrated the portability of this new system by refactoring the primary entry points of the application.
+
+- **Dashboard**: Now uses the `MMISLayout` shell, removing all redundant sidebar/footer code.
+- **Login/Signup**: Fully migrated to the new form system with real-time Zod validation.
+- **Vendor Registry**: Standardized inventory management with role-aware CRUD actions and low-stock indicators.
+- **Gate Terminal**: Refactored vehicle intake and monitoring into a responsive, real-time security dashboard.
+
+---
+
+## 4. System Analysis & Audit (Phase 4)
+
+We conducted a deep-dive analysis of the system and onboarding operations.
+
+### Onboarding Infrastructure
+Revised the **Physical Handshake** mechanism to include the **Digital Trust QR Scan** proposal, accelerating staff activation.
+- [system_analysis_report.md](file:///C:/Users/NEPTUNE%20TECH/.gemini/antigravity/brain/1364bc02-6b0e-4358-94d4-d01481f250a1/system_analysis_report.md)
+
+### Support Module Restoration
+Successfully restored the frontend support infrastructure using the standardized MMIS architecture.
+- **ContactAdminForm**: Real-time validation for issue summaries, categorical routing, and priority levels.
+- **Resolution Center**: A dashboard for users to track ticket history and status updates.
+
+### Staff Employment Workflow
+Implemented a prototype for **Market Authority** members to submit official employment records to **Market Admins**.
+- **Role Boundary**: Enforces that only operational Staff (Gate/Stock) go through this flow, while Govt. Admins remain centrally provisioned.
+- [EmploymentDocumentForm.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/onboarding/EmploymentDocumentForm.tsx)
+
+---
+
+## 4. Security & RBAC Enforcement
+
+> [!IMPORTANT]
+> **Enforced Guardrails**: Permissions are now handled at the component level. If a user does not have the required role (e.g., `MARKET_ADMIN`), the navigation labels and table action buttons will not be rendered in the DOM, providing a secondary layer of security alongside backend role guards.
+
+---
+
+## 5. Phase 3: Financial & Inventory Modules
+
+### Finance Engine — Mixed-Approach Calculator
+A shared `finance-engine.ts` utility mirrors backend tax rules on the frontend for instant UX feedback without extra API calls. Backend remains authoritative, tolerance-checked at ±1 UGX on every submission.
+- [finance-engine.ts](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/lib/finance-engine.ts)
+
+### Revenue Hub
+Centralised collection dashboard for Market Masters with filterable Rent / VAT / Misc records, KPI cards, and a live Finance Engine estimate banner.
+- [revenue/page.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/revenue/page.tsx)
+
+### Inventory Terminal
+Market-wide stock monitor with per-SKU progress bars, pulsing low-stock KPIs, and movement audit trail (IN/OUT).
+- [inventory/page.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/inventory/page.tsx)
+
+### Product Catalogue (Refactored)
+Migrated to a proper Zod enum category selector, live VAT preview card, optimistic local state, SKU auto-generation, and a bulk-upload drop zone.
+- [vendor/page.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/vendor/page.tsx)
+
+### Payment Terminal
+Standardised payment collection form with Finance Engine breakdown card, tolerance-check guard before API submission, and method routing (Cash / Mobile Money / Bank).
+- [PaymentTerminal.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/finance/PaymentTerminal.tsx)
+
+### Audit Console & Transaction Ledger
+- **Audit Console**: Non-repudiable admin action stream with security anomaly KPIs.
+- **Transaction Ledger**: Immutable financial record with download, filter, and reference ID linkage.
+

@@ -1,0 +1,77 @@
+# Implementation Plan: Phase 3 - Financial & Inventory Module Cleanup
+
+This phase standardizes the MarketMaster business logic and financial reporting, transitioning from ad-hoc data displays to a robust, role-aware financial and inventory ecosystem.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Mixed Calculation Approach**: Based on industrial best practices, we will implement a **Shared Finance Utility**. 
+> - **Frontend**: Real-time "Estimated" calculations for instant user feedback.
+> - **Backend**: "Authoritative" calculation upon submission to ensure 100% data integrity.
+> - **Justification**: Reduces API/Network load by delegating UI feedback to the client while maintaining the server as the source of truth.
+
+> [!TIP]
+> **Audit & Transaction Ledger**: In addition to Revenue tracking, we are introducing a **Global Audit Console** to track and non-repudiably log every administrative action (e.g., role changes, product deletions).
+
+## Proposed Changes
+
+---
+
+### [Component] Revenue & Payment Module
+
+#### [NEW] [RevenuePage.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/revenue/page.tsx)
+- Centralized collection dashboard.
+- Uses `MMISTable` to list transactions from the `RevenueHub` API.
+- Filterable by type (Rent/Tax) and Market location.
+
+#### [NEW] [PaymentTerminal.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/components/finance/PaymentTerminal.tsx)
+- Standardized form to record manual payments.
+- Integrates with `payment.recordRentPayment` backend logic.
+
+---
+
+### [Component] Inventory & Product Management
+
+#### [NEW] [InventoryPage.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/inventory/page.tsx)
+- Global inventory monitor for Market Masters.
+- Provides "Restock Alerts" based on the threshold-to-stock ratio.
+
+#### [MODIFY] [VendorPage.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/vendor/page.tsx)
+- Refactor the product addition form into a reusable component (`ProductCatalogForm`).
+- Connect the product table to the real `listProducts` API instead of the current Zustand mock.
+
+---
+
+### [Component] Governance & Audit Infrastructure
+
+#### [NEW] [AuditConsole.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/admin/audit/page.tsx)
+- A high-visibility feed for Sub-Admins and Super Admins.
+- Streams data from the `audit_logs` model.
+- Highlighting: Clearly shows `oldData` vs `newData` diffs for security review.
+
+#### [NEW] [TransactionLedger.tsx](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/app/finance/ledger/page.tsx)
+- Detailed financial history for all stakeholders.
+- Tracks `Transaction` model movements with reference IDs to external receipts.
+
+---
+
+### [Component] Financial Calculation & Logic
+
+#### [NEW] [finance-engine.ts](file:///c:/Users/NEPTUNE%20TECH/OneDrive/Desktop/UGANDA%20MMIS%20REPOS/MarketMasterWeb/src/lib/finance-engine.ts)
+- A shared utility for common ERP math (VAT, Rent proration, Penalty calculation).
+- Shared logic ensures the frontend "Estimate" matches the backend "Final" results.
+
+## Open Questions
+
+> [!CAUTION]
+> **Real-Time Tax Calculation**: Should the frontend perform tax calculations (VAT/Misc) during data entry, or should we rely solely on the backend's `calculateOutstandingTax` service to avoid discrepancies?
+
+## Verification Plan
+
+### Automated Tests
+- Verify that `price` and `amount` fields in financial forms use Zod's `coerce.number()` to handle currency formatting safely.
+- Test the `RevenueHub` filter logic with mocked API responses.
+
+### Manual Verification
+- Confirm that the `Low Stock` badge correctly triggers across both the Vendor-specific and Market-wide inventory views.
+- Verify that the `PaymentTerminal` correctly handles the "Record Rent" vs "Record Tax" logic branches.

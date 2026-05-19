@@ -21,18 +21,23 @@ def read_docx(file_path):
         return f"Error reading DOCX {file_path}: {e}"
 
 files = [
-    r"System_Resources\USER MANAGEMENT & AUTH MODULE.pdf",
     r"System_Resources\CORE MODULES, MODULE-WISE FEATURES & DB TABLES.pdf",
-    r"System_Resources\MME_Executive_Summary.docx",
-    r"System_Resources\SYSTEM ARCHITECTURE & COMPLETE SPECIFICATION.pdf"
+    r"System_Resources\UGANDA MARKET MASTER - MARKET MANAGEMENT INFORMATION SYSTEM (MMIS).md",
+    r"System_Resources\COMPONENT ARCHITECTURE OVERVIEW.pdf",
+    r"System_Resources\Market level seeding_implementation_plan.md",
+    r"System_Resources\Master Task List.md",
+    r"README.md"
 ]
 
-with open("docs_output.txt", "w", encoding="utf-8") as out_file:
+with open("docs_output_3.txt", "w", encoding="utf-8") as out_file:
     for f in files:
         out_file.write(f"--- START OF {f} ---\n")
         if f.endswith('.pdf'):
             out_file.write(read_pdf(f) + "\n")
         elif f.endswith('.docx'):
             out_file.write(read_docx(f) + "\n")
+        elif f.endswith('.md'):
+            with open(f, 'r', encoding='utf-8') as md_file:
+                out_file.write(md_file.read() + "\n")
         out_file.write(f"--- END OF {f} ---\n")
 

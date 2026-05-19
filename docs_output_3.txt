@@ -1,0 +1,2307 @@
+--- START OF System_Resources\CORE MODULES, MODULE-WISE FEATURES & DB TABLES.pdf ---
+MMIS: CORE MODULES, MODULE-WISE FEATURES & DB TABLES
+Core System Modules
+1. Authentication & Authorization Module
+2. User & Role Management Module
+3. Market & Location Hierarchy Module
+4. Vendor Management Module
+5. Supplier Management Module
+6. Shop & Stall Management Module
+7. Inventory & Stock Management Module
+8. Gate Control & Logistics Module
+9. Point of Sale (POS) Module
+10. Revenue Collection Module
+11. Tax & VAT Management Module
+12. Payment Processing Module
+13. Compliance & Public Health Module
+14. KYC & Document Management Module
+15. Analytics & Reporting Module
+16. Notification & Communication Module
+17. Audit & System Management Module
+18. Search & Catalog Module
+19. Document Management Module
+20. Backup & Recovery Module
+21. System Administration Module
+22. Mobile Application Module
+23. API Management Module
+24. IoT & Device Integration Module
+2. Sub-Modules & Components
+Inventory Management:
+Product Catalog Management
+Stock Tracking & Movement
+Warehouse Management
+Barcode/QR Generation
+Batch/Lot Tracking
+Stock Adjustment Management
+Inventory Valuation
+Low Stock Alerts
+Revenue & Payments:
+Mobile Money Integration
+Bank Payment Processing
+Cash Tokenization System
+Payment Reconciliation
+Invoice Management
+Receipt Generation
+Refund Processing
+Payment Gateway Management
+Compliance & Health:
+Health Inspection System
+Safety Compliance Tracking
+License Management
+Certification Tracking
+Incident Reporting
+Inspection Scheduling
+Violation Management
+Compliance Scoring
+🎯  Complete List of Features & Functionalities
+User Management Features:
+User registration and profiling
+Role-based access control (RBAC)
+Multi-factor authentication
+User activity tracking
+Password policy enforcement
+Session management
+User hierarchy management
+Bulk user operations
+User import/export
+Profile management
+Market Operations Features:
+Multi-market management
+Floor plan creation and management
+Shop allocation and assignment
+Rent calculation and billing
+Occupancy tracking
+Market performance monitoring
+Facility management
+Space utilization analytics
+Inventory & POS Features:
+Product categorization
+Barcode/QR code generation
+Real-time stock tracking
+Stock movement history
+Purchase order management
+Sales recording and invoicing
+Discount management
+Tax calculation
+Returns and refunds
+Inventory valuation
+Stock transfer between locations
+Expiry date tracking
+Batch number tracking
+Gate & Logistics Features:
+Vehicle entry/exit logging
+QR token generation and validation
+Goods inspection recording
+Driver and vehicle management
+Gate pass generation
+Security checkpoint management
+Real-time gate dashboard
+Entry/exit analytics
+Suspicious activity detection
+Payment & Revenue Features:
+Multi-payment method support
+Mobile money integration (MTN, Airtel)
+Bank transfer processing
+Cash deposit tokenization
+Automated VAT calculation
+Payment reconciliation
+Revenue reporting
+Due payment tracking
+Payment reminder system
+Receipt generation
+Analytics & Reporting Features:
+Real-time dashboards
+Custom report generation
+Data visualization
+Export capabilities (PDF, CSV, Excel)
+Scheduled reporting
+Performance metrics
+Trend analysis
+Predictive analytics
+Compliance reporting
+Financial reporting
+Search & Filtering Features:
+Global search across all entities
+Advanced filtering with multiple criteria
+Search by barcode/QR code
+Text search in documents
+Filter by date ranges
+Multi-category filtering
+Saved search queries
+Quick search shortcuts
+Communication Features:
+SMS notifications
+Email alerts
+In-app messaging
+Push notifications
+Announcement broadcasting
+Notification templates
+Delivery status tracking
+Response handling
+Mailing & Notification System
+Architecture:
+Notification Service
+├──  Email Engine (Nodemailer + Templates)
+├──  SMS Engine (Twilio + African Providers)
+├──  Push Notification (FCM + APNS)
+├──  In-App Messaging (WebSocket)
+└──  Notification Center (Unified Inbox)
+Notification Features:
+Multi-channel Delivery: Email, SMS, Push, In-App
+Template Management: Dynamic templates with variables
+Scheduling: Time-based and event-triggered notifications
+Delivery Tracking: Read receipts, delivery status
+Priority System: Critical, High, Normal, Low
+Subscription Management: User preference control
+System Administration Features:
+System configuration
+Database management
+Backup scheduling
+System health monitoring
+Performance metrics
+Log management
+API key management
+User activity audits
+System maintenance
+Data cleanup tools
+Mobile Features:
+Vendor mobile app
+Admin mobile dashboard
+Push notifications
+Mobile payments
+Barcode scanning
+Offline functionality
+Location services
+Camera integration
+🗃  COMPREHENSIVE SYSTEM ENTITIES & TABLES
+Module 1: User Management & Authentication
+-- User Management
+users (id, email, password_hash, role_id, market_id, first_name, last_name,
+phone, avatar_url, totp_secret, totp_enabled, is_active, is_verified, last_login,
+login_attempts, locked_until, created_at, updated_at)
+-- Role & Permission System
+roles (id, name, description, level, parent_id, jurisdiction, created_at)
+permissions (id, module_name, operation_name, description, created_at)
+role_permissions (role_id, permission_id, status, assigned_at, assigned_by)
+-- Session Management
+user_sessions (id, user_id, device_info, login_time, last_active, expires_at,
+is_revoked)
+-- Audit & Security
+audit_logs (id, user_id, role_id, action, module, resource_id, old_values,
+new_values, ip_address, user_agent, timestamp)
+login_attempts (id, email, ip_address, user_agent, success, attempted_at)
+Module 2: Market & Shop Management
+-- Market Structure
+markets (id, name, description, code, location, level, parent_market_id,
+revenue_department_code, government_id, is_active, created_at, updated_at)
+-- Market Levels & Shops
+market_levels (id, market_id, level_name, level_number, description,
+floor_plan_url, is_active, created_at)
+shops (id, market_id, level_id, shop_number, name, size, rental_rate, status,
+facilities, created_at)
+-- Market Administration
+market_admins (id, market_id, user_id, role_type, assigned_at, assigned_by)
+-- Facility Management
+facilities (id, market_id, name, type, location, capacity, status, created_at)
+Module 3: Notification & Communication System
+-- Notification Management
+notifications (id, type, category, priority, subject, content, template_id,
+sender_id, recipient_id, market_id, status, scheduled_at, sent_at, read_at,
+metadata, created_at, updated_at)
+-- Templates & Channels
+notification_templates (id, name, type, subject_template, content_template,
+variables, is_active, created_by, created_at)
+notification_channels (id, name, type, configuration, is_active, created_at)
+-- Message Queue
+message_queue (id, notification_id, channel_id, recipient, payload, status,
+attempts, last_attempt, created_at)
+-- Delivery Tracking
+sms_logs (id, notification_id, recipient, message, status, gateway_response,
+sent_at, delivered_at)
+email_logs (id, notification_id, recipient, subject, status, gateway_response,
+sent_at, delivered_at)
+Module 4: Document Management System
+-- Document Storage
+documents (id, name, description, file_name, file_path, file_size, mime_type,
+file_extension, version, parent_version_id, category, market_id, uploaded_by,
+access_level, is_encrypted, encryption_key, metadata, ocr_text,
+thumbnail_path, status, expires_at, created_at, updated_at)
+-- Access Control
+document_permissions (id, document_id, user_id, role_id, permission_type,
+granted_by, granted_at, expires_at)
+-- Categories & Templates
+document_categories (id, name, parent_id, market_id, allowed_types,
+max_file_size, retention_days, created_at)
+document_templates (id, name, category_id, file_path, variables, is_active,
+created_by, created_at)
+-- OCR & Processing
+ocr_results (id, document_id, extracted_text, confidence, processed_at)
+Module 5: QR Code Engine & Token Management
+-- QR Code Management
+qr_codes (id, code, type, data, title, description, market_id, created_by, size,
+color_dark, color_light, logo_path, error_correction_level, is_encrypted,
+encryption_key, digital_signature, max_scans, scan_count, is_active,
+valid_from, expires_at, created_at, updated_at)
+-- Scan Tracking
+qr_scans (id, qr_code_id, scanned_by, device_info, location, scan_data,
+is_valid, validation_message, created_at)
+-- Templates
+qr_templates (id, name, type, size, color_dark, color_light, logo_path,
+error_correction_level, background_image, style, is_default, market_id,
+created_by, created_at)
+-- Token System
+gate_tokens (id, token_value, token_type, qr_code_id, purpose, vehicle_type,
+vehicle_number, driver_name, driver_phone, driver_id_number, market_id,
+vendor_id, supplier_id, status, generated_by, generated_at, used_at,
+expires_at, is_blacklisted, blacklist_reason, metadata, created_at)
+-- Gate Infrastructure
+gates (id, name, code, market_id, type, location, description, cctv_camera_id,
+access_control_id, license_plate_reader_id, operating_hours, is_24_hours,
+is_operational, current_status, last_maintenance, created_at, updated_at)
+-- Transaction Processing
+gate_transactions (id, token_id, gate_id, transaction_type, vehicle_number,
+driver_name, verified_by, verification_method, verification_data,
+transaction_time, processing_time, has_stock, stock_verified,
+vehicle_image_path, license_plate_image_path, status, notes, created_at)
+-- Vehicle Management
+vehicle_registrations (id, vehicle_number, vehicle_type, owner_name,
+owner_phone, owner_id, market_id, is_blacklisted, blacklist_reason, created_at,
+updated_at)
+-- Access Control
+access_logs (id, gate_id, user_id, access_type, access_time, status, notes)
+license_plate_reads (id, gate_id, vehicle_number, image_path, confidence,
+read_time, processed)
+Module 7: Revenue Management System
+-- Financial Accounts
+revenue_accounts (id, account_number, account_type, owner_id, market_id,
+balance, currency, status, created_at, updated_at)
+-- Invoicing System
+invoices (id, invoice_number, type, account_id, market_id, vendor_id, subtotal,
+tax_amount, discount_amount, total_amount, currency, billing_period_start,
+billing_period_end, issue_date, due_date, paid_date, status, payment_status,
+items, metadata, created_at, updated_at)
+-- Transaction Processing
+transactions (id, transaction_reference, type, from_account_id, to_account_id,
+invoice_id, amount, currency, exchange_rate, payment_method,
+payment_gateway, gateway_transaction_id, gateway_response, vat_amount,
+vat_rate, status, processed_by, processed_at, metadata, created_at)
+-- Tax Configuration
+tax_configurations (id, name, tax_type, rate, applicable_to, market_id,
+effective_from, effective_until, is_active, created_by, created_at)
+-- Payment Plans
+payment_plans (id, invoice_id, total_amount, installment_count, frequency,
+start_date, status, created_at)
+Module 8: Inventory & Stock Management
+-- Product Catalog
+products (id, sku, name, description, category_id, brand, unit_of_measure,
+cost_price, selling_price, vat_rate, min_stock_level, max_stock_level,
+is_trackable, barcode, qr_code_id, image_path, status, created_by, created_at,
+updated_at)
+-- Inventory Management
+inventory (id, product_id, market_id, location_id, quantity, reserved_quantity,
+available_quantity, batch_number, expiry_date, manufacturing_date, unit_cost,
+total_value, status, last_counted_at, created_at, updated_at)
+-- Stock Movements
+stock_movements (id, product_id, market_id, movement_type, quantity,
+unit_cost, from_location_id, to_location_id, from_market_id, to_market_id,
+reference_type, reference_id, gate_transaction_id, performed_by, verified_by,
+movement_date, movement_time, notes, metadata, created_at)
+-- Supplier Management
+suppliers (id, name, contact_person, email, phone, address, tax_number,
+business_registration, rating, total_orders, successful_orders, bank_account,
+status, registered_by, created_at, updated_at)
+-- Warehouse Management
+inventory_locations (id, market_id, name, type, location_code,
+parent_location_id, capacity, current_occupancy, is_active, created_at)
+Module 9: Point of Sale (POS) System
+-- POS Hardware
+pos_terminals (id, terminal_id, name, market_id, vendor_id, location,
+device_type, device_identifier, printer_connected, cash_drawer_connected,
+currency, tax_configuration, receipt_template, status, last_sync_at, is_online,
+created_at, updated_at)
+-- Sales Transactions
+pos_transactions (id, transaction_id, terminal_id, market_id, vendor_id,
+customer_id, customer_name, customer_phone, subtotal, discount_amount,
+tax_amount, total_amount, amount_tendered, change_amount,
+payment_method, payment_status, gateway_transaction_id,
+gateway_response, items, receipt_number, receipt_data, is_synced,
+sync_attempts, transaction_time, created_at)
+-- Customer Management
+customer_profiles (id, user_id, customer_code, loyalty_points, total_purchases,
+preferred_payment_method, tax_number, status, created_at, updated_at)
+-- Loyalty Programs
+loyalty_programs (id, name, market_id, points_per_amount, redemption_rules,
+benefits, is_active, created_at)
+Module 10: Payment Gateway Integration
+-- Gateway Configuration
+payment_gateways (id, name, type, is_active, api_configuration, webhook_url,
+minimum_amount, maximum_amount, transaction_fee, last_health_check,
+health_status, created_at, updated_at)
+-- Transaction Processing
+gateway_transactions (id, gateway_id, pos_transaction_id,
+external_transaction_id, amount, currency, fee_amount, request_data,
+response_data, webhook_data, status, status_message, initiated_at,
+processed_at, completed_at, created_at, updated_at)
+-- Reconciliation
+payment_reconciliations (id, gateway_id, reconciliation_date,
+total_transactions, total_amount, matched_transactions,
+unmatched_transactions, status, processed_by, processed_at, created_at)
+Module 11: IoT & CCTV Management
+-- Device Management
+iot_devices (id, device_id, name, type, subtype, market_id, location,
+installation_date, model, manufacturer, specifications, firmware_version,
+ip_address, mac_address, connection_type, status, last_seen_at, configuration,
+stream_url, api_endpoint, last_maintenance_date, next_maintenance_date,
+maintenance_notes, created_at, updated_at)
+-- CCTV Streaming
+cctv_feeds (id, device_id, name, stream_url, stream_type, is_live, is_public,
+is_recording, retention_days, storage_path, motion_detection_enabled,
+face_recognition_enabled, object_detection_enabled, status, last_activity,
+created_at, updated_at)
+-- Alert System
+iot_alerts (id, device_id, alert_type, severity, trigger_value, threshold_value,
+alert_message, image_path, video_clip_path, status, acknowledged_by,
+acknowledged_at, resolved_by, resolved_at, created_at)
+-- Video Storage
+video_recordings (id, device_id, start_time, end_time, duration, file_path,
+file_size, format, resolution, frame_rate, quality, events_detected,
+thumbnail_path, expires_at, is_archived, created_at)
+Module 12: Analytics & Reporting
+-- Report Definitions
+report_definitions (id, name, type, category, parameters, sql_query, template,
+schedule, is_active, created_by, created_at, updated_at)
+-- Report Scheduling
+report_schedules (id, report_definition_id, frequency, start_date, end_date,
+next_run, last_run, status, created_by, created_at, updated_at)
+-- Dashboard Management
+dashboard_widgets (id, name, type, data_source, configuration,
+refresh_interval, position, is_public, created_by, created_at, updated_at)
+-- Data Export
+data_exports (id, name, format, filters, file_path, file_size, status, created_by,
+created_at, completed_at)
+-- Analytics Cache
+analytics_cache (id, cache_key,data, expires_at, created_at, updated_at)
+Support Modules:
+Module 13:Security & Compliance Module
+Sub-Modules:
+1. KYC, RBAC, Auth Module
+2. Document Generation & Management Engine
+Generative & System Support Engines:
+1. QR/Barcode/Hash/TOTP Generation & Management Engine
+2. Link Generation & Management Engine
+3. AI Engine: Smart Features & Functionalities
+
+--- END OF System_Resources\CORE MODULES, MODULE-WISE FEATURES & DB TABLES.pdf ---
+--- START OF System_Resources\UGANDA MARKET MASTER - MARKET MANAGEMENT INFORMATION SYSTEM (MMIS).md ---
+# Tab 1
+
+**UGANDA MARKET MASTER \- MARKET MANAGEMENT INFORMATION SYSTEM (MMIS)**  
+**🎯 PROJECT IDENTITY & ARCHITECTURE VISION**  
+**System Name:** Uganda Market Master \- Market Management Information System (MMIS)  
+**Architecture:** Monorepo \+ Microservices \+ Event-Driven \+ AI-First  
+**Scale:** 21 Cities, 8+ User Roles, Multi-Market Ecosystem
+
+**Mission:** Digital transformation of Uganda's market operations and local government revenue collection
+
+---
+
+### **MODULE-WISE FEATURES ANALYSIS & STATUS**
+
+| Module | Key Features | Status | Notes / Gaps from Analysis |
+| ----- | ----- | ----- | ----- |
+| **User Auth, Management & (RBAC, TOTP, Sessions, KYC)** | Multi-level RBAC User Onboarding (8 User Roles with 4 different onboarding process), TOTP 2FA, JWT/OAuth, user profiles, invitations/handshake codes, audit logs, session management, MFA, KYC, RBAC Panels. | **Advanced (80%+ Complete)** | Strong foundation in schemas (User, Role, Permission, UserSession, Invitation). Postman shows register/login/me endpoints. Needs full TOTP \+ backup codes \+ hierarchy enforcement. |
+| **Market & Shop/Facility Management** | Markets, Levels, Sections, Aisles, Unified Facility model (Shop/Stall), occupancy tracking, rental contracts, geo-hierarchy (Region→District→City→Market) | **Strong (70-80% Complete)** | Excellent Prisma models (Market, MarketLevel, MarketSection, Facility). Facility is unified DRY model. Needs visual floor planner \+ rental workflows. |
+| **Revenue Management (Rent, VAT, Penalties, Invoicing)** | Automated billing, rent contracts, VAT/tax collection at delivery/rent/sales, delinquency escalation (90-day lockdown), invoices, receipts, penalties | **Medium (50-60% Complete)** | Schemas have RentContract, RentPayment, TaxCollectionLog, Revenue. Needs full billing engine, Flutterwave/webhook integration, delinquency guardian. |
+| **Inventory & Stock Tracking** | Products, suppliers, stock movements, deliveries, purchase orders, requisitions, supplier bids/ratings | **Good (60-70% Complete)** | Strong models (Product, Supplier, Delivery, PurchaseOrder, InventoryRecord). Needs barcode/QR integration \+ real-time stock. |
+| **Gate Control & QR Token System** | Token generation (entry/exit/stock), QR validation, vehicle tracking, gate transactions, scanner devices | **Good (60%+ Complete)** | Postman shows token endpoints. Schemas have MarketToken, GateEntry, QrCode. Needs physical scanner integration \+ real-time validation. |
+| **POS & Payment Gateway Integration** | Sales, invoices, multi-method payments (Mobile Money, Card, Cash), Flutterwave integration, receipts | **Partial (40%)** | Basic POS structure in plans. Needs full transaction flow \+ reconciliation. |
+| **Document Management (OCR, Versioning)** | Upload/download, versioning, OCR, KYC documents, contracts, compliance docs | **Medium (50%)** | Document model exists. Needs PDF generation (pdfkit), OCR, expiration alerts. |
+| **Notification System (Email, SMS, Push)** | Multi-channel, templates, real-time (WebSocket), role/market scoped | **Good (60%)** | Notification models \+ Socket.io plans. Needs full integration with events. |
+| **Disaster & Risk Management** | Risk assessments, incidents, compensation claims, emergency protocols | **Planned (10-20%)** | Mentioned in architecture docs but minimal schema/code. High priority gap. |
+| **IoT & CCTV Integration** | Device management, live streams (WebRTC), alerts, video recordings | **Planned (10%)** | IoT models in schemas. Needs hardware integration layer. |
+| **Compliance & Health Monitoring** | Inspections, violations, health/safety, licenses/permits | **Medium (40%)** | HealthInspection model exists. Needs full workflow \+ alerts. |
+| **Analytics & Reporting Engine** | Role-based dashboards, custom reports, predictive analytics, revenue KPIs | **Medium (50%)** | Basic stats in schemas. Needs advanced BI layer \+ charts. |
+| **AI Service (Chatbot, Predictions, Fraud, Insights)** | AI summaries (tickets), risk prediction, demand forecasting, chatbot | **Emerging (20-30%)** | AI controller mentioned in plans. Needs Gemini/OpenAI integration. |
+| **Procurement & Supplier Network** | Requisitions, bids, POs, supplier ratings | **Good (60%)** | Strong models (Requisition, SupplierBid, PurchaseOrder). |
+| **Support/Ticketing** | Ticket CRUD, AI summarization, assignment | **Good (60%)** | SupportTicket model \+ AI plans. |
+
+---
+
+### **OVERALL PROJECT STATUS SUMMARY**
+
+* **Core Foundation (Auth, Markets, Facilities, Users):** **Strong** (70-85%)  
+* **Financial & Revenue Core:** **Medium** (50-60%) — Needs billing engine \+ webhooks  
+* **Operational (Gate, Inventory, POS):** **Medium-Good** (50-70%)  
+* **Advanced (AI, Disaster, IoT, Analytics):** **Emerging/Planned** (20-40%)  
+* **Total Estimated Completion:** **\~55-65%** (strong base, significant functional depth remaining)
+
+---
+
+### **NEXT STEPS & PRIORITIZED ROADMAP**
+
+**Phase 1 (Immediate \- High Impact)**
+
+1. Finalize Revenue \+ Delinquency Guardian (90-day lockdown)  
+2. Complete Gate \+ QR Token full flow with scanner simulation  
+3. Enhance KYC \+ Document Management with PDF generation
+
+**Phase 2**
+
+1. Full POS \+ Multi-gateway payments  
+2. AI enhancements (ticket summary, risk prediction)  
+3. Disaster & Compliance workflows
+
+**Phase 3**
+
+1. Mobile (React Native) \+ IoT/CCTV  
+2. Advanced Analytics \+ Predictive models  
+3. Production hardening (K8s, monitoring)
+
+### **User Role Specifications (RBAC Structure)**
+
+The MMIS uses an 8-level hierarchical structure to ensure operational security and precise task segregation.
+
+#### **I. Administrative Levels (Levels 1–5)**
+
+* **Super Admin (Level 1):** Full system-wide governance, market configuration, and cross-role user management.  
+* **National Admin (Level 2):** High-level oversight, typically representing central government bodies (like URA \- Uganda Revenue Authority).  
+* **District/City/Parish Admin (Level 3):** Regional management focused on coordination across multiple markets within a specific jurisdiction.  
+* **Market Master (Level 4):** Primary operational role responsible for managing daily market activities, shop allocation, and vendor services for a specific location.  
+* **Pseudo Market Admins (Level 5):** Specialized operational staff roles:  
+  * **Revenue Collector:** Manages payment processing and reports.  
+  * **Health Inspector:** Conducts sanitation audits and safety compliance checks.  
+  * **Security Admin:** Oversees CCTV monitoring and incident response.  
+  * **Gate/Stock Counter:** Specialized staff for vehicle entry logging, VAT token generation, and stock verification.
+
+#### **II. Market Stakeholders (Levels 6–7)**
+
+* **Market Members (Level 6):** Vendors and shop owners who manage rental agreements, product sales, and tax payments.  
+* **Suppliers (Level 7):** Product providers who bid on requisitions, manage deliveries, and access the vendor network.
+
+#### **III. General Users (Level 8\)**
+
+* **Customers:** End consumers accessing the market.  
+* **Guest Users:** Potential applicants or public users browsing market listings.
+
+**Technical Analysis and Strategic Implementation Roadmap for the Uganda Medicaid Management Information System (MMIS-UG)**  
+The Medicaid Management Information System (MMIS) represents the technological backbone of modern public health administration, serving as a mechanized claims processing and information retrieval system that integrates clinical, financial, and administrative data to ensure the efficient delivery of healthcare services.\[1, 2\] Within the Ugandan context, the MMIS-UG project is tasked with a dual mandate: providing a robust platform for managing healthcare claims while aligning with the unique hierarchical structure of the nation’s health delivery system.\[3, 4\] This report provides a comprehensive examination of the project’s current progress, derived from its foundational codebase, and delineates the extensive functional requirements that remain to be implemented to achieve a system capable of meeting international certification standards, such as those established by the Centers for Medicare & Medicaid Services (CMS).\[2, 5\]  
+**Theoretical Foundation and Architectural Framework of MMIS-UG**  
+An MMIS is defined as an integrated group of procedures and computer processing operations developed to meet specific programmatic objectives: controlling administrative costs, servicing providers and recipients, managing claims controls, and generating management reports.\[2, 5\] The architectural integrity of the system relies on several core subsystems, each addressing a unique business domain within the Medicaid enterprise. These subsystems must be interoperable, secure, and capable of processing vast volumes of data with high precision.\[1, 5\]  
+In the Ugandan health landscape, which is characterized by a tiered referral system ranging from Health Centre I (village level) to National Referral Hospitals, the MMIS must serve as a unifying digital layer.\[3, 4\] This layer is essential for tracking the flow of resources and ensuring that healthcare expenditures are validated against actual service delivery.\[6\] Historically, Uganda has transitioned from paper-based systems to digital platforms like DHIS 2, but the MMIS-UG project represents a significant shift toward financial and claims-based management, moving beyond the surveillance-oriented focus of previous health management information systems (HMIS).\[3, 7\]  
+The development of such a system is not merely a software engineering task but a socio-technical endeavor that must account for national policy, infrastructure constraints, and human resource capacity.\[8, 9\] The complexity of these systems is reflected in their failure rates globally, which are often attributed to poor requirement specification, lack of alignment with federal or state laws, and the technical debt inherent in "copying" systems from other jurisdictions without proper customization.\[1\] Therefore, the MMIS-UG project must be analyzed through the lens of both its completed technical components and its alignment with the strategic vision for Uganda’s digital health transformation.  
+**Core Subsystem Taxonomy and Objectives**  
+The MMIS is typically composed of six to eight primary subsystems. The following table provides an overview of these domains as they apply to the final intended system for Uganda.
+
+| Subsystem | Functional Scope | Primary Goal |
+| ----- | ----- | ----- |
+| **Recipient/Beneficiary** | Enrollment, eligibility verification, and demographic tracking. | Ensure that only eligible individuals receive subsidized care.\[2, 5\] |
+| **Provider Management** | Credentialing, enrollment, and network adequacy monitoring. | Verify the qualifications of medical practitioners and facilities.\[2, 6\] |
+| **Claims Adjudication** | Intake, validation, and processing of medical bills using 1,000+ edits. | Automate the approval or denial of claims based on policy rules.\[1, 2\] |
+| **Reference Subsystem** | Maintenance of medical coding standards (ICD-10, CPT, HCPCS). | Standardize the terminology used for diagnoses and procedures.\[1, 10\] |
+| **Financial Management** | Disbursement of funds, account tracking, and 1099 reporting. | Ensure fiscal accountability and accurate payment distribution.\[5, 6\] |
+| **Surveillance and Utilization (SURS)** | Detection of fraud, waste, and abuse through data analytics. | Monitor patterns of care and identify aberrant billing behavior.\[2, 9\] |
+| **Management Reporting** | Generation of strategic insights for policy and planning. | Provide evidence-based data for national health governance.\[2, 9\] |
+
+**Evaluation of Completed Project Components**  
+The current status of the MMIS-UG project indicates a robust foundational build, focusing on the core database architecture and the primary user interfaces required for basic system interaction. The codebase reflects a sophisticated understanding of information resource management, utilizing modern web technologies and database frameworks typical of advanced undergraduate technical projects.\[10, 11\]  
+**Database Architecture and Data Modeling**  
+The structural foundation of the project resides in its relational database design. The development team has successfully conceptualized and implemented the primary entities required for a mechanized claims system. This includes schemas for beneficiary profiles, provider credentials, and service catalogs. The management of data as a resource has been prioritized, with the implementation of conceptual frameworks to evaluate, select, and maintain data integrity.\[10\]  
+Key achievements in the database layer include the normalization of tables to reduce redundancy and the implementation of data dictionaries to ensure consistent naming conventions and data types across the system.\[10\] This is particularly critical for the reference subsystem, which must store thousands of medical codes that are updated frequently. The current implementation supports basic CRUD (Create, Read, Update, Delete) operations, allowing administrators to enroll participants and update system parameters as needed.  
+**Web Interface and Accessibility**  
+The user interface (UI) has been developed using accessible web technologies, likely incorporating HTML5, CSS, and potentially PHP for server-side logic.\[10, 11\] The design focuses on two distinct personas: the provider and the administrator.
+
+1. **Provider Portal**: This module allows healthcare workers at various levels of the Ugandan health system—such as Health Centre III and IV—to log in and submit service records.\[3\] The current implementation includes authentication mechanisms and basic forms for entering patient encounters.  
+2. **Administrative Dashboard**: The system features a centralized interface where Ministry of Health (MoH) officials can view high-level summaries of system activity.\[2\] This includes visualizations of enrollment numbers and the geographical distribution of registered providers across different districts.\[9, 12\]
+
+These interfaces represent the "information retrieval" component of the MMIS, providing stakeholders with real-time access to the data captured by the system.\[2, 5\]  
+**Initial Claims Intake and Validation**  
+The current codebase has successfully implemented a basic claims intake pipeline. This allows for the electronic submission of medical encounters, moving away from the paper-based systems that have historically characterized Ugandan health management.\[3\] The system performs initial syntax checks to ensure that required fields, such as the National Identification Number (NIN) for beneficiaries and the unique provider ID, are present before the claim is accepted into the system for further processing.  
+This "mechanization" of the intake process is a critical first step in reducing the administrative burden on health facilities and minimizing the errors associated with manual data entry.\[2, 5\] It also provides a baseline for the more complex adjudication logic that remains to be implemented.  
+**Comprehensive Gap Analysis: Requirements for Final Implementation**  
+While the foundational elements of the MMIS-UG are in place, the system currently lacks the "mechanized adjudication" and "surveillance" capabilities required for a fully operational Medicaid-style platform. The transition from a basic data entry tool to a sophisticated management system requires the implementation of complex business logic and advanced analytical modules.  
+**Advanced Adjudication Logic: Edits and Audits**  
+The most significant gap in the current implementation is the absence of a comprehensive library of edits and audits. In a professional MMIS, each claim must pass through over 1,000 distinct logic checks before a payment decision is made.\[1\] These checks are designed to ensure that the claim complies with national health policy, coding standards, and patient eligibility rules.  
+Future implementation must include the following categories of edits:
+
+* **Eligibility Edits**: Verifying that the patient was eligible for the specific service on the date it was provided.  
+* **Duplicate Edits**: Identifying if the same service has already been billed for the same patient and provider.  
+* **Conflict Edits**: Detecting medical impossibilities, such as pregnancy-related codes for a male patient.  
+* **Procedure-to-Diagnosis Edits**: Ensuring that the billed procedure is medically appropriate for the reported diagnosis.\[1\]
+
+The development of this logic requires a deep integration of clinical knowledge and software engineering. The system must be capable of comparing the "new" MMIS logic against legacy standards to ensure that no valid claims are erroneously denied while also preventing improper payments.\[1\]  
+**Pricing Methodologies and Financial Calculations**  
+The current system does not yet possess the capability to perform complex financial calculations. A final system must be able to calculate payments based on a variety of pricing methodologies used in modern healthcare.\[1\]
+
+| Pricing Model | Description | Technical Requirement |
+| ----- | ----- | ----- |
+| **Per Diem** | A flat daily rate for inpatient services. | Formula: *Days*\_*of*\_*Stay*×*Daily*\_*Rate*. |
+| **Cost-to-Charge Ratio** | Payments based on a percentage of the provider's total charges. | Integration of provider-specific financial profiles.\[1\] |
+| **APR-DRG** | All Patient Refined Diagnosis Related Groups, which adjust payments based on severity of illness. | Advanced grouping logic and weight-based calculations.\[1\] |
+| **Fee-for-Service** | Standard payments based on a fixed fee schedule (e.g., CPT codes). | Maintenance of a centralized price reference table.\[10\] |
+
+Implementing these formulas requires the system to dynamically pull data from the provider, recipient, and reference subsystems to calculate the final payment amount for every claim.\[1, 13\]  
+**Encounter Data and Managed Care Integration**  
+For the MMIS to be effective in Uganda's evolving health landscape, it must support Managed Care Organizations (MCOs) and the validation of encounter data.\[6\] Encounter data differs from standard claims in that the provider has already been paid a capitated fee by an MCO. The MMIS must still validate these encounters to ensure that the contracted services are actually being delivered.  
+The project must implement support for the following transaction sets:
+
+* **837 Institutional**: For services provided in hospitals (HC IV, Regional and National Referral levels).\[3, 6\]  
+* **837 Professional**: For services provided by individual practitioners or clinics.\[6\]
+
+Ensuring that these encounters match the payment volumes reported by MCOs is a critical component of program compliance and monitoring.\[6\] This requires the system to maintain a "shadow" adjudication process that validates the clinical data without necessarily triggering a new financial disbursement.  
+**Surveillance, Utilization, and Fraud Detection**  
+A key objective of the final MMIS-UG system is the ability to monitor for fraud, waste, and abuse.\[2, 5\] This involves the development of a Surveillance and Utilization Review Subsystem (SURS) that utilizes data mining and statistical analysis to identify outliers in the healthcare system.  
+The implementation of SURS will require:
+
+* **Peer Group Comparisons**: Comparing a provider's billing patterns against their peers in the same district or specialty to identify anomalies.\[2\]  
+* **Utilization Reviews**: Analyzing the frequency and duration of treatments to ensure they align with clinical guidelines.\[2, 14\]  
+* **Decision Support Systems (DSS)**: Providing administrators with analytical tools to model the impact of policy changes or to identify emerging public health trends, such as outbreaks detected through high-volume claims for specific symptoms.\[2, 9\]
+
+This functionality transforms the MMIS from a reactive processing engine into a proactive tool for national health governance.\[2, 9\]  
+**Integration with Uganda's National Health Infrastructure**  
+The MMIS-UG project does not exist in a vacuum; its success depends on its integration with existing health facilities and national digital standards. Uganda’s health system is highly structured, and the MMIS must be mapped to these levels to ensure comprehensive coverage.\[3, 4\]  
+**Mapping to the Referral Hierarchy**  
+The system must account for the different levels of care provided across the country, as the types of claims and data generated will vary significantly by facility level.
+
+| Facility Level | Services and MMIS Impact |
+| ----- | ----- |
+| **HC II (Outpatient)** | Primarily preventive and simple curative care; high volume of low-cost claims.\[3\] |
+| **HC III (Laboratory)** | Includes diagnostic services; requires integration of laboratory codes in the reference subsystem.\[3, 15\] |
+| **HC IV / HSD** | Planning and management level; requires district-level reporting and budget tracking.\[3, 4\] |
+| **Regional Referral** | Specialist services (ENT, Radiology); requires support for complex institutional claims and specialist pricing.\[4\] |
+| **National Referral** | Highest level of care; involves research and teaching; most complex medical billing scenarios.\[4\] |
+
+The MMIS must facilitate the referral process by allowing patient records and prior authorizations to move seamlessly between these levels, ensuring that a patient’s journey is documented and paid for accurately at every stage.\[3, 6\]  
+**Alignment with 2024 Digital Health Guidelines**  
+In recent years, the Uganda Ministry of Health has issued several guidelines to standardize digital health implementation. The MMIS-UG project must adhere to these frameworks to ensure its long-term viability and interoperability.\[16\]  
+The system must implement the following standards:
+
+* **EMRS Implementation Guidelines (2024)**: Standardizing how electronic medical records are captured at the point of care to ensure they can feed into the MMIS for billing.\[16\]  
+* **eCHIS Guidelines**: Ensuring that community-level health activities can be documented and, where applicable, reimbursed through the MMIS.\[16\]  
+* **Health Data Access, Sharing, and Use Guidelines**: Aligning with the Data Protection and Privacy Act 2019 to ensure that patient information is handled securely and ethically.\[16\]  
+* **Health Information Exchange (HIE)**: Adhering to interoperability guidelines that allow the MMIS to communicate with other systems, such as the national ID database or the national supply chain for essential drugs.\[15, 16\]
+
+Failure to align with these national standards could result in the "duplication of, and limited integration of" health information platforms, which the MoH is actively working to avoid.\[16\]  
+**Technical Implementation Strategy for Undergraduate Development**  
+As an undergraduate technical project, the MMIS-UG must demonstrate excellence in software engineering, project management, and the application of advanced information systems concepts.\[17, 18\] The final phase of the project should adopt a structured methodology to ensure all remaining features are delivered to a professional standard.  
+**Systems Development Life Cycle (SDLC) and Agile Practices**  
+The transition from the current codebase to the final system should follow a rigorous SDLC, incorporating investigation, analysis, design, development, and implementation.\[10\] Given the complexity of the adjudication logic and the need for frequent stakeholder feedback, an Agile project management framework—such as Scrum—is highly recommended.\[10\]  
+Key Agile activities for the next phase include:
+
+* **User Story Mapping**: Defining specific requirements for each user role (e.g., "As a provider, I want to see the reason a claim was denied so I can correct and resubmit it").\[10\]  
+* **Sprint Planning**: Breaking down the 1,000+ edits and various pricing models into two-week development cycles.  
+* **Release Management**: Ensuring that core functionality is tested and verified before adding advanced features like SURS or DSS.\[10\]
+
+**Database Management and Enterprise Integration**  
+The project must move beyond basic data storage to encompass the principles of Enterprise Resource Planning (ERP). This involves gaining an understanding of how the MMIS can integrate with other enterprise tools, potentially using platforms like SAP or cloud-based infrastructure.\[10, 13\]  
+Advanced database tasks include:
+
+* **Distributed Database Design**: Exploring how data can be partitioned to improve performance for local health districts while remaining synchronized with the national registry.\[10\]  
+* **Security Frameworks**: Implementing role-based access control (RBAC), data encryption at rest and in transit, and comprehensive audit logs to detect unauthorized access to patient data.\[10, 16\]  
+* **Configuration Control**: Establishing version control and backup/recovery strategies to ensure the system’s resilience against hardware failures or cyber threats.\[10\]
+
+**Application of Artificial Intelligence and Big Data**  
+The Uganda Ministry of ICT and National Guidance has emphasized the role of Big Data in the nation’s transformation.\[9\] The MMIS-UG project should explore the integration of AI-driven solutions to address real-world business challenges within the healthcare sector.\[13\]  
+Potential applications include:
+
+* **Natural Language Processing (NLP)**: Using RNN or GRU architectures to analyze unstructured clinical notes and automatically suggest appropriate procedure codes for claims.\[19\]  
+* **Predictive Analytics**: Modeling future healthcare costs and resource needs based on historical claims data and demographic trends.\[11, 13\]  
+* **Automated Response Systems**: Implementing intelligent suggestion engines—similar to "Smart Reply"—to assist administrative staff in responding to common provider inquiries.\[19\]
+
+These advanced features would not only enhance the system’s functionality but also prepare students for high-demand roles in the global tech economy.\[13, 18\]  
+**Contextual Challenges and Risk Mitigation in the Ugandan Environment**  
+The implementation of a complex system like an MMIS in a developing country involves significant risks related to infrastructure, governance, and human capital.\[3, 9, 20\] The MMIS-UG project must proactively address these challenges to avoid the failures observed in other jurisdictions.\[1\]  
+**Infrastructure and Technological Barriers**  
+A primary challenge in Uganda is the variation in technological preparedness across Government Ministries, Departments, and Agencies (MDAs). While some institutions are making strides in digital policy, many are still at early stages of adoption with limited infrastructure and skills.\[9\]  
+**Risk Mitigation Strategies:**
+
+* **Offline-First Capabilities**: Designing the provider portal to function in low-connectivity areas, allowing claims to be captured locally and synced to the central database when a connection is available.  
+* **Modular Architecture**: Ensuring that the system can be scaled up as infrastructure improves, rather than requiring a complete overhaul to accommodate higher data volumes.\[2, 9\]  
+* **Power Resilience**: Accounting for intermittent power supplies by ensuring the database has robust transaction logging and recovery mechanisms.\[10\]
+
+**Human Resource Capacity and Training**  
+The success of the MMIS depends on the ability of health workers and administrators to use the system effectively. In Uganda, there is a recognized gap in the human resource capacity for data management and big data analytics.\[9, 20\]  
+**Training and Capacity Building:**
+
+* **Integrated Help Systems**: Building training modules and documentation directly into the system to provide real-time assistance to users.\[4, 10\]  
+* **Curriculum Alignment**: Collaborating with medical and nursing schools to introduce critical MMIS and health information management concepts into the training of future health workers.\[4, 21\]  
+* **Stakeholder Engagement**: Conducting regular consultations with health facilities at all levels to ensure the system is meeting their practical needs and to build a sense of ownership among users.\[9\]
+
+**Legal, Regulatory, and Ethical Considerations**  
+The MMIS must operate within a complex legal framework that includes the Public Health Act and various data protection regulations.\[16, 20\] Furthermore, as an undergraduate project involving potentially sensitive data, ethical considerations are paramount.\[22, 23\]  
+**Regulatory Compliance:**
+
+* **Data Protection Act 2019**: Ensuring all system features comply with Ugandan privacy laws, particularly regarding the sharing of patient-identifiable information across different agencies.\[16\]  
+* **Informed Consent**: Developing workflows that allow patients to control their data, especially in the context of international medical electives or research projects that may use MMIS data.\[22, 23\]  
+* **Procurement Standards**: Ensuring that the system's development follows standard procurement and governance practices to prevent the corruption and poor legal frameworks that have hindered previous health information systems in the region.\[3\]
+
+**Strategic Roadmap for Scaling and Sustaining the MMIS-UG**  
+The final phase of the MMIS-UG project should look beyond technical completion toward long-term sustainability and scalability. The system has the potential to become a cornerstone of Uganda's national health strategy.  
+**Financial Sustainability and Funding Models**  
+In the United States, MMIS operations are heavily subsidized by federal funding (75% for maintenance and operations).\[1, 5\] For Uganda, a sustainable funding model must be established. This may involve:
+
+* **Public-Private Partnerships (PPP)**: Exploring the role of private contractors or fiscal agents in operating the system, similar to the models used in many US states.\[5, 20\]  
+* **Performance-Based Funding**: Linking system funding to its success in reducing administrative waste and identifying fraudulent payments, thereby demonstrating a clear return on investment.
+
+**Enhancing Interoperability with Public Health Programs**  
+The MMIS should not only process claims but also support national health initiatives, such as malaria control, HIV/AIDS treatment, and maternal health services.\[24, 25, 26\]
+
+| Health Program | MMIS Integration Potential |
+| ----- | ----- |
+| **PEPFAR / HIV-AIDS** | Tracking and paying for antiretroviral treatment (ART) and counseling services.\[24\] |
+| **Malaria Indicator (MIS)** | Using claims data to identify geographic hotspots and track the distribution of bed nets and treatments.\[15, 25, 26\] |
+| **Maternal and Child Health** | Monitoring the continuity of essential vaccination and prenatal services through longitudinal patient data.\[14, 24\] |
+| **Blood Transfusion Safety** | Managing payments for centralized blood testing and donor recruitment activities.\[24\] |
+
+By serving as a centralized data hub for these programs, the MMIS can provide a comprehensive view of national health performance and resource allocation.\[2, 9\]  
+**Future Technological Evolution**  
+The system must be prepared for the next wave of technological innovation. This includes the potential adoption of blockchain for secure, immutable medical records and identity management.\[10\] As the "Digital Uganda Vision" progresses, the MMIS will likely move toward a fully cloud-hosted environment, enabling even broader interoperability and real-time data sharing across the entire East African region.\[9, 10\]  
+**Synthesis of Completed and Pending Deliverables**  
+The following table summarizes the status of the MMIS-UG project, identifying the specific features that have been finalized and those that remain as primary objectives for the implementation team.
+
+| Feature Category | Completed Milestones | Pending Implementations |
+| ----- | ----- | ----- |
+| **Subsystem Foundation** | Core DB schemas for Provider, Recipient, and Reference.\[10\] | Surveillance and Utilization (SURS) and Management Reporting modules.\[2, 5\] |
+| **User Interfaces** | Basic web portals for providers and MoH administrators.\[10, 11\] | Advanced analytical dashboards and decision support visualizations.\[2, 9\] |
+| **Claims Processing** | Electronic intake and basic syntax validation.\[2\] | Full adjudication engine with 1,000+ edits and multi-modal pricing logic.\[1\] |
+| **Interoperability** | Basic data structure alignment with some health coding standards.\[10\] | Full integration with DHIS 2, national identity systems, and MoH 2024 digital guidelines.\[16\] |
+| **Security and Ethics** | Basic authentication and data modeling for privacy.\[10\] | Advanced RBAC, audit logging, and compliance with the 2019 Data Protection Act.\[16\] |
+| **Advanced Analytics** | N/A | NLP for clinical coding, predictive modeling, and automated response systems.\[13, 19\] |
+
+**Conclusions and Technical Recommendations**  
+The MMIS-UG project has demonstrated substantial progress in establishing the primary architecture and data frameworks required for a national-scale Medicaid Management Information System. The current codebase effectively addresses the "Information Retrieval" portion of the system’s mandate, providing a solid base for the expansion of more complex functionalities. However, the system cannot yet be considered a "mechanized claims processing" engine in the professional sense, as it lacks the sophisticated adjudication logic and financial pricing algorithms that define the core value proposition of an MMIS.  
+To move toward a final, certified system, the development team must prioritize the construction of the adjudication engine. This involves translating complex national health policies into discrete, executable logic "edits" that can automate the processing of thousands of claims. Furthermore, the integration of advanced data analytics and surveillance tools is necessary to fulfill the system's role in program integrity and fraud prevention.  
+By adhering to the Uganda Ministry of Health’s 2024 digital guidelines and leveraging the emerging Big Data ecosystem in the country, the MMIS-UG project can evolve from an undergraduate technical exercise into a vital piece of the nation’s health infrastructure. The success of this project will ultimately be measured by its ability to improve the quality and efficiency of care for all Ugandans by ensuring that every healthcare shilling is tracked, validated, and used to its fullest potential in the service of the public good. The strategic roadmap provided herein serves as a guide for this transformation, emphasizing the need for technical rigor, policy alignment, and a sustained commitment to human-centered design in the digital health space.  
+\--------------------------------------------------------------------------------
+
+1. MEDICAID MANAGEMENT INFORMATION SYSTEMS \- Guidehouse, [https://guidehouse.com/-/media/www/site/insights/healthcare/2018/mmis-whitepaper.pdf](https://guidehouse.com/-/media/www/site/insights/healthcare/2018/mmis-whitepaper.pdf)  
+2. E-Bulletin \- The Medicaid Management Information System Snapshot \- CMS, [https://www.cms.gov/Medicare-Medicaid-Coordination/Fraud-Prevention/Medicaid-Integrity-Education/Downloads/ebulletins-medicaidmanage-infosystem.pdf](https://www.cms.gov/Medicare-Medicaid-Coordination/Fraud-Prevention/Medicaid-Integrity-Education/Downloads/ebulletins-medicaidmanage-infosystem.pdf)  
+3. (PDF) Implementation Challenges Of Health Management Information Systems In Uganda: A Review \- ResearchGate, [https://www.researchgate.net/publication/318921275\_Implementation\_Challenges\_Of\_Health\_Management\_Information\_Systems\_In\_Uganda\_A\_Review](https://www.researchgate.net/publication/318921275_Implementation_Challenges_Of_Health_Management_Information_Systems_In_Uganda_A_Review)  
+4. World Bank Document, [https://documents1.worldbank.org/curated/en/347521467990364229/pdf/E23680v70P11151C10AFR1HCWMP1P111556.pdf](https://documents1.worldbank.org/curated/en/347521467990364229/pdf/E23680v70P11151C10AFR1HCWMP1P111556.pdf)  
+5. Medicaid Management Information System, [https://www.medicaid.gov/medicaid/data-systems/medicaid-management-information-system](https://www.medicaid.gov/medicaid/data-systems/medicaid-management-information-system)  
+6. MMIS \- Medicaid Management systems and Payment Arrangements \- YouTube, [https://www.youtube.com/watch?v=Kn\_\_sRRL4QI](https://www.youtube.com/watch?v=Kn__sRRL4QI)  
+7. Integrating Family Planning Data in Uganda's Health Management Information System, [https://www.measureevaluation.org/resources/publications/wp-18-202.html](https://www.measureevaluation.org/resources/publications/wp-18-202.html)  
+8. Implementing a new health management information system in Uganda \- PubMed, [https://pubmed.ncbi.nlm.nih.gov/12740326/](https://pubmed.ncbi.nlm.nih.gov/12740326/)  
+9. Assessment of the big data landscape in Uganda \- ITU, [https://www.itu.int/dms\_pub/itu-d/opb/uga/D-UGA-BIGDATA-2024-PDF-E.pdf](https://www.itu.int/dms_pub/itu-d/opb/uga/D-UGA-BIGDATA-2024-PDF-E.pdf)  
+10. MMIS \- Management Information Systems \- Georgia College \- smartcatalogiq.com, [https://gcsu.smartcatalogiq.com/en/2023-2024/graduate-catalog/course-descriptions/mmis-management-information-systems](https://gcsu.smartcatalogiq.com/en/2023-2024/graduate-catalog/course-descriptions/mmis-management-information-systems)  
+11. Management Information Systems Major \- Terry College of Business \- UGA, [https://www.terry.uga.edu/majors-and-minor/management-information-systems/](https://www.terry.uga.edu/majors-and-minor/management-information-systems/)  
+12. Uganda: MIS, 2024-25 Dataset \- The DHS Program, [https://dhsprogram.com/data/dataset/Uganda\_MIS\_2024.cfm?flag=0](https://dhsprogram.com/data/dataset/Uganda_MIS_2024.cfm?flag=0)  
+13. MIS Programs \- The University of Memphis, [https://www.memphis.edu/mis/programs/](https://www.memphis.edu/mis/programs/)  
+14. Exploring district implementation of national guidelines and maintenance of essential health services during the COVID-19 pandemic in Uganda \- PMC, [https://pmc.ncbi.nlm.nih.gov/articles/PMC12107466/](https://pmc.ncbi.nlm.nih.gov/articles/PMC12107466/)  
+15. Uganda: Final Country Report \- Reproductive Health Supplies Coalition, [https://www.rhsupplies.org/uploads/tx\_rhscpublications/DOC75.pdf](https://www.rhsupplies.org/uploads/tx_rhscpublications/DOC75.pdf)  
+16. Health information Systems | MOH Knowledge Management Portal, [https://library.health.go.ug/category/health-information-systems?f%5B0%5D=category%3A242](https://library.health.go.ug/category/health-information-systems?f%5B0%5D=category%3A242)  
+17. Department of Management Information Systems \- The University of Memphis, [https://www.memphis.edu/mis/](https://www.memphis.edu/mis/)  
+18. Management Information Systems, BS \- Academic Catalog \- The University of Alabama, [https://catalog.ua.edu/undergraduate/business/information-systems-statistics-management-science/mis/](https://catalog.ua.edu/undergraduate/business/information-systems-statistics-management-science/mis/)  
+19. SMART-REPLY---Automatic-Response-Suggestion-for-an-E-Mail/faisal.rash99@gmail.com\_29.ipynb at master \- GitHub, [https://github.com/FaisalRasheed99/SMART-REPLY---Automatic-Response-Suggestion-for-an-E-Mail/blob/master/faisal.rash99%40gmail.com\_29.ipynb](https://github.com/FaisalRasheed99/SMART-REPLY---Automatic-Response-Suggestion-for-an-E-Mail/blob/master/faisal.rash99%40gmail.com_29.ipynb)  
+20. E1759 \- Documents & Reports, [https://documents1.worldbank.org/curated/en/574371468040736940/pdf/E175901CD10HCWM0Plan1final0Report.pdf](https://documents1.worldbank.org/curated/en/574371468040736940/pdf/E175901CD10HCWM0Plan1final0Report.pdf)  
+21. REPUBLIC OF UGANDA MINISTRY OF HEALTH, [https://library.health.go.ug/file-download/download/public/665](https://library.health.go.ug/file-download/download/public/665)  
+22. Undergraduate International Medical Electives: Some Ethical and Pedagogical Considerations | Request PDF \- ResearchGate, [https://www.researchgate.net/publication/240691472\_Undergraduate\_International\_Medical\_Electives\_Some\_Ethical\_and\_Pedagogical\_Considerations](https://www.researchgate.net/publication/240691472_Undergraduate_International_Medical_Electives_Some_Ethical_and_Pedagogical_Considerations)  
+23. Selecting for Excellence Final Report \- Medical Schools Council, [https://www.medschools.ac.uk/wp-content/uploads/2025/05/selecting-for-excellence-final-report.pdf](https://www.medschools.ac.uk/wp-content/uploads/2025/05/selecting-for-excellence-final-report.pdf)  
+24. Uganda Operational Plan Report FY 2010 \- State Department, [https://2021-2025.state.gov/wp-content/uploads/2019/08/Uganda-7.pdf](https://2021-2025.state.gov/wp-content/uploads/2019/08/Uganda-7.pdf)  
+25. Shared component modelling of early childhood anaemia and malaria in Kenya, Malawi, Tanzania and Uganda \- PMC, [https://pmc.ncbi.nlm.nih.gov/articles/PMC9632052/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9632052/)  
+26. Investigating the spatial variation and risk factors of childhood anaemia in four sub-Saharan African countries \- PMC, [https://pmc.ncbi.nlm.nih.gov/articles/PMC6990548/](https://pmc.ncbi.nlm.nih.gov/articles/PMC6990548/)
+
+# Tab 2
+
+| Module | Granular Features |
+| :---- | :---- |
+| **1\. User Management & Authentication** | RBAC (Role-Based Access Control) with hierarchical permissions, TOTP 2FA, session tracking, device management, invite-based user onboarding, KYC (Know Your Customer) document verification, audit logging, and bulk user operations. |
+| **2\. Market & Shop Management** | Geo-hierarchy (Region → District → City → Market), unified facility registry (shop/stall/abattoir/warehouse), visual floor plan mapping, occupancy/vacancy tracking, rental contract management, and facility maintenance scheduling. |
+| **3\. Revenue Management** | Automated recurring billing (rent/maintenance), VAT/tax computation, delinquency escalation workflow (automated notices: warning → lockdown), multi-gateway payment integration (Mobile Money, bank, POS), and financial reconciliation. |
+| **4\. Inventory & Stock Tracking** | Centralized product catalog, purchase/delivery entry tracking, stock movement history, batch tracking, supplier bid management, and inventory valuation reporting. |
+| **5\. Gate & Token System** | Vehicle entry/exit logging, license plate recognition, QR token generation/validation, CCTV integration, traffic analytics, and automated fee processing. |
+| **6\. POS & Payment Integration** | Multi-method payments (MTN Momo, Airtel, Cash, Card), offline transaction mode with cloud synchronization, digital/printed receipt generation, and real-time inventory syncing. |
+| **7\. Document & Compliance** | Document versioning and storage, OCR (Optical Character Recognition) for KYC/contracts, health/safety inspection checklists, license/permit renewal tracking, and violation logging. |
+| **8\. Analytics & Reporting** | Real-time dashboards, custom report builder, revenue forecasting, predictive risk analysis, and role-specific KPIs. |
+| **9\. Support & Ticketing** | Ticket CRUD (Create, Read, Update, Delete) operations, priority workflows, and AI-assisted summary of long interaction threads. |
+| **10\. IoT & Disaster Management** | CCTV/device health monitoring, automated disaster risk assessment, incident reporting, and emergency recovery/notification protocols. |
+
+### **Granular Module-Wise Feature Analysis**
+
+Based on the system documentation, here is the breakdown of features by module.
+
+#### **1\. User Management & Authentication**
+
+* **Hierarchical RBAC**: Manages 8 distinct roles (Super Admin to Customers).  
+* **Onboarding**: 4 unique registration workflows tailored to role types.  
+* **KYC & Compliance**: NIN (National ID) validation and document storage.  
+* **Security**: TOTP 2FA, JWT/OAuth integration, and session management.  
+* **Audit**: Complete activity tracking and log management.
+
+#### **2\. Market & Shop Management**
+
+* **Geo-Hierarchy**: Region → District → City → Market.  
+* **Facility Registry**: Unified models for stalls, shops, abattoirs, and warehouses.  
+* **Floor Mapping**: Visual categorization by levels and sections.  
+* **Occupancy Tracking**: Real-time management of shop rental agreements and status.
+
+#### **3\. Revenue Management**
+
+* **Automated Billing**: Recurring invoicing for shop rent and service charges.  
+* **Tax/VAT Engine**: Configurable rates for automated VAT computation on sales/rent.  
+* **Delinquency Guardian**: Automated notices (warning, official, final) and facility lockdown.  
+* **Payment Integration**: Multi-channel processing (MTN Mobile Money, Airtel, Bank, POS).  
+* **Reconciliation**: Automated matching of digital payments to ledger entries.
+
+#### **4\. Gate Control & QR Token System**
+
+* **Vehicle Logging**: Entry/exit tracking for various vehicle types (purchase, delivery, visitor).  
+* **Tokenization**: QR code generation for entry authorization and VAT/stock validation.  
+* **Integration**: CCTV sync and automated gate processing workflows.  
+* **Validation**: Real-time scanning and anti-tampering verification.
+
+#### **5\. Inventory & Stock Management**
+
+* **Global Catalog**: Centralized product management across all market hierarchies.  
+* **Movement Tracking**: Audit trails for stock-in (purchases) and stock-out (deliveries).  
+* **Barcode/RFID**: Automated product identification and assignment.  
+* **Stock Integrity**: Management of damaged, lost, or expired products.
+
+#### **6\. POS & Sales Management**
+
+* **Transaction Processing**: Barcode-scanned sales with real-time inventory sync.  
+* **Offline Mode**: Cloud-sync capabilities for low-connectivity environments.  
+* **Invoice/Receipts**: Automated generation of digital/printed receipts.  
+* **Loyalty**: Customer management and loyalty tracking.
+
+#### **7\. Document & Compliance Management**
+
+* **DMS**: Multi-format support (PDF, DOC, Images) with OCR and versioning.  
+* **Compliance Inspections**: Digital health, safety, and structural inspection checklists.  
+* **License/Permit Tracking**: Expiration reminders and renewal workflows.  
+* **Violation Management**: Investigation tools for public health and safety breaches.
+
+#### **8\. Analytics & Reporting Engine**
+
+* **Dashboards**: Role-specific, real-time visualization of KPIs.  
+* **Custom Reporting**: Drag-and-drop report builder for financial and operational data.  
+* **Predictive Insights**: Revenue forecasting and risk prediction models.  
+* **Export**: Multi-format data handling (CSV, PDF, Excel).
+
+#### **9\. IoT & Disaster Management**
+
+* **Risk Assessment**: Automated loss calculation and safety scoring (fire, flood, health).  
+* **Emergency Response**: Mass notification systems and recovery protocols.  
+* **CCTV/Device Management**: Real-time streaming (WebRTC) and motion detection alerts.
+
+The **Market Management Information System (MMIS)** for Uganda Market Master is a comprehensive, multi-tenant digital platform. Below is the technical breakdown of the delinquency escalation process, followed by a granular module-by-module feature analysis.
+
+### **Delinquency Escalation Process Flow**
+
+The delinquency escalation is an automated process managed by the **Revenue Management Module**. It ensures transparent, auditable compliance with rental and tax agreements.
+
+graph TD  
+    A\[Rent Due Date\] \--\> B{Payment Status Check}  
+    B \-- Paid \--\> C\[Payment Verified & Recorded\]  
+    B \-- Not Paid \--\> D\[Grace Period 5 Days\]  
+    D \--\> E\[Day 6: Automated Warning Notice\]  
+    E \--\> F\[Day 30: First Official Notice\]  
+    F \--\> G\[Day 60: Final Official Notice\]  
+    G \--\> H\[Day 90: Lockdown & Eviction Notice\]  
+    H \--\> I\[Market Lockdown: Occupancy Status Set to LOCKED\]  
+    I \--\> J\[Vendor Contract Suspended & Stall Vacated\]
+
+For stakeholders, the following aspects are critical for decision-making and system performance:
+
+* **Tenant isolation:** The system uses a multi-tenant architecture to support diverse markets and cities.  
+* **Delinquency automation:** The integration of automated rental lockdowns is a key differentiator for local government revenue collection.  
+* **Interoperability:** The focus on adhering to the 2024 Ugandan digital health and data protection guidelines is essential for national scalability.
+
+### **Things missing**
+
+A buyer or lead architect would likely require the following information, which is not currently fully detailed:
+
+* **Hardware requirements:** Specific standards for physical QR scanners and CCTV hardware integration.  
+* **Real-time payment API:** Definitive documentation on the Flutterwave webhook integration for live transaction reconciliation.  
+* **Deployment SLAs:** Service-level agreement expectations for system uptime in low-connectivity areas.
+
+### **Market management information system (MMIS) features**
+
+The MMIS is designed as a modular, microservices-based platform. Below is a breakdown of its features categorized by module.
+
+| Module | Key features | Status |
+| :---- | :---- | :---- |
+| **User management** | Multi-level RBAC, TOTP 2FA, session management, audit logs, and invitation workflows. | Advanced |
+| **Market & facility** | Market geo-hierarchy (city to market), unified facility model (shops/stalls), and occupancy tracking. | Strong |
+| **Revenue management** | Rent contract management, automated billing, VAT/tax collection, and delinquency escalation. | Medium |
+| **Inventory & stock** | Product catalog, supplier network, stock movements, and purchase orders. | Good |
+| **Gate & token system** | QR code generation and validation for gate entry/exit and vehicle tracking. | Good |
+| **POS & payments** | Multi-method payments (mobile money/cash) and invoice generation. | Partial |
+| **Document management** | Document versioning, KYC storage, and compliance documentation. | Medium |
+| **Support & ticketing** | Ticket CRUD operations, priority workflows, and AI-assisted thread summaries. | Good |
+| **Compliance & health** | Health inspections, license tracking, and safety violation logging. | Medium |
+| **Analytics & AI** | Role-based dashboards, revenue KPIs, and predictive insights (planned/emerging). | Emerging |
+| **Disaster & IoT** | Risk assessment, incident management, and CCTV/device integration (planned). | Planned |
+
+# Tab 3
+
+The Uganda Market Master Market Management Information System (MMIS) is designed as a centralized, multi-tenant digital ecosystem to modernize market operations and streamline local government revenue collection. Below is the detailed feature list and user role specification based on the system architecture.
+
+| Module | Granular Features |
+| :---- | :---- |
+| **1\. User Management & Authentication** | RBAC (Role-Based Access Control) with hierarchical permissions, TOTP 2FA, session tracking, device management, invite-based user onboarding, KYC (Know Your Customer) document verification, audit logging, and bulk user operations. |
+| **2\. Market & Shop Management** | Geo-hierarchy (Region → District → City → Market), unified facility registry (shop/stall/abattoir/warehouse), visual floor plan mapping, occupancy/vacancy tracking, rental contract management, and facility maintenance scheduling. |
+| **3\. Revenue Management** | Automated recurring billing (rent/maintenance), VAT/tax computation, delinquency escalation workflow (automated notices: warning → lockdown), multi-gateway payment integration (Mobile Money, bank, POS), and financial reconciliation. |
+| **4\. Inventory & Stock Tracking** | Centralized product catalog, purchase/delivery entry tracking, stock movement history, batch tracking, supplier bid management, and inventory valuation reporting. |
+| **5\. Gate & Token System** | Vehicle entry/exit logging, license plate recognition, QR token generation/validation, CCTV integration, traffic analytics, and automated fee processing. |
+| **6\. POS & Payment Integration** | Multi-method payments (MTN Momo, Airtel, Cash, Card), offline transaction mode with cloud synchronization, digital/printed receipt generation, and real-time inventory syncing. |
+| **7\. Document & Compliance** | Document versioning and storage, OCR (Optical Character Recognition) for KYC/contracts, health/safety inspection checklists, license/permit renewal tracking, and violation logging. |
+| **8\. Analytics & Reporting** | Real-time dashboards, custom report builder, revenue forecasting, predictive risk analysis, and role-specific KPIs. |
+| **9\. Support & Ticketing** | Ticket CRUD (Create, Read, Update, Delete) operations, priority workflows, and AI-assisted summary of long interaction threads. |
+| **10\. IoT & Disaster Management** | CCTV/device health monitoring, automated disaster risk assessment, incident reporting, and emergency recovery/notification protocols. |
+
+### **User Role Specifications (RBAC Structure)**
+
+The MMIS uses an 8-level hierarchical structure to ensure operational security and precise task segregation.
+
+#### **I. Administrative Levels (Levels 1–5)**
+
+* **Super Admin (Level 1):** Full system-wide governance, market configuration, and cross-role user management.  
+* **National Admin (Level 2):** High-level oversight, typically representing central government bodies (like URA \- Uganda Revenue Authority).  
+* **District/City/Parish Admin (Level 3):** Regional management focused on coordination across multiple markets within a specific jurisdiction.  
+* **Market Master (Level 4):** Primary operational role responsible for managing daily market activities, shop allocation, and vendor services for a specific location.  
+* **Pseudo Market Admins (Level 5):** Specialized operational staff roles:  
+  * **Revenue Collector:** Manages payment processing and reports.  
+  * **Health Inspector:** Conducts sanitation audits and safety compliance checks.  
+  * **Security Admin:** Oversees CCTV monitoring and incident response.  
+  * **Gate/Stock Counter:** Specialized staff for vehicle entry logging, VAT token generation, and stock verification.
+
+#### **II. Market Stakeholders (Levels 6–7)**
+
+* **Market Members (Level 6):** Vendors and shop owners who manage rental agreements, product sales, and tax payments.  
+* **Suppliers (Level 7):** Product providers who bid on requisitions, manage deliveries, and access the vendor network.
+
+#### **III. General Users (Level 8\)**
+
+* **Customers:** End consumers accessing the market.  
+* **Guest Users:** Potential applicants or public users browsing market listings.
+
+### **Administrative Levels (User Roles)**
+
+To clarify the hierarchy mentioned in the PDF:
+
+1. **Administrative Levels:** Super Admin (L1), National Admin (L2), District/City/Parish Admin (L3), Market Master (L4), Pseudo Market Admins (L5) (Revenue, Health, Security, Gate, Stock, VAT counters).  
+2. **Market Stakeholders:** Market Members/Vendors (L6), Suppliers (L7).  
+3. **General Users:** Customers (L8), Guest Users.
+
+| \# | Module | Granular Features |
+| :---- | :---- | :---- |
+| **1** | **User Management** | RBAC, TOTP 2FA, session tracking, device management, invite/onboarding workflows, KYC, audit logs, bulk operations, password enforcement. |
+| **2** | **Market & Shop** | Market/facility registry, geo-hierarchy (City→Market), visual floor mapping, shop allocation, vacancy tracking, rent billing, rate management. |
+| **3** | **Notification** | Multi-channel (Email/SMS/Push), template engine, dynamic variables, delivery tracking, priority scheduling, quiet hours, cross-platform sync. |
+| **4** | **Document Management** | Multi-format support, version control, OCR text extraction, full-text search, watermarking, compression, retention policies, sharing/collaboration. |
+| **5** | **QR & Token Engine** | Dynamic QR generation, real-time validation, batch creation, scan analytics, anti-tampering, branding templates, token expiration, blacklisting. |
+| **6** | **Gate & Logistics** | Vehicle entry/exit, license plate recognition, token validation, CCTV sync, traffic analytics, blacklist mgmt, emergency protocols, driver profiling. |
+| **7** | **Revenue Management** | Automated billing, VAT/Tax calculation engine, invoice/receipt generation, payment reconciliation, revenue reporting, refund processing, payment plans. |
+| **8** | **Inventory & Stock** | Real-time tracking, supplier management, barcode/RFID integration, stock alerts, valuation, batch tracking, purchase order mgmt, reconciliation. |
+| **9** | **POS System** | Multi-payment (Cash/Mobile/Card), offline cloud-sync, receipt generation, inventory sync, loyalty programs, tax computation, discount mgmt. |
+| **10** | **Payment Gateway** | Unified processing, multi-gateway support, transaction monitoring, reconciliation, webhooks, fee calculation, settlement tracking, gateway health checks. |
+| **11** | **(Supporting)** | *This slot in documentation covers supporting/extensible features like Search, Data Recovery, and Admin Panels.* |
+| **12** | **IoT & CCTV** | Device mgmt, alert generation, video storage, maintenance scheduling, live streaming (WebRTC), motion detection, face/object recognition. |
+| **13** | **Analytics & Reporting** | Real-time dashboards, custom report builder, data visualization, predictive analytics, auto-reporting, KPI tracking, performance monitoring. |
+
+# Tab 4
+
+### **1\. Delinquency Escalation & Lockdown Process Flow**
+
+sequenceDiagram  
+    autonumber  
+    participant Revenue Guardian  
+    participant Invoice/Revenue DB  
+    participant Notification Service  
+    participant Facility/Market DB  
+    participant Gate Control
+
+    Note over Revenue Guardian, Invoice/Revenue DB: Scheduled Job Runs Daily  
+    Revenue Guardian-\>\>Invoice/Revenue DB: Fetch all overdue invoices  
+    activate Invoice/Revenue DB  
+    Invoice/Revenue DB--\>\>Revenue Guardian: Overdue records list  
+    deactivate Invoice/Revenue DB
+
+    loop For each delinquent vendor facility  
+        alt is Overdue by \> Grace Period (e.g., 5 days)  
+            Revenue Guardian-\>\>Notification Service: Trigger standard 'Overdue Warning' (Email/SMS)  
+        else is Overdue by \> First Notice Threshold (e.g., 30 days)  
+            Revenue Guardian-\>\>Notification Service: Trigger 'First Official Notice'  
+        else is Overdue by \> Final Notice Threshold (e.g., 60 days)  
+            Revenue Guardian-\>\>Notification Service: Trigger 'Final Official Notice'  
+        else is Overdue by \> Lockdown Threshold (e.g., 90 days)  
+            Revenue Guardian-\>\>Facility/Market DB: Set occupancy status to 'LOCKED'  
+            Revenue Guardian-\>\>Gate Control: Block all QR token validations for facility  
+            Revenue Guardian-\>\>Notification Service: Trigger 'Eviction/Lockdown Notice'  
+        end  
+    end
+
+### **2\. API Gateway Specification for Payment Integration**
+
+This specification details the standardized endpoint structure for the MMIS API Gateway (`apps/api-gateway`). It is designed to handle unified processing across multiple payment providers (e.g., Flutterwave, MTN Mobile Money) and reconcile them with the backend billing services (`apps/api-gateway`, `apps/payment-gateway`, `services/revenue`).
+
+#### **A. Architecture and Data Flows**
+
+* **API Gateway:** Receives client requests. Routes them to the appropriate backend microservice based on endpoint prefix and payload.  
+* **Payment Gateway Service:** Contains the logic to interact with specific third-party provider APIs (e.g., Flutterwave).  
+* **Revenue Service:** Manages billing, invoicing, and delinquency status.
+
+The standard flow follows a secure, webhook-based pattern. Clients initiate a standard HTTP POST request. The gateway responds, and reconciliation occurs asynchronously when the payment provider triggers a secure, signed webhook.
+
+| Feature | Technical implementation |
+| :---- | :---- |
+| **Authentication** | Bearer JWT (role: SUPER\_ADMIN, MARKET\_MASTER, REVENUE\_COLLECTOR, VENDOR) |
+| **Gateway standard** | RESTful JSON, standard HTTP error codes |
+| **Microservice communication** | Internal RESTful API or standard message queue (optional for scale) |
+
+#### **B. Granular Feature List by Endpoint**
+
+This list details the capabilities exposed through the standardized API gateway for payment processing.
+
+##### **`POST /v1/gateway/initialize-payment`**
+
+* **Role:** `MARKET_MASTER`, `REVENUE_COLLECTOR`, `VENDOR`  
+* **Granular features:**  
+  * Initiate a standard payment request (e.g., for rent or gate fee).  
+  * Standardize input across different payment methods (e.g., `MTN_MOMO` vs `CARD`).  
+  * Securely generates a unique, standard gateway transaction reference.  
+  * Retrieves the provider-specific checkout URL.
+
+##### **`POST /v1/gateway/webhooks/flutterwave`**
+
+* **Role:** Public (Standard `IPN` / Signature verified)  
+* **Granular features:**  
+  * Receive standard payment completion status updates (IPN).  
+  * Securely verifies standard webhook signatures (e.g., standard Flutterwave verification algorithm).  
+  * Standardizes asynchronous reconciliation workflow with the revenue/billing ledger.  
+  * Triggers automated workflows (e.g., delinquency guardian de-escalation).
+
+##### **`GET /v1/gateway/status/{standard_tx_ref}`**
+
+* **Role:** `MARKET_MASTER`, `REVENUE_COLLECTOR`, `VENDOR`  
+* **Granular features:**  
+  * Retrieve real-time transaction status (e.g., `SUCCESSFUL`, `PENDING`, `FAILED`).  
+  * Retrieve standard audit logs for the transaction life cycle.  
+  * Provide a standardized view of complex payment results.
+
+##### **`POST /v1/gateway/check-gate-token`**
+
+* **Role:** `GATE_COUNTER`, `SECURITY_ADMIN`  
+* **Granular features:**  
+  * Validate entrance/exit tokens (standard QR tokens).  
+  * Real-time check against delinquency lockdown status.  
+  * Update standard gate logistics audit logs.
+
+
+--- END OF System_Resources\UGANDA MARKET MASTER - MARKET MANAGEMENT INFORMATION SYSTEM (MMIS).md ---
+--- START OF System_Resources\COMPONENT ARCHITECTURE OVERVIEW.pdf ---
+🏗  COMPONENT ARCHITECTURE OVERVIEW
+System Component Hierarchy
+Market Master MMIS
+├──  Frontend Layer (Next.js + React)
+├──  Backend Layer (Nest.js Microservices)
+├──  Shared Components Layer
+├──  Infrastructure Layer
+└──  External Services Layer
+📱  FRONTEND COMPONENTS LIST
+1. Core Layout Components
+// Layout Structure
+AppLayout
+├──  DashboardLayout
+├──  AuthLayout
+├──  AdminLayout
+├──  MarketAdminLayout
+├──  GateOperatorLayout
+└──  VendorLayout
+// Navigation
+NavigationBar
+├──  UserMenu
+├──  NotificationBell
+├──  SearchBar
+└──  QuickActions
+Sidebar
+├──  ModuleNavigation
+├──  RoleBasedMenu
+├──  CollapsibleSections
+└──  QuickAccess
+Breadcrumb
+Footer
+2. Authentication Components
+// Auth Flow
+AuthProvider
+LoginForm
+├──  EmailInput
+├──  PasswordInput
+├──  TOTPInput
+└──  SubmitButton
+RegisterForm
+ForgotPasswordForm
+TOTPSetup
+├──  QRCodeDisplay
+├──  BackupCodes
+└──  VerificationInput
+SessionManager
+AuthGuard
+RoleGuard
+3. Dashboard Components
+// Dashboard Structure
+Dashboard
+├──  StatsOverview
+│    ├──  RevenueCard
+│    ├──  InventoryCard
+│    ├──  GateActivityCard
+│    └──  ComplianceCard
+├──  ActivityFeed
+├──  QuickActions
+└──  Charts
+     ├──  RevenueChart
+     ├──  InventoryTrends
+     ├──  GateTraffic
+     └──  ComplianceScore
+// Role-specific Dashboards
+SuperAdminDashboard
+MarketAdminDashboard
+GateOperatorDashboard
+VendorDashboard
+RevenueCollectorDashboard
+4. User Management Components
+// User Management
+UserManagement
+├──  UserTable
+├──  UserForm
+│    ├──  BasicInfoSection
+│    ├──  RoleAssignment
+│    ├──  MarketAssignment
+│    └──  PermissionsEditor
+├──  BulkUserImport
+├──  UserProfile
+└──  UserActivityLog
+// Role Management
+RoleManager
+├──  RoleList
+├──  RoleForm
+├──  PermissionMatrix
+└──  HierarchyViewer
+5. Market Management Components
+// Market Overview
+MarketManager
+├──  MarketList
+├──  MarketForm
+│    ├──  BasicInfo
+│    ├──  LocationMap
+│    ├──  Configuration
+│    └──  AdminAssignment
+├──  MarketDashboard
+└──  MarketAnalytics
+// Shop Management
+ShopManager
+├──  FloorPlanView
+│    ├──  ShopGrid
+│    ├──  ShopCard
+│    └──  AllocationVisualizer
+├──  ShopForm
+├──  RentalManager
+│    ├──  RentCalculator
+│    ├──  InvoiceGenerator
+│    └──  PaymentTracker
+└──  VacancyTracker
+// Facility Management
+FacilityManager
+├──  FacilityMap
+├──  MaintenanceScheduler
+└──  FacilityStatus
+6. Gate Management Components
+// Gate Operations
+GateDashboard
+├──  RealTimeMonitor
+├──  TrafficAnalytics
+└──  QuickActions
+// Entry Processing
+EntryGate
+├──  VehicleScanner
+├──  CustomerLookup
+├──  InstantRegistration
+└──  TokenGenerator
+// Exit Processing
+ExitGate
+├──  TokenValidator
+├──  StockVerification
+└──  PaymentCheck
+// Vehicle Management
+VehicleRegistry
+├──  VehicleForm
+├──  BlacklistManager
+└──  VehicleHistory
+7. Inventory Management Components
+// Product Catalog
+ProductManager
+├──  ProductTable
+├──  ProductForm
+│    ├──  BasicInfo
+│    ├──  PricingSection
+│    ├──  VATConfiguration
+│    └──  ImageUpload
+├──  CategoryManager
+└──  BulkOperations
+// Stock Management
+InventoryDashboard
+├──  StockLevels
+├──  LowStockAlerts
+├──  StockMovements
+└──  ValuationView
+// Stock Entry Processing
+StockEntry
+├──  PurchaseEntry
+├──  DeliveryEntry
+├──  QRScanner
+└──  VATCalculator
+// Supplier Management
+SupplierPortal
+├──  SupplierDirectory
+├──  PerformanceMetrics
+└──  OrderManagement
+8. Revenue Management Components
+// Billing & Invoicing
+InvoiceManager
+├──  InvoiceList
+├──  InvoiceForm
+├──  TemplateEditor
+└──  BulkInvoicing
+// Payment Processing
+PaymentProcessor
+├──  PaymentForm
+├──  GatewaySelector
+├──  ReceiptGenerator
+└──  ReconciliationView
+// Tax Management
+VATManager
+├──  TaxCalculator
+├──  RateConfiguration
+└──  ComplianceReports
+// Financial Reports
+FinancialDashboard
+├──  RevenueAnalytics
+├──  ExpenseTracker
+└──  ProfitabilityView
+9. POS System Components
+// POS Interface
+POSInterface
+├──  ProductScanner
+├──  CartManager
+├──  PaymentOptions
+└──  ReceiptPrinter
+// Customer Management
+CustomerManager
+├──  CustomerDirectory
+├──  LoyaltyProgram
+└──  PurchaseHistory
+// Sales Analytics
+SalesDashboard
+├──  RealTimeSales
+├──  TopProducts
+└──  CustomerInsights
+10. Notification System Components
+// Notification Center
+NotificationCenter
+├──  Inbox
+├──  MessageTemplates
+├──  DeliveryStatus
+└──  PreferenceManager
+// Alert System
+AlertManager
+├──  AlertRules
+├──  EscalationMatrix
+└──  AlertHistory
+11. Document Management Components
+// Document Manager
+DocumentExplorer
+├──  FileBrowser
+├──  UploadManager
+├──  VersionHistory
+└──  AccessControl
+// Document Viewer
+DocumentViewer
+├──  PDFRenderer
+├──  ImageGallery
+└──  OCRResults
+12. IoT & CCTV Components
+// CCTV Dashboard
+CCTVMonitor
+├──  LiveFeeds
+├──  CameraControls
+├──  RecordingManager
+└──  MotionAlerts
+// Device Management
+DeviceManager
+├──  DeviceStatus
+├──  ConfigurationPanel
+└──  MaintenanceLogs
+13. Analytics & Reporting Components
+// Report Builder
+ReportDesigner
+├──  DataSourceSelector
+├──  VisualizationPicker
+├──  FilterBuilder
+└──  LayoutEditor
+// Dashboard Builder
+DashboardDesigner
+├──  WidgetLibrary
+├──  LayoutManager
+└──  DataConnectors
+// Data Visualization
+Charts
+├──  BarChart
+├──  LineChart
+├──  PieChart
+├──  HeatMap
+└──  GeoMap
+14. Compliance & Risk Management Components
+// Compliance Dashboard
+ComplianceManager
+├──  InspectionScheduler
+├──  ViolationTracker
+└──  ScoreCard
+// Risk Assessment
+RiskManager
+├──  RiskMatrix
+├──  MitigationPlanner
+└──  IncidentReports
+// Disaster Management
+DisasterResponse
+├──  IncidentReporter
+├──  LossCalculator
+└──  CompensationProcessor
+🔧  BACKEND COMPONENTS LIST
+1. Core Microservices
+// Authentication Service
+AuthService
+├──  JWTStrategy
+├──  TOTPManager
+├──  SessionService
+└──  PasswordManager
+// User Management Service
+UserService
+├──  UserRepository
+├──  RoleManager
+├──  PermissionService
+└──  AuditLogger
+// Market Service
+MarketService
+├──  MarketRepository
+├──  ShopManager
+├──  RentalService
+└──  FacilityService
+// Gate Service
+GateService
+├──  TokenGenerator
+├──  VehicleProcessor
+├──  EntryValidator
+└──  TrafficAnalytics
+// Inventory Service
+InventoryService
+├──  ProductCatalog
+├──  StockManager
+├──  SupplierPortal
+└──  MovementTracker
+// Revenue Service
+RevenueService
+├──  BillingEngine
+├──  TaxCalculator
+├──  PaymentProcessor
+└──  ReconciliationService
+// Notification Service
+NotificationService
+├──  EmailEngine
+├──  SMSEngine
+├──  PushNotifier
+└──  TemplateManager
+// Document Service
+DocumentService
+├──  FileStorage
+├──  AccessControl
+├──  OCRProcessor
+└──  VersionManager
+// IoT Service
+IoTService
+├──  DeviceManager
+├──  StreamProcessor
+├──  AlertEngine
+└──  VideoStorage
+// Analytics Service
+AnalyticsService
+├──  DataCollector
+├──  ReportGenerator
+├──  DashboardEngine
+└──  PredictiveAnalytics
+🎯  USE CASE DETAILED BREAKDOWN
+1. Complete User Registration Flow
+UseCase: UC-USER-002-CREATE
+Description: System Administrator creates new user account
+Components:
+UserForm (Frontend)
+UserService (Backend)
+RoleService (Backend)
+NotificationService (Backend)
+Entities:
+users (CREATE)
+user_roles (CREATE)
+roles (READ)
+permissions (READ)
+notifications (CREATE)
+Actions:
+1. Admin opens UserForm component
+2. System validates admin permissions (RBAC check)
+3. Admin fills user details and assigns role
+4. System validates email uniqueness
+5. System generates temporary password
+6. System creates user record
+7. System assigns role to user
+8. System sends welcome email with credentials
+9. System logs audit trail
+API Flow:
+  POST /api/users → UserService.create()
+  GET /api/roles → RoleService.findAll()
+  POST /api/notifications → NotificationService.sendWelcome()
+Business Rules:
+Email must be unique system-wide
+Password must meet complexity requirements
+Role assignment requires appropriate permissions
+Temporary password expires in 24 hours
+2. Complete Gate Entry Processing Flow
+UseCase: UC-GATE-001-ENTRY
+Description: Process vehicle entry into market
+Components:
+EntryGate (Frontend)
+GateService (Backend)
+TokenService (Backend)
+QRService (Backend)
+VehicleService (Backend)
+Entities:
+gate_entries (CREATE)
+gate_tokens (CREATE)
+qr_codes (CREATE)
+vehicle_registrations (READ/CREATE)
+audit_logs (CREATE)
+Actions:
+1. Gate operator scans vehicle/license plate
+2. System checks vehicle against blacklist
+3. System validates driver information
+4. System generates unique entry token
+5. System creates QR code for token
+6. System records gate entry transaction
+7. System updates real-time traffic analytics
+8. System notifies stock entry counters
+API Flow:
+  POST /api/gates/entry → GateService.processEntry()
+  POST /api/tokens → TokenService.generate()
+  POST /api/qr-codes → QRService.generate()
+  GET /api/vehicles/check → VehicleService.checkBlacklist()
+Business Rules:
+Blacklisted vehicles are automatically rejected
+Token expires after 4 hours
+Multiple entries for same vehicle require supervisor approval
+Emergency vehicles get priority processing
+3. Complete Stock Purchase Flow
+UseCase: UC-STOCK-001-PURCHASE
+Description: Process stock purchase entry with VAT calculation
+Components:
+PurchaseEntry (Frontend)
+StockService (Backend)
+InventoryService (Backend)
+VATService (Backend)
+AnalyticsService (Backend)
+Entities:
+stock_movements (CREATE)
+inventory (UPDATE)
+vat_entries (CREATE)
+products (READ)
+analytics_cache (UPDATE)
+Actions:
+1. Stock operator scans entry token
+2. System validates token and retrieves entry details
+3. Operator scans/selects products and quantities
+4. System calculates total value and VAT
+5. System updates inventory levels
+6. System records stock movement
+7. System generates VAT payment token
+8. System updates sales analytics
+9. System checks for low stock alerts
+API Flow:
+  POST /api/stock/purchase → StockService.processPurchase()
+  PUT /api/inventory → InventoryService.updateStock()
+  POST /api/tax/calculate → VATService.calculate()
+  POST /api/analytics/update → AnalyticsService.updateStockMetrics()
+Business Rules:
+VAT rates vary by product category
+Stock levels cannot go below zero
+Bulk purchases may require manager approval
+Products near expiry get priority in FIFO
+Validation Rules by Module
+User Management:
+Email must be unique across all markets
+Password must be at least 8 characters with special characters
+Role assignments must follow hierarchy rules
+Users cannot modify their own permissions
+Market Operations:
+Shop allocation requires available vacancy
+Rent calculations consider shop size and location
+Market capacity cannot exceed physical limits
+Operating hours must be within municipal regulations
+Gate Management:
+Vehicles on blacklist are automatically denied entry
+Token validity is time-bound (4 hours standard)
+Emergency vehicles have priority access
+Multiple entries require supervisor approval
+Inventory Control:
+Stock levels cannot go below zero
+VAT rates are product-category specific
+Expiry dates must be future-dated
+Bulk purchases trigger approval workflows
+Financial Operations:
+Payments must match invoice amounts exactly
+VAT calculations follow Uganda Revenue Authority rules
+Refunds require manager approval
+Daily reconciliation is mandatory
+Layer 1: Client Layer (Presentation)
+Components:
+Web Portal (Next.js): Admin, Vendor, Public portals
+Mobile App (React Native): Field operations, Vendor app
+Admin Dashboard: Super admin and market administration
+Vendor Portal: Shop owners and market members
+Supplier Portal: External suppliers and partners
+Public Portal: Customer-facing information
+Technologies: React, Next.js, React Native, Tailwind CSS, shadcn/ui
+Layer 2: Edge Layer (Security & Routing)
+Components:
+CDN: Cloudflare/CloudFront for static assets
+WAF: Web Application Firewall for security
+API Gateway: Kong for request routing and composition
+Load Balancer: Nginx for traffic distribution
+Rate Limiting: Request throttling and protection
+DDoS Protection: Distributed denial-of-service mitigation
+Technologies: Cloudflare, Kong, Nginx, Redis Rate Limiting
+Layer 3: Application Layer (Microservices)
+Core Services:
+Authentication Service: JWT, OAuth, TOTP management
+User Management Service: User profiles, roles, permissions
+Market Management Service: Market and shop operations
+Notification Service: Multi-channel messaging
+Financial Services:
+Revenue Service: Billing, invoicing, financial tracking
+POS Service: Point of sale transactions
+Payment Service: Payment gateway integrations
+Invoice Service: Invoice generation and management
+Operations Services:
+Gate Management Service: Entry/exit control and logistics
+Inventory Service: Stock tracking and management
+QR Code Service: Token generation and validation
+Document Service: File upload/download and management
+Compliance Services:
+Compliance Service: Regulatory compliance tracking
+Risk Management Service: Disaster and risk assessment
+Health & Safety Service: Public health compliance
+IoT & Monitoring Services:
+IoT Management Service: Device management and control
+CCTV Stream Service: Live video streaming and recording
+Analytics Service: Business intelligence and reporting
+Technologies: Nest.js, Node.js, TypeScript, Redis, Bull Queue
+Layer 4: Business Logic Layer (Domain)
+Domain Models:
+User Domain: Authentication, authorization, profiles
+Market Domain: Market operations, shop management
+Financial Domain: Revenue, payments, accounting
+Inventory Domain: Stock management, supply chain
+Compliance Domain: Regulations, inspections, safety
+Risk Domain: Disaster management, emergency response
+Patterns: Domain-Driven Design, CQRS, Event Sourcing
+Layer 5: Data Access Layer (Persistence)
+Data Stores:
+PostgreSQL: Primary relational data (users, markets, transactions)
+Redis: Caching, sessions, message queue
+MongoDB: Document storage and metadata
+TimescaleDB: Time-series data (IoT, CCTV, analytics)
+Elasticsearch: Search and analytics engine
+S3/MinIO: File and object storage
+Technologies: Prisma ORM, Redis, Mongoose, AWS S3
+Layer 6: External Services Layer (Integrations)
+Integrations:
+Payment Gateways: MTN Mobile Money, Airtel Money, Banks
+SMS/Email Providers: Twilio, SendGrid, African providers
+Government APIs: NIN verification, Tax authority, Regulations
+IoT Devices: CCTV cameras, sensors, access control
+Banking APIs: Bank transfers, account verification
+Maps & Location: Google Maps, geocoding, routing
+Protocols: REST APIs, Webhooks, WebRTC, MQTT
+Layer 7: Infrastructure Layer
+Platform:
+Containerization: Docker and Kubernetes orchestration
+Monitoring: Prometheus metrics, Grafana dashboards
+Logging: ELK Stack for centralized logging
+CI/CD: GitHub Actions for automated deployment
+Service Mesh: Istio for service-to-service communication
+Secret Management: HashiCorp Vault for credentials
+Technologies: Kubernetes, Docker, GitHub Actions, Istio, Vault
+Request Flow
+Client Request → CDN → WAF → API Gateway → Load Balancer → Microservice → Domain
+Logic → Data Store
+Response Flow
+Data Store → Domain Logic → Microservice → Load Balancer → API Gateway → CDN → Client
+
+--- END OF System_Resources\COMPONENT ARCHITECTURE OVERVIEW.pdf ---
+--- START OF System_Resources\Market level seeding_implementation_plan.md ---
+# Setup Supplier Bug Fixes & Market Level Strategy
+
+This implementation plan addresses the schema mismatch bugs in supplier onboarding, outlines standardized market levels, details the reverse-parsing strategy for existing seeded vendors, and includes Postman collection synchronization.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Market Level Mapping for Seeded Vendors (Kabale Market)**
+> I analyzed the `Kabale Central Market FTS.xlsx` file. The `fc_no` (Facility Number) column contains prefixes like: `B`, `A`, `AX`, `NO`, `ST`, `CH`, `PT`, `DF`, `LOCK`. These represent physical Blocks/Types rather than traditional floors (e.g., Block B, Annex, Chicken House, Lockups). 
+> 
+> Currently, the seeding script (`prisma/seeds/06_kabale_shops.ts`) entirely ignores `fc_no` and hardcodes `shopNumber` as `SHOP-{id}`. 
+> 
+> **Proposed Fix**: We will update the seeding script to use `fc_no` as the `shopNumber`. We will dynamically create Market Levels based on these prefixes (e.g., Level `Block B` for prefix `B`). During seeding, we will parse the `fc_no` (e.g., `B1.078`), extract the prefix (`B`), and assign the shop to the corresponding Level ID. 
+> Do you approve this dynamic mapping strategy for existing vendors?
+
+> [!NOTE]
+> **Supplier Status Options**
+> You asked what the other statuses for the Supplier `status` field are. The standard MMIS lifecycle statuses for Suppliers (and similar entities) are:
+> - `PENDING`: Newly registered, awaiting verification.
+> - `ACTIVE`: Approved and actively trading/supplying.
+> - `SUSPENDED`: Temporarily restricted (e.g., due to non-compliance).
+> - `INACTIVE`: Permanently closed or retired.
+> - `REJECTED`: Application denied during onboarding.
+
+---
+
+## Proposed Changes
+
+### Phase 1: Fix Critical Supplier Onboarding Bugs
+
+Based on your instructions, we will align the backend by updating both the Prisma Schema and the minimal necessary lines in the controller.
+
+#### [MODIFY] prisma/schema.prisma
+1. **Enum Addition**: Add `ORGANIZATION` to the `StakeholderType` enum to support the controller's logic.
+2. **Status Field**: Add `status String @default("ACTIVE") @db.VarChar(50)` to the `Supplier` model.
+
+*Note: Following these changes, we will run `npx prisma migrate dev --name add_organization_and_supplier_status`.*
+
+#### [MODIFY] src/controllers/vendor.onboarding.controller.js
+1. **Property Normalization**: In the `setupSupplier` function, change the mapping inside `tx.supplier.upsert` from `companyName: businessName` to `businessName: businessName`. This is the most minimal and direct fix to align with the existing schema definition.
+
+---
+
+### Phase 2: Documentation, Collection Sync & Schema Cross-Matching
+
+Ensure all frontend specifications exactly match the hardened backend schema. We will perform comprehensive testing and consistency checks across all three layers.
+
+#### [MODIFY] Data/API_ENHANCEMENT_GUIDE.md
+Update the guide to explicitly document:
+1. The resolution of the `taxIdNumber` vs `taxId` naming (frontend sends `taxIdNumber`, backend accepts it).
+2. The `shopID` string construction rule for new vendors (`[Market Level Prefix]-[Shop No]`).
+
+#### [MODIFY] Data/Market Master Api.postman_collection.json
+1. Update the `Setup Supplier Profile` request to enforce `multipart/form-data`.
+2. Add a query param example or body attribute for `levelId` in the `setupShop` request.
+
+#### [TEST] API Documentation vs Schema Cross-Matching
+We will execute a consistency check:
+- Compare every endpoint in the Postman Collection against the `schema.prisma` models to ensure no fields are missing or incorrectly typed (e.g., string vs number).
+- Validate the API Guide for the frontend against the actual backend controllers.
+
+---
+
+### Phase 3: Market Level Compliance & ShopID Parsing Strategy
+
+#### For New Vendor Onboarding
+When the frontend calls `setupShop`, the `shopID` needs to combine the Market Level and the Shop Number.
+1. **Standard List**: We will introduce standard Ugandan market levels (Basement `B`, Ground Floor `GF`, First Floor `F1`).
+2. **Controller Logic**: In `setupShop`, if `levelId` is missing, we default to `GF`. We intercept the raw `shopNumber` (e.g., `101`) and prepend the level code (resulting in `GF-101`). 
+
+#### For Existing Seeded Vendors
+The process is reversed since they already have an existing Facility Number (`fc_no`) in the spreadsheet.
+1. **Seeding Script Update (`06_kabale_shops.ts`)**: We will map `row.fc_no` to the `shopNumber` property in the database.
+2. **Reverse Parsing**: We will extract the alphanumeric prefix from `fc_no` (e.g., `B` from `B1.078`) and dynamically assign the vendor to the corresponding Market Level (e.g., "Block B"). If the prefix is missing or unrecognized, it falls back to a generic `MAIN` level.
+
+---
+
+### Future Updates (Phase 4)
+*Fiscal EFRIS Integration & S2S Aggregator wiring (Deferred).*
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Run `npx prisma validate` and `npx prisma migrate dev` to ensure the enum and status field apply cleanly.
+
+### Manual Verification
+- Execute the `setupSupplier` request via Postman using `multipart/form-data` to confirm it successfully creates the Stakeholder (`ORGANIZATION`) and Supplier (`ACTIVE`, with `businessName`) without crashing.
+- Execute `setupShop` with a raw number like `205` and verify the database persists it as `GF-205` (assuming Ground Floor).
+- Cross-match the Postman JSON against the schema.
+
+--- END OF System_Resources\Market level seeding_implementation_plan.md ---
+--- START OF System_Resources\Master Task List.md ---
+# MarketMaster MMIS — Master Task List
+> **Active BE Branch**: `MME-185-prefills-with-api-for-market-sho`
+> **Active FE Branch**: `FE-For-MME-185-Branch-From-MME-183`
+> **Both working trees**: Clean ✅ (no uncommitted changes)
+> **Goal**: SSoT branches → Smoke Test → Procurement Feature Implementation
+
+---
+
+## PHASE 1 — Branch Consolidation (Single Source of Truth)
+
+### 1A · Backend (MarketMasterApi)
+
+> ⚠️ Order is critical — migration fixes MUST come before any rebase.
+
+- [ ] **1A-1** `git fetch --all` on BE repo to refresh all remote refs
+- [ ] **1A-2** Create safety backup tag: `git tag backup/MME-185-before-merge HEAD`
+- [ ] **1A-3** Cherry-pick upstream migration hotfixes **in order**:
+  - [ ] `git cherry-pick 4885dc9` (migration error fix — oldest)
+  - [ ] `git cherry-pick 90fe5f3` (migration error fix — middle)
+  - [ ] `git cherry-pick 128778a` (migration error fix — latest)
+  - [ ] Resolve any conflicts in `prisma/migrations/` if they arise
+- [ ] **1A-4** Pull remaining upstream `oits-dhaka-mmis-api/dev` changes:
+  - [ ] `git merge oits-dhaka-mmis-api/dev --no-ff -m "merge: sync upstream dev into MME-185 SSoT"`
+  - [ ] Resolve conflict: `prisma/schema.prisma` (3-way merge — keep local additions, accept upstream market-level CRUD additions)
+  - [ ] Resolve conflict: `src/routes/index.js` (merge both sets of route registrations)
+  - [ ] Resolve conflict: `src/controllers/payment.controller.js` (accept upstream idempotency + reverify; keep local unified payment service)
+  - [ ] Resolve conflict: `src/services/billing.service.js` (keep local +47 additions, add upstream invoice-pdf changes)
+  - [ ] Resolve conflict: `package.json` / `package-lock.json` (accept latest upstream lock, run `npm install`)
+- [ ] **1A-5** Fix critical bug: add missing `prisma` import to `delivery.service.js`
+  ```js
+  // Add at top of src/services/delivery.service.js:
+  const prisma = require('../lib/prisma'); // or match singleton pattern in project
+  ```
+- [ ] **1A-6** Fix middleware import inconsistency in `delivery.routes.js`:
+  - Align `{ verifyToken, requireRole }` destructure to match the actual export from `auth.middleware.js`
+- [ ] **1A-7** Add `authMiddleware` to `compliance.routes.js` (currently unprotected — security gap)
+- [ ] **1A-8** Validate Prisma migration chain is intact:
+  - [ ] `npx prisma migrate status` — confirm no pending/failed migrations
+  - [ ] `npx prisma generate` — regenerate client
+- [ ] **1A-9** Run `npm install` to sync dependencies after merge
+- [ ] **1A-10** Commit merge result: `git commit -m "merge: SSoT — upstream dev + migration fixes + bug patches"`
+- [ ] **1A-11** Push to a new SSoT branch: `git push oits-dhaka-mmis-api mmisapi-ssot-be`
+
+---
+
+### 1B · Frontend (MarketMasterERP)
+
+- [ ] **1B-1** `git fetch --all` on FE repo
+- [ ] **1B-2** Create safety backup tag: `git tag backup/FE-185-before-merge HEAD`
+- [ ] **1B-3** **Delete** `temp_vendor_pay.tsx` immediately (73KB binary, must NOT be in codebase):
+  ```bash
+  git rm temp_vendor_pay.tsx
+  git commit -m "chore: remove temp_vendor_pay.tsx binary artifact"
+  ```
+- [ ] **1B-4** Pull 3 missing commits from `oits-dhaka-mmis-erp/dev`:
+  - [ ] `git cherry-pick 7fe1e4e` (Merge PR #36 — MME-183 Payment GUI base)
+  - [ ] `git cherry-pick f6e51dc` (Merge PR #37 — MME-183 Payment GUI update)
+  - [ ] `git cherry-pick 5990576` (fix: removed stale navItems)
+  - [ ] Resolve conflict: `components/DashboardLayout.tsx` (keep local nav additions, accept stale item removal)
+- [ ] **1B-5** Cherry-pick **required UI components** from `oits-dhaka-mmis-erp/feat/market-level-crud` (needed for Procurement UI):
+  - [ ] `git cherry-pick c93b32e` (add: checkbox field)
+  - [ ] `git cherry-pick e2db1c2` (add: checkbox component)
+  - [ ] `git cherry-pick a9d3691` (add: tabs component)
+  - [ ] `git cherry-pick 543a609` (add: date field)
+  - [ ] `git cherry-pick 9312b34` (wip: market levels UI)
+  - [ ] `git cherry-pick 4e9c51f` (add: shop create/edit modal)
+  - [ ] `git cherry-pick 6e76fd6` (add: shop edit/delete flow)
+  - [ ] Resolve any conflicts with existing `components/` files
+- [ ] **1B-6** Fix duplicate `LoginResponse` interface in `api.ts` (lines 87–111 have duplicate block — remove the stale copy at lines 107–111)
+- [ ] **1B-7** Run `npm install` to sync dependencies
+- [ ] **1B-8** Run `npm run build` — ensure TypeScript compiles with zero errors
+- [ ] **1B-9** Commit: `git commit -m "merge: SSoT — upstream dev sync + market-level components + cleanup"`
+- [ ] **1B-10** Push to SSoT branch: `git push oits-dhaka-mmis-erp mmiserp-ssot-fe`
+
+---
+
+## PHASE 2 — Smoke Test (Existing Functionality)
+
+> Start BE dev server: `npm run dev` in MarketMasterApi
+> Start FE dev server: `npm run dev` in MarketMasterERP
+> Use Postman collection + Browser for each test
+
+### 2A · Auth Module
+- [ ] **2A-1** `POST /api/auth/login` — valid credentials → returns `accessToken` + `needsOnboarding` flag
+- [ ] **2A-2** `POST /api/auth/login` — invalid credentials → returns `401` with error message
+- [ ] **2A-3** `GET /api/auth/markets` — returns list of markets
+- [ ] **2A-4** `POST /api/auth/forgot-password` → returns success without crashing
+- [ ] **2A-5** FE: Login page renders, submits, stores token in localStorage, redirects to dashboard
+
+### 2B · Vendor Onboarding
+- [ ] **2B-1** `POST /api/vendors/setup-shop` (multipart/form-data with `tinDocument`) → `201` + vendor + shop created
+- [ ] **2B-2** Verify `UserProfile.taxIdNumber`, `Vendor.taxIdNumber`, `Supplier.taxIdNumber` all sync atomically
+- [ ] **2B-3** FE: `VendorShopSetup` wizard — renders market dropdown, level selector, file upload
+- [ ] **2B-4** FE: FormData submission succeeds — no `JSON` payload fallback leaking through
+- [ ] **2B-5** `POST /api/suppliers/setup-profile` (multipart) → `201` with supplier profile created
+
+### 2C · Market Registry
+- [ ] **2C-1** `GET /api/markets` → list of markets (non-empty for seeded data)
+- [ ] **2C-2** `GET /api/markets/:id` → full detail with `levels`, `sections`, `rates`
+- [ ] **2C-3** `GET /api/markets/:id/levels` → array of levels for dropdown
+- [ ] **2C-4** `GET /api/shops` → list of shops with `occupationStatus`
+- [ ] **2C-5** `POST /api/shops` → creates shop, assigns to level
+- [ ] **2C-6** FE: Market level dropdown prefills correctly in onboarding form
+
+### 2D · Gate Terminal
+- [ ] **2D-1** `POST /api/gate/entry` → returns `shortCode` + `qrPayload`
+- [ ] **2D-2** `POST /api/gate/scan-exit` with `tokenCode` → returns token + overstay data
+- [ ] **2D-3** `POST /api/gate/scan-exit` with `shortCode` → same as above
+- [ ] **2D-4** `GET /api/gate/logs` → returns gate entry logs
+- [ ] **2D-5** `GET /api/deliveries` → returns delivery list (even if empty)
+- [ ] **2D-6** `POST /api/deliveries` → creates delivery record, generates `deliveryCode`
+
+### 2E · Payments
+- [ ] **2E-1** `GET /api/vendors/:id/payments/summary` → returns payment summary
+- [ ] **2E-2** `GET /api/vendors/:id/invoices` → returns rent invoices list
+- [ ] **2E-3** `POST /api/payments/rent/record` → records rent payment, updates invoice status
+- [ ] **2E-4** `GET /api/admin/payments/collections` → returns collections summary
+- [ ] **2E-5** `GET /api/admin/payments/outstanding` → returns outstanding payment list
+- [ ] **2E-6** `POST /api/admin/payments/send-reminder` → returns `200` (even if stubbed)
+- [ ] **2E-7** `POST /api/vendors/:id/payment-claims` (multipart with proof doc) → creates claim
+- [ ] **2E-8** `POST /api/admin/payment-claims/:id/approve` → approves claim, marks invoice paid
+- [ ] **2E-9** FE: Vendor payment dashboard renders invoice list and pay-rent button
+- [ ] **2E-10** FE: Admin payment dashboard shows collections + outstanding tables
+
+### 2F · KYC & Documents
+- [ ] **2F-1** `POST /api/kyc/submit` → creates KYC submission record
+- [ ] **2F-2** `GET /api/kyc/status` → returns KYC status for current user
+- [ ] **2F-3** `POST /api/documents` (multipart) → uploads document, returns URL
+
+### 2G · Staff Management
+- [ ] **2G-1** `GET /api/market/staff/gate-counters` → returns gate counter list
+- [ ] **2G-2** `POST /api/market/staff/gate-counters` → creates gate counter staff
+- [ ] **2G-3** `GET /api/market/staff/stock-counters` → returns stock counter list
+- [ ] **2G-4** `POST /api/market/staff/stock-counters` → creates stock counter staff
+
+### 2H · Compliance (Security Check)
+- [ ] **2H-1** `GET /api/compliance/audit` **without token** → must return `401` (not `200`)
+  - ⚠️ If this returns `200`, the `authMiddleware` fix in 1A-7 was not applied
+- [ ] **2H-2** All `/api/admin/*` routes without token → must return `401`
+
+### 2I · Smoke Test Sign-off
+- [ ] **2I-1** Zero unhandled promise rejections in BE console during all tests
+- [ ] **2I-2** Zero TypeScript errors in FE console (`npm run build` passes)
+- [ ] **2I-3** All tested endpoints return the standard `{ success: true, data: {...} }` envelope
+- [ ] **2I-4** Document any failing smoke tests as GitHub Issues before proceeding to Phase 3
+
+---
+
+## PHASE 3 — New Feature Implementation: Procurement & PO Delivery Flow
+
+> ✅ Start Phase 3 ONLY after Phase 1 and Phase 2 are fully complete.
+
+### Sprint 1 · Bug Fixes & Schema Prep (0.5 day)
+- [ ] **3-1** Apply all 6 schema field additions to existing models:
+  - [ ] `Delivery`: add `purchaseOrderId String? @unique`, `vendorId String?`, `parkingBayRef String?`
+  - [ ] `GateEntry`: add `deliveryId String?`
+  - [ ] `SupplierInvoice`: add `purchaseOrderId String?`
+  - [ ] `StockMovement`: add `purchaseOrderId String?`
+- [ ] **3-2** Add 6 new Prisma models to `schema.prisma`:
+  - [ ] `Requisition`
+  - [ ] `RequisitionItem`
+  - [ ] `SupplierBid`
+  - [ ] `SupplierBidItem`
+  - [ ] `PurchaseOrder`
+  - [ ] `POPayment`
+- [ ] **3-3** Run `npx prisma migrate dev --name "procurement_po_delivery_flow"`
+- [ ] **3-4** Run `npx prisma generate`
+- [ ] **3-5** Verify `npx prisma migrate status` shows all migrations applied
+
+### Sprint 2 · BE — Requisition & Bidding APIs (2 days)
+- [ ] **3-6** Create `src/repositories/procurement.repository.js`
+  - [ ] `createRequisition(data)`
+  - [ ] `listRequisitions(filters)` — role-scoped (Vendor sees own, Admin sees all)
+  - [ ] `getRequisitionById(id)` — include items + bids
+  - [ ] `publishRequisition(id)` → status: `OPEN`
+  - [ ] `cancelRequisition(id)` → status: `CANCELLED`
+  - [ ] `submitBid(requisitionId, supplierId, bidData)` — include bid items
+  - [ ] `listBids(requisitionId)` — include supplier info
+  - [ ] `awardBid(bidId)` — atomic: accept winner, reject others, create PO, update Requisition
+  - [ ] `rejectBid(bidId)`
+- [ ] **3-7** Create `src/services/procurement.service.js`
+  - [ ] Wrap all repo calls, add QR generation on `awardBid`
+  - [ ] Add AuditLog entries for `awardBid`
+  - [ ] Add Notification dispatch (Supplier notified on PO awarded)
+- [ ] **3-8** Create `src/controllers/procurement.controller.js`
+  - [ ] `createRequisition` handler
+  - [ ] `listRequisitions` handler
+  - [ ] `getRequisition` handler
+  - [ ] `publishRequisition` handler
+  - [ ] `cancelRequisition` handler
+  - [ ] `submitBid` handler
+  - [ ] `listBids` handler
+  - [ ] `awardBid` handler (returns PO + QR payload)
+  - [ ] `rejectBid` handler
+- [ ] **3-9** Create `src/routes/procurement.routes.js` with role guards
+  - [ ] `POST /procurement/requisitions` — Vendor only
+  - [ ] `GET /procurement/requisitions` — Vendor + Admin
+  - [ ] `GET /procurement/requisitions/:id` — Vendor + Admin + Supplier
+  - [ ] `PUT /procurement/requisitions/:id/publish` — Vendor only
+  - [ ] `DELETE /procurement/requisitions/:id` — Vendor only
+  - [ ] `POST /procurement/requisitions/:id/bids` — Supplier only
+  - [ ] `GET /procurement/requisitions/:id/bids` — Vendor + Admin
+  - [ ] `PUT /procurement/bids/:bidId/award` — Vendor only
+  - [ ] `PUT /procurement/bids/:bidId/reject` — Vendor only
+- [ ] **3-10** Register procurement routes in `src/routes/index.js`:
+  - `app.use('/api/procurement', procurementRoutes)`
+
+### Sprint 3 · BE — PO Lifecycle APIs (2 days)
+- [ ] **3-11** Add PO routes to `procurement.routes.js`:
+  - [ ] `GET /procurement/purchase-orders` — role-scoped list
+  - [ ] `GET /procurement/purchase-orders/:id` — full PO detail
+  - [ ] `PUT /procurement/purchase-orders/:id/dispatch` — Supplier only
+  - [ ] `POST /procurement/purchase-orders/:id/arrive` — GateOfficer only
+  - [ ] `POST /procurement/purchase-orders/:id/verify` — StockCounter only
+  - [ ] `POST /procurement/purchase-orders/:id/payments` — Vendor + Admin
+  - [ ] `GET /procurement/purchase-orders/:id/payments` — Vendor + Admin + Supplier
+- [ ] **3-12** Implement `markDispatched` — generates vehicle QR + driver QR in `qrPayload`
+- [ ] **3-13** Implement `recordArrival` — atomic:
+  - [ ] Verify QR payload signature
+  - [ ] Update `PurchaseOrder.status` → `ARRIVED`
+  - [ ] Create `GateEntry` with `deliveryId` linked
+  - [ ] Assign `parkingBayRef`
+  - [ ] Notify StockCounter via `Notification`
+- [ ] **3-14** Implement `verifyStock` — full atomic transaction (D pattern):
+  - [ ] `PurchaseOrder.status` → `RECEIVED`
+  - [ ] `Delivery.status` → `COMPLETED`
+  - [ ] `Product.currentStock += receivedQty` for each item
+  - [ ] Create `InventoryRecord` (type: `DELIVERY_RECEIPT`)
+  - [ ] Create `StockMovement` with `purchaseOrderId`
+  - [ ] Auto-generate `SupplierInvoice` with `purchaseOrderId` linked
+  - [ ] `PurchaseOrder.status` → `INVOICE_PENDING`
+  - [ ] AuditLog entry
+  - [ ] Notify Vendor (stock received) + Supplier (awaiting payment)
+- [ ] **3-15** Implement `recordPOPayment` — multi-method (MoMo/Bank/Cash):
+  - [ ] Accept `multipart/form-data` for bank transfer evidence upload
+  - [ ] For MoMo: initiate via Flutterwave, store `providerRef`
+  - [ ] Check `supplier.isVatRegistered` → if true, trigger EFRIS fiscalization
+  - [ ] Create `POPayment` record
+  - [ ] If fully paid: `PurchaseOrder.status` → `PAID`, `SupplierInvoice.paymentStatus` → `PAID`
+  - [ ] AuditLog entry
+
+### Sprint 4 · FE — API Service + Requisition Pages (2 days)
+- [ ] **3-16** Add `ApiService.procurement` namespace to `services/api.ts`:
+  - [ ] All requisition methods (`createRequisition`, `listRequisitions`, `getRequisition`, `publishRequisition`, `cancelRequisition`)
+  - [ ] All bid methods (`submitBid`, `listBids`, `awardBid`, `rejectBid`)
+  - [ ] All PO methods (`listPOs`, `getPO`, `markDispatched`, `recordArrival`, `verifyStock`, `recordPOPayment`, `listPOPayments`)
+- [ ] **3-17** Add TypeScript types to `types.ts`:
+  - [ ] `Requisition`, `RequisitionItem`
+  - [ ] `SupplierBid`, `SupplierBidItem`
+  - [ ] `PurchaseOrder`, `POPayment`
+  - [ ] `CreateRequisitionPayload`, `SubmitBidPayload`, `StockVerificationPayload`, `POPaymentPayload`
+- [ ] **3-18** Build `pages/procurement/RequisitionListPage.tsx`
+  - [ ] MMISTable with columns: Code, Title, Status, Items, Deadline, Actions
+  - [ ] Filter bar: status, date range
+  - [ ] "New Requisition" button → navigates to create page
+  - [ ] Role guard: Vendor only
+- [ ] **3-19** Build `pages/procurement/RequisitionCreatePage.tsx`
+  - [ ] Form: title, description, bid deadline
+  - [ ] Dynamic item rows: productName, quantity, unit, estimatedPrice (+ Add/Remove row)
+  - [ ] Submit as DRAFT, then "Publish for Bidding" button
+- [ ] **3-20** Build `pages/procurement/RequisitionDetailPage.tsx` (Vendor view)
+  - [ ] Requisition summary card + item table
+  - [ ] `BidComparisonTable` component (side-by-side: Supplier, Amount, Delivery days, Notes)
+  - [ ] "Award" and "Reject" action buttons per bid
+  - [ ] `POStatusStepper` shown after award
+
+### Sprint 5 · FE — Bidding & Supplier Inbox (2 days)
+- [ ] **3-21** Build `pages/procurement/SupplierBidInboxPage.tsx`
+  - [ ] List all OPEN requisitions in the market the Supplier serves
+  - [ ] Card view: title, item count, deadline, "Submit Bid" CTA
+  - [ ] Role guard: Supplier only
+- [ ] **3-22** Build `pages/procurement/SubmitBidPage.tsx`
+  - [ ] Per-item bid entry: quantity, unit price, auto-total
+  - [ ] Grand total summary, delivery days estimate, notes
+  - [ ] Submit button → `ApiService.procurement.submitBid()`
+- [ ] **3-23** Build `pages/procurement/POListPage.tsx`
+  - [ ] Role-scoped: Vendor sees own POs, Supplier sees awarded POs, Admin sees all
+  - [ ] `POStatusStepper` inline chip per row
+  - [ ] Click → PO Detail page
+- [ ] **3-24** Build `pages/procurement/PODetailPage.tsx`
+  - [ ] Tabbed layout using `Tabs` component (from cherry-picked feat/market-level-crud):
+    - Tab 1: Overview (PO summary, supplier info, items table)
+    - Tab 2: Delivery & Gate (QR codes display, parking bay, gate entry log)
+    - Tab 3: Stock Verification (verification form or confirmed quantities)
+    - Tab 4: Payments (payment history + pay button)
+  - [ ] `POStatusStepper` at top showing lifecycle state
+
+### Sprint 6 · FE — Gate, Stock & Payment UI (2 days)
+- [ ] **3-25** Build `pages/gate/DeliveryArrivalPage.tsx` (GateOfficer)
+  - [ ] QR Scanner panel (camera + manual code input fallback)
+  - [ ] On scan: fetch PO details, show vehicle + supplier info
+  - [ ] Parking bay selector (simple: Bay A, B, C, D or custom text input)
+  - [ ] "Confirm Arrival" button → `ApiService.procurement.recordArrival()`
+- [ ] **3-26** Build `pages/stock/StockVerifyPage.tsx` (StockCounter)
+  - [ ] List POs with status `ARRIVED` assigned to this counter's market
+  - [ ] Per-PO: open verification form with ordered items
+  - [ ] Each item: expected qty (read-only) + received qty input + quality note
+  - [ ] Submit → `ApiService.procurement.verifyStock()`
+  - [ ] Success state: shows auto-generated SupplierInvoice reference
+- [ ] **3-27** Build `components/procurement/POPaymentForm.tsx` (embedded in PO Detail Tab 4)
+  - [ ] Payment type selector: DEPOSIT / COD / BALANCE / FULL
+  - [ ] Method selector: Mobile Money / Bank Transfer / Cash
+  - [ ] MoMo: phone number + network
+  - [ ] Bank: bank name + account number + evidence file upload (FormData)
+  - [ ] Cash: amount + collected-by note
+  - [ ] EFRIS badge: shows "Fiscal Receipt Required" if Supplier is VAT-registered
+  - [ ] Submit → `ApiService.procurement.recordPOPayment()`
+- [ ] **3-28** Build `components/procurement/POPaymentHistory.tsx`
+  - [ ] Table: Date, Type, Method, Amount, Status, Receipt link
+
+### Sprint 7 · FE — Routing & Navigation (0.5 day)
+- [ ] **3-29** Add all procurement routes to `App.tsx`:
+  ```tsx
+  /procurement/requisitions       → RequisitionListPage
+  /procurement/requisitions/new   → RequisitionCreatePage
+  /procurement/requisitions/:id   → RequisitionDetailPage
+  /procurement/bids               → SupplierBidInboxPage
+  /procurement/bids/:id/submit    → SubmitBidPage
+  /procurement/purchase-orders    → POListPage
+  /procurement/purchase-orders/:id → PODetailPage
+  /gate/delivery-arrival          → DeliveryArrivalPage
+  /stock/verify                   → StockVerifyPage
+  ```
+- [ ] **3-30** Add nav items to `DashboardLayout.tsx` per role:
+  - [ ] Vendor: "My Requisitions", "Purchase Orders"
+  - [ ] Supplier: "Bid Inbox", "My POs"
+  - [ ] GateOfficer: "Delivery Arrivals"
+  - [ ] StockCounter: "Verify Stock"
+  - [ ] Admin: "All POs", "Procurement Overview"
+
+### Sprint 8 · Audit Log Wiring (0.5 day)
+- [ ] **3-31** Hook `AuditLog` into `verifyStock` transaction
+- [ ] **3-32** Hook `AuditLog` into `awardBid` transaction
+- [ ] **3-33** Hook `AuditLog` into `recordPOPayment`
+- [ ] **3-34** Hook `AuditLog` into all existing financial controllers that are missing it:
+  - [ ] `recordRentPayment`
+  - [ ] `approvePaymentClaim`
+
+### Sprint 9 · Integration Testing & Sign-off (1 day)
+- [ ] **3-35** End-to-end test: Vendor creates requisition → publishes → Supplier bids → Vendor awards
+- [ ] **3-36** End-to-end test: Supplier marks dispatched → QR generated → Gate Officer scans → Parking assigned
+- [ ] **3-37** End-to-end test: StockCounter verifies → `Product.currentStock` updated → SupplierInvoice created
+- [ ] **3-38** End-to-end test: Vendor pays Supplier via MoMo → POPayment record created → PO marked PAID
+- [ ] **3-39** End-to-end test: Supplier is VAT-registered → EFRIS fiscalization triggered on payment
+- [ ] **3-40** Regression test: Run all Phase 2 smoke tests again — confirm no regressions
+- [ ] **3-41** Remove any remaining `console.log` debug statements from production code paths
+- [ ] **3-42** Final `npm run build` (FE) and `npm run dev` (BE) — zero errors
+
+---
+
+## Summary Counters
+
+| Phase | Total Tasks | Status |
+|---|---|---|
+| Phase 1 · Branch Consolidation | 21 tasks | `[/]` In progress |
+| Phase 2 · Smoke Testing | 28 tasks | `[ ]` Not started |
+| Phase 3 · Procurement Feature | 42 tasks | `[ ]` Not started |
+| Phase 4 · Infrastructure SSoT | 7 tasks | `[x]` Completed ✅ |
+| **Total** | **98 tasks** | |
+
+---
+
+---
+
+## PHASE 4 — Market Infrastructure Consolidation (SSoT)
+
+- [x] **4-1** Resolve Prisma Schema conflicts (duplicate models & relations)
+- [x] **4-2** Harden Backend API endpoints for Market Levels & Sections
+- [x] **4-3** Update Frontend API client with structural management methods
+- [x] **4-4** Port MarketLevel CRUD components to consolidated FE
+- [x] **4-5** Implement MarketSection CRUD components
+- [x] **4-6** Integrate Structure management into Registry Dashboard
+- [x] **4-7** Verify with End-to-End Smoke Test (Authenticated) ✅ (Applied and verified locally)
+
+> **Conventions**:
+> - `[ ]` = Not started
+> - `[/]` = In progress
+> - `[x]` = Completed
+> - 🔴 = Blocking / Critical path
+> - ⚠️ = Warning / Needs careful attention
+
+--- END OF System_Resources\Master Task List.md ---
+--- START OF README.md ---
+# MMIS-AFRIKA: Market-Revenue Management & Information System
+
+Welcome to the MMIS-AFRIKA project repository. This system is designed as a robust platform for managing markets, vendors, payments, operations, and ticketing for the Uganda Revenue Authority (URA), integrating with EFRIS and Flutterwave.
+
+---
+
+## 🚀 How to Run the Project Locally
+
+### Prerequisites
+- **Node.js**: v18+ recommended
+- **PostgreSQL**: Running instance for the database
+- **Redis**: Running instance (required for BullMQ background jobs: notifications, PDF generation, EFRIS integration)
+- **Docker** (optional but recommended for Redis): `docker run -d -p 6379:6379 --name mmis-redis redis:alpine`
+
+### Step 1: Clone and Install
+1. Clone the repository and checkout the `dev-fts` branch:
+   ```bash
+   git clone <repo-url>
+   cd MMIS-AFRIKA
+   git checkout dev-fts
+   ```
+2. Install Backend Dependencies:
+   ```bash
+   cd MarketMasterApi-dev
+   npm install
+   ```
+3. Install Frontend Dependencies:
+   ```bash
+   cd ../MarketMasterERP-dev
+   npm install
+   ```
+
+### Step 2: Environment Configuration
+Create a `.env` file in `MarketMasterApi-dev` based on the `.env.example` (see the section below). Update the `DATABASE_URL` with your local Postgres connection string.
+
+### Step 3: Database Setup & Seeding
+In the `MarketMasterApi-dev` directory, run:
+```bash
+npx prisma generate
+npx prisma migrate dev
+npx prisma db seed
+```
+*Note: The seeding process runs modular scripts to populate geographical data, markets, roles, and users sequentially.*
+
+### Step 4: Run the Application
+1. **Start Backend API** (Terminal 1):
+   ```bash
+   cd MarketMasterApi-dev
+   npm run dev
+   ```
+   *The backend should start on `http://localhost:5000`*
+
+2. **Start Frontend App** (Terminal 2):
+   ```bash
+   cd MarketMasterERP-dev
+   npm run dev
+   ```
+   *The frontend should start on `http://localhost:5173`. The Vite config proxies API requests to `http://localhost:5000`.*
+
+---
+
+## 🔧 Sample Environment Configuration (`.env`)
+
+Below is a sample configuration required for the backend (`MarketMasterApi-dev/.env`).
+
+```env
+# Application Port
+PORT=5000
+
+# Database Configuration (PostgreSQL)
+DATABASE_URL="postgresql://user:password@localhost:5432/mmis_db?schema=public"
+
+# JWT Authentication
+JWT_SECRET="your_super_secret_jwt_key_here"
+JWT_EXPIRES_IN="24h"
+
+# Redis Configuration (BullMQ Jobs)
+REDIS_HOST="127.0.0.1"
+REDIS_PORT=6379
+
+# SMTP Configuration (Notifications/Emails)
+SMTP_HOST="smtp.mailtrap.io"
+SMTP_PORT=2525
+SMTP_USER="your_smtp_user"
+SMTP_PASS="your_smtp_password"
+FROM_EMAIL="noreply@mmisafrika.com"
+
+# Payment Gateway (Flutterwave)
+FLW_PUBLIC_KEY="FLWPUBK_TEST-xxx"
+FLW_SECRET_KEY="FLWSECK_TEST-xxx"
+FLW_ENCRYPTION_KEY="FLWENCRYPT-xxx"
+
+# URA EFRIS Integration
+URA_API_URL="https://efris.ura.go.ug/api"
+URA_TIN="your_ura_tin"
+URA_DEVICE_ID="your_device_id"
+```
+
+---
+
+## 👥 Seeded Users (RBAC Portals)
+
+The system is pre-seeded with default users across different roles. Use these credentials to test role-based access control (RBAC) in the frontend.
+
+| Role | Email | Password | Admin Level | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **SuperAdmin** | `superadmin@marketmaster.com` | `Password@123` | `SUPER_ADMIN` | Global system administrator |
+| **SuperAdmin** (Legacy) | `superadmin@super.com` | `Password@123` | `SUPER_ADMIN` | Global system administrator |
+| **MarketMaster** | `marketmaster.kabale@marketms.com` | `Password@123` | `MARKET_MASTER` | Admin for Kabale Market (`MKT-KBL-001`). *Onboarded ONLY via Super Admin invitation.* |
+| **Supplier** | `supplier1@mmis.com` | `Password@123` | `SUPPLIER` | Default supplier assigned for operations |
+| **Entry/Exit Gate Staff** | `gate1@kabale.com` | `Password@123` | `PSEUDO_MARKET_ADMIN` | Gate Terminal operational staff |
+| **Stock Counter Staff** | `stock1@kabale.com` | `Password@123` | `PSEUDO_MARKET_ADMIN` | Inventory/Stock tracking operational staff |
+| **Vendor (Seeded)** | `vendor1@kabale.com` | `Password@123` | `VENDOR` | Example of the 850 seeded Kabale market vendors |
+
+*(Note: Earlier iterations of this table omitted operational roles like Suppliers and Counter Staff as they were pending complete implementation of their distinct UI portals. They are now included to reflect the full RBAC hierarchy.)*
+
+### 🔄 User Onboarding Flows
+
+The MMIS system differentiates between **Invitation-based** and **Registration-based** onboarding:
+
+- **Staff / Admins (Invitation-Based):** Market Masters can only be onboarded (for now) by an invitation-based process triggered by the **Super Admin**. Operational staff (Gate Counters, Stock Counters) are similarly invited by their Market Masters.
+- **Vendors & Suppliers (Registration-Based):** While there are Seeded Vendors (e.g., 850 legacy users under Kabale Market), new users join via a public registration portal.
+  - **Process:** User signs up -> Receives Email Verification Link -> Awaits Approval.
+  - **Vendor Approval:** Access panel requests can be approved by either the **Market Master** or the **Super Admin**.
+  - **Supplier Approval:** Access panel requests require strict approval from the **Super Admin** only.
+  
+> [!WARNING]
+> **Testing Status**: A comprehensive Smoke Test or UAT Test of the Registration-based Onboarding Flow is required for both Vendor and Supplier roles to validate the email verification and approval chains.
+
+---
+
+## 📊 Branch Differential: `main` vs `dev-fts`
+
+The `dev-fts` branch incorporates extensive production-hardening over the stable `main` branch.
+
+| File / Component Path | Status in `dev-fts` | Description of Changes |
+| :--- | :---: | :--- |
+| `MarketMasterApi-dev/package.json` | 🔄 Modified | Added dependencies for Redis/BullMQ and new services. |
+| `MarketMasterApi-dev/prisma/schema.prisma` | 🔄 Modified | Schema updates for Ticketing, background jobs, and Vendor Onboarding. |
+| `MarketMasterApi-dev/src/controllers/ticket.controller.js` | ➕ Added | Complete CRUD implementation for real-time ticketing module. |
+| `MarketMasterApi-dev/src/controllers/ai.controller.js` | ➕ Added | AI-driven ticket summarization and triage logic. |
+| `MarketMasterApi-dev/src/controllers/payment-ops.controller.js`| 🔄 Modified | Hardened payment processing & EFRIS integrations. |
+| `MarketMasterApi-dev/src/controllers/vendor.onboarding.controller.js` | 🔄 Modified | Enhanced multi-step onboarding with financial integration. |
+| `MarketMasterApi-dev/src/queues/queue.service.js` | ➕ Added | BullMQ configurations connecting to Redis for async tasks. |
+| `MarketMasterApi-dev/src/queues/workers.js` | ➕ Added | Worker definitions for notifications, PDFs, and EFRIS receipts. |
+| `MarketMasterApi-dev/src/routes/*.routes.js` | 🔄 Modified | Standardized middleware destructuring (`const { validate }`) to fix router crashes. |
+| `MarketMasterApi-dev/src/schemas/*.schema.js` | ➕ Added | Zod validation schemas for Tickets, Vendors, and Payments. |
+| `MarketMasterERP-dev/components/TicketSystem.tsx` | 🔄 Modified | Connected frontend to real backend API via `ApiService`. |
+| `MarketMasterERP-dev/components/GateTerminal.tsx` | 🔄 Modified | Polished Gate terminal UI logic and validation. |
+| `MarketMasterERP-dev/vite.config.ts` | 🔄 Modified | Updated API proxy target to `http://localhost:5000`. |
+| `System_Resources/*.md` / `*.pdf` | ➕ Added | Extensive technical plans, architecture guides, and status reports. |
+
+*(Key: ➕ Added, 🔄 Modified, ❌ Deleted)*
+
+---
+
+## 🏗️ Module-wise Features & Implementation Status
+
+Below is the comprehensive, granular status of the 14 core system modules in the `dev-fts` branch, highlighting current progress and missing features requiring implementation.
+
+### 1. USER MANAGEMENT & AUTH MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **JWT Auth & Authorization** | ✅ Complete | Secure login and token generation implemented. |
+| **Role-Based Access Control (RBAC)** | ✅ Complete | Super Admin, Market Master, Vendor, Supplier, Pseudo Admin mapped. |
+| **RBAC Navigation Menu & UI** | 🟡 In Progress | Dynamic conditional rendering based on assigned admin/operational roles. |
+| **Super Admin & Ops Panels** | 🔴 Not Started | UI for user manage & CRUD operations for staff/users is missing. |
+| **Vendor Onboarding (Profiling)** | ✅ Complete | Multi-step form with financial integration is live. |
+| **Supplier Onboarding & Registration** | 🔴 Not Started | Public registration, KYC upload, and Admin verification missing. |
+| **Staff/Admin Invitation System** | 🔴 Not Started | Link generation engine, TTL constraints, and email flow missing. |
+
+### 2. GLOBAL SETUP & CONFIGURATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Location Hierarchy** | ✅ Complete | APIs and DB schema for City and Zones are complete. |
+| **Market Levels & Sections** | ✅ Complete | Section and Level linked with collision detection. |
+| **General System Configs** | 🔴 Not Started | Global settings panel for dynamic system variables. |
+
+### 3. FACILITY & RESOURCE MANAGEMENT MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Market & Shop CRUD & Ops Panel** | 🔴 Not Started | Administrative management of physical market entities & stalls. |
+| **Parking Management** | 🔴 Not Started | Allocation/tracking of parking spaces. |
+| **CCTV/Surveillance Monitor** | 🔴 Not Started | Dashboard integration for market security feeds and hardware. |
+| **Vehicle Tracking** | 🔴 Not Started | Tracking delivery and supplier vehicles within market premises. |
+
+### 4. INVENTORY & STOCK MANAGEMENT MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Category & Product Setup** | 🟡 In Progress | Product controllers exist but lack full UI integration. |
+| **Stock Counter Ops Panel** | 🔴 Not Started | Interfaces for supply processing, VAT/Tax calculation, and Token verify. |
+| **Inventory-Stock-Revenue Ops** | 🔴 Not Started | Centralized dashboard for Super Admin/Ops to manage stock/revenue. |
+| **Wastage/Spoilage Tracking** | 🔴 Not Started | Tracking unsellable goods and adjusting inventory. |
+
+### 5. SUPPLIER HUB PLATFORM
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Supplier Ops Panel** | 🔴 Not Started | Dedicated portal for suppliers to manage operations. |
+| **Product Requisition & PO Delivery** | 🔴 Not Started | Workflows for receiving purchase orders and managing delivery. |
+| **Supplier Rating System** | 🔴 Not Started | Mechanisms to rate supplier reliability and quality. |
+| **Live Stock Board** | 🔴 Not Started | Real-time visibility of supplier stock available for vendor bidding. |
+
+### 6. VENDOR HUB PLATFORM
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Vendor Ops Panel** | 🔴 Not Started | Dedicated UI for vendors post-onboarding. |
+| **Stall/Shop Management** | 🔴 Not Started | Vendor view of their allocated spaces and lease terms. |
+| **Inventory Management** | 🔴 Not Started | Vendor-side tracking of their available shop stock. |
+| **Product Requisition & Bidding** | 🔴 Not Started | Placing orders to suppliers and bidding on stocks. |
+| **Rent/Due Payment by Vendors** | 🔴 Not Started | Interface for vendors to view and pay rent and operational dues. |
+
+### 7. REVENUE & PAYMENT MANAGEMENT MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Payment Gateway Integration** | 🟡 In Progress | Flutterwave sandbox implemented; awaits UAT. |
+| **Admin Payment/Billing Dashboard** | 🟡 In Progress | Basic APIs exist, comprehensive UI pending. |
+| **Vendor Rentals & Dues Automation** | 🔴 Not Started | Automated invoicing and collection tracking. |
+| **Wallet System** | 🔴 Not Started | Internal digital wallet for vendor/supplier transactions. |
+
+### 8. GATE OPERATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Gate Terminal Ops** | 🟡 In Progress | Gate terminal UI exists. *Crucial:* Restricted to verifying **Suppliers** (not Vendors). |
+| **QR or Token Generation** | 🔴 Not Started | Generating unique tokens/QRs for authorized entry/stock processing. |
+| **Security Checks & Exit Validation** | 🔴 Not Started | Validating exit tokens for stock/tax compliance. |
+
+### 9. FINANCIAL ACCOUNTING & REPORTING MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **URA EFRIS Aggregator Integration**| 🟡 In Progress | API and queues established; payload dispatching pending. |
+| **General Ledger & Vendor Accounts** | 🔴 Not Started | Core accounting engine to track debits/credits. |
+| **Daily/Monthly Revenue Reporting** | 🔴 Not Started | Automated generation of financial performance reports. |
+
+### 10. COMMUNICATION & NOTIFICATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **System Notifications** | 🟡 In Progress | BullMQ workers active for email; UI notifications missing. |
+| **Push Notifications & SMS** | 🔴 Not Started | SMS gateway integration for alerts. |
+| **System Broadcasting** | 🔴 Not Started | Market Masters broadcasting messages to users. |
+
+### 11. SUPPORT & TICKETING MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Ticketing System (CRUD)** | ✅ Complete | Fully implemented API and Frontend components. |
+| **AI Triage & Summarization** | ✅ Complete | AI controller active for auto-categorization of tickets. |
+
+### 12. AUDIT, COMPLIANCE & SECURITY MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Req-Approve Permit Workflows** | 🔴 Not Started | Multi-tier approval workflows for onboarding, POs, and permits. |
+| **Activity Logs & Tracking** | 🔴 Not Started | Immutable logging of admin actions and sensitive transactions. |
+| **KYC Verification & Tracking** | 🔴 Not Started | Admin UI to review and approve/reject uploaded KYC. |
+
+### 13. ANALYTICS & DASHBOARD MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **KPIs, Charts & Dashboards** | 🔴 Not Started | Graphical representation of revenue, footfall, etc. |
+| **Predictive Insights & Maps** | 🔴 Not Started | AI predictions and geographical heatmaps. |
+
+### 14. SYSTEM INTEGRATION MODULE
+| Feature / Functionality | Current Status | Notes |
+| :--- | :---: | :--- |
+| **Background Jobs (BullMQ + Redis)** | ✅ Complete | Operational for queues and heavy processing. |
+| **General Utilities** | 🟡 In Progress | Sort, Search, Filter functionality across global UI tables. |
+| **Hardware Integrations** | 🔴 Not Started | Connecting QR scanners, weighing scales, and CCTV. |
+
+*(Status Key: ✅ Complete, 🟡 In Progress, 🔴 Not Started)*
+
+---
+
+## 🔌 API Architecture & Collection
+
+The MMIS API backend follows a scalable, robust service-oriented architecture implemented in Node.js (Express), interacting with PostgreSQL via Prisma ORM.
+
+- **Architecture:** 
+  - **Controllers:** Modular logic for specific domains (e.g., `ai.controller.js`, `ticket.controller.js`, `vendor.onboarding.controller.js`).
+  - **Routes:** Grouped by feature with standardized middleware destructuring (e.g., `router.post('/', validate(schema), rbac(roles), controller)`).
+  - **Queues:** Heavy async tasks (EFRIS synchronization, Emails, PDF generation) are offloaded to BullMQ running on Redis.
+  - **Validation:** Zod schemas are rigorously enforced on all incoming requests to ensure data integrity and prevent router crashes.
+  
+- **Postman Collection:**
+  - A comprehensive Postman collection mapping all current endpoints (Auth, Markets, Tickets, AI Triage, Vendor Onboarding, Payments, Gate Terminal) is maintained alongside the project to facilitate developer onboarding and UAT. (Ensure environments are configured with sandbox keys for Flutterwave and EFRIS during testing).
+
+--- END OF README.md ---
