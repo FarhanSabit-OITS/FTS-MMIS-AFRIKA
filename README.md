@@ -280,3 +280,4 @@ The MMIS API backend follows a scalable, robust service-oriented architecture im
   
 - **Postman Collection:**
   - A comprehensive Postman collection mapping all current endpoints (Auth, Markets, Tickets, AI Triage, Vendor Onboarding, Payments, Gate Terminal) is maintained alongside the project to facilitate developer onboarding and UAT. (Ensure environments are configured with sandbox keys for Flutterwave and EFRIS during testing).
+
